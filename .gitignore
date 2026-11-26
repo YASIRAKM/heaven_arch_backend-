@@ -1,0 +1,26 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+*.swp
+.vs/
+.idea/
+*.DotSettings.user
+TestResults/
+*.trx
+*.coverage
+
+## Secrets / local config
+.env
+.env.*
+!.env.example
+appsettings.Local.json
+appsettings.*.Local.json
+
+## Local file storage (uploads)
+storage/
+
+## OS
+.DS_Store
+Thumbs.db

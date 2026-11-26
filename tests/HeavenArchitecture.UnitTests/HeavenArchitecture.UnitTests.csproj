@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="FluentAssertions" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\HeavenArchitecture.Domain\HeavenArchitecture.Domain.csproj" />
+    <ProjectReference Include="..\..\src\HeavenArchitecture.Application\HeavenArchitecture.Application.csproj" />
+    <ProjectReference Include="..\..\src\HeavenArchitecture.Infrastructure\HeavenArchitecture.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\HeavenArchitecture.Api\HeavenArchitecture.Api.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+    <Using Include="FluentAssertions" />
+  </ItemGroup>
+
+</Project>

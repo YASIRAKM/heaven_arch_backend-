@@ -1,0 +1,6626 @@
+{
+ "POST /api/v1/auth/login": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/auth/login",
+  "request": {
+   "email": "owner@heavenarchitecture.local",
+   "password": "Owner@12345",
+   "businessId": null,
+   "deviceId": "postman"
+  },
+  "response": {
+   "data": {
+    "accessToken": "eyJhbGciOiJIUzI1NiIs…",
+    "accessTokenExpiresAtUtc": "2026-10-26T19:27:43.0329313Z",
+    "expiresInSeconds": 3599,
+    "refreshToken": "q8Zt…(opaque, 64 chars)",
+    "refreshTokenExpiresAtUtc": "2026-11-25T18:27:43.0440917Z",
+    "user": {
+     "id": "11111111-1111-4111-8111-111111111111",
+     "fullName": "Heaven Architecture Owner",
+     "email": "owner@heavenarchitecture.local",
+     "role": "Owner",
+     "businessId": "22222222-2222-4222-8222-222222222222",
+     "businessName": "Heaven Architecture"
+    }
+   },
+   "meta": {}
+  },
+  "bytes": 1074
+ },
+ "GET /api/v1/auth/me": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/auth/me",
+  "request": null,
+  "response": {
+   "data": {
+    "id": "11111111-1111-4111-8111-111111111111",
+    "fullName": "Heaven Architecture Owner",
+    "email": "owner@heavenarchitecture.local",
+    "phone": null,
+    "role": "Owner",
+    "business": {
+     "id": "22222222-2222-4222-8222-222222222222",
+     "name": "Heaven Architecture",
+     "currency": "INR",
+     "timeZoneId": "Asia/Kolkata"
+    },
+    "memberships": [
+     {
+      "businessId": "22222222-2222-4222-8222-222222222222",
+      "businessName": "Heaven Architecture",
+      "role": "Owner",
+      "isDefault": true
+     }
+    ]
+   },
+   "meta": {}
+  },
+  "bytes": 442
+ },
+ "POST /api/v1/auth/refresh": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/auth/refresh",
+  "request": {
+   "refreshToken": "q8Zt…(opaque, 64 chars)"
+  },
+  "response": {
+   "data": {
+    "accessToken": "eyJhbGciOiJIUzI1NiIs…",
+    "accessTokenExpiresAtUtc": "2026-10-26T19:27:43.3033891Z",
+    "expiresInSeconds": 3599,
+    "refreshToken": "q8Zt…(opaque, 64 chars)",
+    "refreshTokenExpiresAtUtc": "2026-11-25T18:27:43.3035348Z",
+    "user": {
+     "id": "11111111-1111-4111-8111-111111111111",
+     "fullName": "Heaven Architecture Owner",
+     "email": "owner@heavenarchitecture.local",
+     "role": "Owner",
+     "businessId": "22222222-2222-4222-8222-222222222222",
+     "businessName": "Heaven Architecture"
+    }
+   },
+   "meta": {}
+  },
+  "bytes": 1074
+ },
+ "POST /api/v1/auth/switch-business": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/auth/switch-business",
+  "request": {
+   "businessId": "22222222-2222-4222-8222-222222222222"
+  },
+  "response": {
+   "data": {
+    "accessToken": "eyJhbGciOiJIUzI1NiIs…",
+    "accessTokenExpiresAtUtc": "2026-10-26T19:27:43.4302371Z",
+    "expiresInSeconds": 3599,
+    "refreshToken": "q8Zt…(opaque, 64 chars)",
+    "refreshTokenExpiresAtUtc": "2026-11-25T18:27:43.4319978Z",
+    "user": {
+     "id": "11111111-1111-4111-8111-111111111111",
+     "fullName": "Heaven Architecture Owner",
+     "email": "owner@heavenarchitecture.local",
+     "role": "Owner",
+     "businessId": "22222222-2222-4222-8222-222222222222",
+     "businessName": "Heaven Architecture"
+    }
+   },
+   "meta": {}
+  },
+  "bytes": 1074
+ },
+ "POST /api/v1/auth/register": {
+  "status": 201,
+  "statusText": "Created",
+  "contentType": "application/json",
+  "url": "/api/v1/auth/register",
+  "request": {
+   "businessName": "Postman Test Co 1793039264",
+   "fullName": "Postman Owner",
+   "email": "postman+1793039264@test.local",
+   "password": "Passw0rd!123",
+   "phone": null,
+   "currency": "INR",
+   "timeZoneId": "Asia/Kolkata"
+  },
+  "response": {
+   "data": {
+    "accessToken": "eyJhbGciOiJIUzI1NiIs…",
+    "accessTokenExpiresAtUtc": "2026-10-26T19:27:43.607438Z",
+    "expiresInSeconds": 3599,
+    "refreshToken": "q8Zt…(opaque, 64 chars)",
+    "refreshTokenExpiresAtUtc": "2026-11-25T18:27:43.6075871Z",
+    "user": {
+     "id": "b8c7f0a2-d0af-4803-bfb2-4e5e2d0c2de7",
+     "fullName": "Postman Owner",
+     "email": "postman+1793039264@test.local",
+     "role": "Owner",
+     "businessId": "71067498-4d29-4642-bedd-f167179ab106",
+     "businessName": "Postman Test Co 1793039264"
+    }
+   },
+   "meta": {}
+  },
+  "bytes": 1049
+ },
+ "POST /api/v1/auth/forgot-password": {
+  "status": 202,
+  "statusText": "Accepted",
+  "contentType": "application/json",
+  "url": "/api/v1/auth/forgot-password",
+  "request": {
+   "email": "owner@heavenarchitecture.local"
+  },
+  "response": {
+   "data": {
+    "message": "If the account exists, a reset code has been sent."
+   },
+   "meta": {}
+  },
+  "bytes": 83
+ },
+ "POST /api/v1/auth/reset-password": {
+  "status": 400,
+  "statusText": "Bad Request",
+  "contentType": "application/json",
+  "url": "/api/v1/auth/reset-password",
+  "request": {
+   "email": "owner@heavenarchitecture.local",
+   "token": "not-a-real-code",
+   "newPassword": "NewPassw0rd!"
+  },
+  "response": {
+   "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "One or more fields are invalid.",
+    "fields": {
+     "token": [
+      "Reset token is invalid or has expired."
+     ]
+    },
+    "traceId": "00-2efc6859b4161b5c70bf105c06e329b7-081d9622b02487a1-00"
+   }
+  },
+  "bytes": 211
+ },
+ "POST /api/v1/auth/change-password": {
+  "status": 400,
+  "statusText": "Bad Request",
+  "contentType": "application/json",
+  "url": "/api/v1/auth/change-password",
+  "request": {
+   "currentPassword": "wrong",
+   "newPassword": "Whatever123!"
+  },
+  "response": {
+   "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "One or more fields are invalid.",
+    "fields": {
+     "currentPassword": [
+      "Current password is incorrect."
+     ]
+    },
+    "traceId": "00-111940436b41a9992fa40bc470ef8fd9-1a2a8042ae3a6d2e-00"
+   }
+  },
+  "bytes": 213
+ },
+ "GET /api/v1/auth/google/start": {
+  "status": 400,
+  "statusText": "Bad Request",
+  "contentType": "application/json",
+  "url": "/api/v1/auth/google/start?returnUrl=",
+  "request": null,
+  "response": {
+   "error": {
+    "code": "GOOGLE_NOT_CONFIGURED",
+    "message": "Google sign-in is not configured. Set Authentication:Google:ClientId and ClientSecret.",
+    "fields": null,
+    "traceId": "00-f8aad8f854444c74b1c183564ffd97fa-f95bc4aaa53469b0-00"
+   }
+  },
+  "bytes": 223
+ },
+ "GET /api/v1/auth/google/complete": {
+  "status": 400,
+  "statusText": "Bad Request",
+  "contentType": "application/json",
+  "url": "/api/v1/auth/google/complete",
+  "request": null,
+  "response": {
+   "error": {
+    "code": "GOOGLE_NOT_CONFIGURED",
+    "message": "Google sign-in is not configured. Set Authentication:Google:ClientId and ClientSecret.",
+    "fields": null,
+    "traceId": "00-51ba37db45c1f04ed372dd8a72e2da4a-f0136963bfa28a79-00"
+   }
+  },
+  "bytes": 223
+ },
+ "GET /api/v1/business": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/business",
+  "request": null,
+  "response": {
+   "data": {
+    "id": "22222222-2222-4222-8222-222222222222",
+    "name": "Heaven Architecture",
+    "currency": "INR",
+    "timeZoneId": "Asia/Kolkata",
+    "address": "Bengaluru",
+    "phone": null,
+    "email": "owner@heavenarchitecture.local",
+    "weekStartsOn": "Monday",
+    "halfDayUnits": 0.5,
+    "leaveUnits": 0.0,
+    "monthlyToDailyDivisor": 26.0,
+    "quotationNumberPrefix": "QT",
+    "nextQuotationSequence": 8,
+    "settlementNumberPrefix": "ST",
+    "nextSettlementSequence": 4
+   },
+   "meta": {}
+  },
+  "bytes": 418
+ },
+ "PUT /api/v1/business": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/business",
+  "request": {
+   "name": "Heaven Architecture",
+   "currency": "INR",
+   "timeZoneId": "Asia/Kolkata",
+   "address": "Bengaluru",
+   "phone": null,
+   "email": "owner@heavenarchitecture.local",
+   "weekStartsOn": "Monday",
+   "halfDayUnits": 0.5,
+   "leaveUnits": 0,
+   "monthlyToDailyDivisor": 26,
+   "quotationNumberPrefix": "QT",
+   "settlementNumberPrefix": "ST"
+  },
+  "response": {
+   "data": {
+    "id": "22222222-2222-4222-8222-222222222222",
+    "name": "Heaven Architecture",
+    "currency": "INR",
+    "timeZoneId": "Asia/Kolkata",
+    "address": "Bengaluru",
+    "phone": null,
+    "email": "owner@heavenarchitecture.local",
+    "weekStartsOn": "Monday",
+    "halfDayUnits": 0.5,
+    "leaveUnits": 0,
+    "monthlyToDailyDivisor": 26,
+    "quotationNumberPrefix": "QT",
+    "nextQuotationSequence": 8,
+    "settlementNumberPrefix": "ST",
+    "nextSettlementSequence": 4
+   },
+   "meta": {}
+  },
+  "bytes": 411
+ },
+ "GET /api/v1/business/members": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/business/members",
+  "request": null,
+  "response": {
+   "data": [
+    {
+     "userId": "11111111-1111-4111-8111-111111111111",
+     "fullName": "Heaven Architecture Owner",
+     "email": "owner@heavenarchitecture.local",
+     "phone": null,
+     "role": "Owner",
+     "isActive": true,
+     "lastLoginAtUtc": "2026-10-26T18:27:43.032668Z"
+    },
+    {
+     "userId": "9280803d-3e6c-4141-aa01-e66783eef5fa",
+     "fullName": "Postman Supervisor",
+     "email": "supervisor+1793038463@test.local",
+     "phone": null,
+     "role": "SiteSupervisor",
+     "isActive": true,
+     "lastLoginAtUtc": null
+    },
+    "… 2 more"
+   ],
+   "meta": {}
+  },
+  "bytes": 858
+ },
+ "POST /api/v1/business/members": {
+  "status": 201,
+  "statusText": "Created",
+  "contentType": "application/json",
+  "url": "/api/v1/business/members",
+  "request": {
+   "email": "supervisor+1793039265@test.local",
+   "fullName": "Postman Supervisor",
+   "phone": null,
+   "password": "Member@12345",
+   "role": "SiteSupervisor"
+  },
+  "response": {
+   "data": {
+    "userId": "519d5b1e-0a6a-4352-a020-6271d8f6368c",
+    "fullName": "Postman Supervisor",
+    "email": "supervisor+1793039265@test.local",
+    "phone": null,
+    "role": "SiteSupervisor",
+    "isActive": true,
+    "lastLoginAtUtc": null
+   },
+   "meta": {}
+  },
+  "bytes": 218
+ },
+ "PUT /api/v1/business/members/{userId}": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/business/members/519d5b1e-0a6a-4352-a020-6271d8f6368c",
+  "request": {
+   "role": "SiteSupervisor",
+   "isActive": true
+  },
+  "response": {
+   "data": {
+    "userId": "519d5b1e-0a6a-4352-a020-6271d8f6368c",
+    "fullName": "Postman Supervisor",
+    "email": "supervisor+1793039265@test.local",
+    "phone": null,
+    "role": "SiteSupervisor",
+    "isActive": true,
+    "lastLoginAtUtc": null
+   },
+   "meta": {}
+  },
+  "bytes": 218
+ },
+ "POST /api/v1/clients": {
+  "status": 201,
+  "statusText": "Created",
+  "contentType": "application/json",
+  "url": "/api/v1/clients",
+  "request": {
+   "name": "Mr. Rahul Sharma",
+   "place": "Whitefield, Bengaluru",
+   "phone": "9880011223",
+   "email": "rahul.sharma@example.com",
+   "notes": "Postman run 1793039266"
+  },
+  "response": {
+   "data": {
+    "id": "0ce9ccac-ffbe-4184-867e-3062504162d9",
+    "name": "Mr. Rahul Sharma",
+    "place": "Whitefield, Bengaluru",
+    "phone": "9880011223",
+    "email": "rahul.sharma@example.com",
+    "notes": "Postman run 1793039266",
+    "isArchived": false,
+    "projectCount": 0,
+    "createdAtUtc": "2026-10-26T18:27:45.6682605Z",
+    "updatedAtUtc": "2026-10-26T18:27:45.6682605Z"
+   },
+   "meta": {}
+  },
+  "bytes": 339
+ },
+ "GET /api/v1/clients": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/clients?search=Sharma&page=1&pageSize=25",
+  "request": null,
+  "response": {
+   "data": [
+    {
+     "id": "0ce9ccac-ffbe-4184-867e-3062504162d9",
+     "name": "Mr. Rahul Sharma",
+     "place": "Whitefield, Bengaluru",
+     "phone": "9880011223",
+     "email": "rahul.sharma@example.com",
+     "notes": "Postman run 1793039266",
+     "isArchived": false,
+     "projectCount": 0,
+     "createdAtUtc": "2026-10-26T18:27:45.66826Z",
+     "updatedAtUtc": "2026-10-26T18:27:45.66826Z"
+    },
+    {
+     "id": "c1000000-0000-4000-8000-000000000001",
+     "name": "Mr. Rahul Sharma",
+     "place": "Whitefield, Bengaluru",
+     "phone": "9880011223",
+     "email": "rahul.sharma@example.com",
+     "notes": "G+1 residence",
+     "isArchived": false,
+     "projectCount": 1,
+     "createdAtUtc": "2026-10-26T18:04:48.480057Z",
+     "updatedAtUtc": "2026-10-26T18:04:48.480057Z"
+    }
+   ],
+   "meta": {
+    "page": 1,
+    "pageSize": 25,
+    "totalCount": 2,
+    "totalPages": 1
+   }
+  },
+  "bytes": 699
+ },
+ "GET /api/v1/clients/{clientId}": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/clients/0ce9ccac-ffbe-4184-867e-3062504162d9",
+  "request": null,
+  "response": {
+   "data": {
+    "id": "0ce9ccac-ffbe-4184-867e-3062504162d9",
+    "name": "Mr. Rahul Sharma",
+    "place": "Whitefield, Bengaluru",
+    "phone": "9880011223",
+    "email": "rahul.sharma@example.com",
+    "notes": "Postman run 1793039266",
+    "isArchived": false,
+    "projectCount": 0,
+    "createdAtUtc": "2026-10-26T18:27:45.66826Z",
+    "updatedAtUtc": "2026-10-26T18:27:45.66826Z"
+   },
+   "meta": {}
+  },
+  "bytes": 335
+ },
+ "PUT /api/v1/clients/{clientId}": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/clients/0ce9ccac-ffbe-4184-867e-3062504162d9",
+  "request": {
+   "name": "Mr. Rahul Sharma",
+   "place": "Whitefield, Bengaluru",
+   "phone": "9880011223",
+   "email": "rahul.sharma@example.com",
+   "notes": "Updated by Postman"
+  },
+  "response": {
+   "data": {
+    "id": "0ce9ccac-ffbe-4184-867e-3062504162d9",
+    "name": "Mr. Rahul Sharma",
+    "place": "Whitefield, Bengaluru",
+    "phone": "9880011223",
+    "email": "rahul.sharma@example.com",
+    "notes": "Updated by Postman",
+    "isArchived": false,
+    "projectCount": 0,
+    "createdAtUtc": "2026-10-26T18:27:45.66826Z",
+    "updatedAtUtc": "2026-10-26T18:27:46.0213278Z"
+   },
+   "meta": {}
+  },
+  "bytes": 333
+ },
+ "POST /api/v1/clients/{clientId}/projects": {
+  "status": 201,
+  "statusText": "Created",
+  "contentType": "application/json",
+  "url": "/api/v1/clients/0ce9ccac-ffbe-4184-867e-3062504162d9/projects",
+  "request": {
+   "name": "Villa - Whitefield 1793039266",
+   "category": "NewBuilding",
+   "siteAddress": "Plot 42, Palm Meadows",
+   "place": "Whitefield",
+   "groundFloorSqft": 1250.5,
+   "firstFloorSqft": 980.25,
+   "totalSqftOverride": null,
+   "designerName": "Ar. Meera Iyer",
+   "contractorName": "Heaven Architecture",
+   "status": "Active",
+   "startDate": "2026-10-01",
+   "endDate": null,
+   "notes": null
+  },
+  "response": {
+   "data": {
+    "id": "70b27364-8028-4379-9020-30ca5a48c4ce",
+    "clientId": "0ce9ccac-ffbe-4184-867e-3062504162d9",
+    "clientName": "Mr. Rahul Sharma",
+    "name": "Villa - Whitefield 1793039266",
+    "category": "NewBuilding",
+    "siteAddress": "Plot 42, Palm Meadows",
+    "place": "Whitefield",
+    "groundFloorSqft": 1250.5,
+    "firstFloorSqft": 980.25,
+    "totalSqft": 2230.75,
+    "totalSqftOverridden": false,
+    "designerName": "Ar. Meera Iyer",
+    "contractorName": "Heaven Architecture",
+    "status": "Active",
+    "startDate": "2026-10-01",
+    "endDate": null,
+    "notes": null,
+    "closedAtUtc": null,
+    "isArchived": false,
+    "createdAtUtc": "2026-10-26T18:27:46.1345826Z",
+    "updatedAtUtc": "2026-10-26T18:27:46.1345826Z"
+   },
+   "meta": {}
+  },
+  "bytes": 638
+ },
+ "GET /api/v1/clients/{clientId}/projects": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/clients/0ce9ccac-ffbe-4184-867e-3062504162d9/projects",
+  "request": null,
+  "response": {
+   "data": [
+    {
+     "id": "70b27364-8028-4379-9020-30ca5a48c4ce",
+     "clientId": "0ce9ccac-ffbe-4184-867e-3062504162d9",
+     "clientName": "Mr. Rahul Sharma",
+     "name": "Villa - Whitefield 1793039266",
+     "category": "NewBuilding",
+     "siteAddress": "Plot 42, Palm Meadows",
+     "place": "Whitefield",
+     "groundFloorSqft": 1250.5,
+     "firstFloorSqft": 980.25,
+     "totalSqft": 2230.75,
+     "totalSqftOverridden": false,
+     "designerName": "Ar. Meera Iyer",
+     "contractorName": "Heaven Architecture",
+     "status": "Active",
+     "startDate": "2026-10-01",
+     "endDate": null,
+     "notes": null,
+     "closedAtUtc": null,
+     "isArchived": false,
+     "createdAtUtc": "2026-10-26T18:27:46.134582Z",
+     "updatedAtUtc": "2026-10-26T18:27:46.134582Z"
+    }
+   ],
+   "meta": {
+    "page": 1,
+    "pageSize": 25,
+    "totalCount": 1,
+    "totalPages": 1
+   }
+  },
+  "bytes": 691
+ },
+ "GET /api/v1/projects": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/projects?status=Active&page=1&pageSize=25",
+  "request": null,
+  "response": {
+   "data": [
+    {
+     "id": "70b27364-8028-4379-9020-30ca5a48c4ce",
+     "clientId": "0ce9ccac-ffbe-4184-867e-3062504162d9",
+     "clientName": "Mr. Rahul Sharma",
+     "name": "Villa - Whitefield 1793039266",
+     "category": "NewBuilding",
+     "siteAddress": "Plot 42, Palm Meadows",
+     "place": "Whitefield",
+     "groundFloorSqft": 1250.5,
+     "firstFloorSqft": 980.25,
+     "totalSqft": 2230.75,
+     "totalSqftOverridden": false,
+     "designerName": "Ar. Meera Iyer",
+     "contractorName": "Heaven Architecture",
+     "status": "Active",
+     "startDate": "2026-10-01",
+     "endDate": null,
+     "notes": null,
+     "closedAtUtc": null,
+     "isArchived": false,
+     "createdAtUtc": "2026-10-26T18:27:46.134582Z",
+     "updatedAtUtc": "2026-10-26T18:27:46.134582Z"
+    },
+    {
+     "id": "06947489-9306-4deb-b88b-bbab24bba9ce",
+     "clientId": "80fceaa8-1028-4676-9f4f-be6f8313d920",
+     "clientName": "Mr. Rahul Sharma",
+     "name": "Villa - Whitefield (Postman)",
+     "category": "NewBuilding",
+     "siteAddress": "Plot 42, Palm Meadows",
+     "place": "Whitefield",
+     "groundFloorSqft": 1250.5,
+     "firstFloorSqft": 980.25,
+     "totalSqft": 2230.75,
+     "totalSqftOverridden": false,
+     "designerName": "Ar. Meera Iyer",
+     "contractorName": "Heaven Architecture",
+     "status": "Active",
+     "startDate": "2026-10-01",
+     "endDate": null,
+     "notes": "Updated",
+     "closedAtUtc": null,
+     "isArchived": false,
+     "createdAtUtc": "2026-10-26T18:15:15.138937Z",
+     "updatedAtUtc": "2026-10-26T18:15:29.006078Z"
+    },
+    "… 2 more"
+   ],
+   "meta": {
+    "page": 1,
+    "pageSize": 25,
+    "totalCount": 4,
+    "totalPages": 1
+   }
+  },
+  "bytes": 2557
+ },
+ "GET /api/v1/projects/{projectId}": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/projects/70b27364-8028-4379-9020-30ca5a48c4ce",
+  "request": null,
+  "response": {
+   "data": {
+    "project": {
+     "id": "70b27364-8028-4379-9020-30ca5a48c4ce",
+     "clientId": "0ce9ccac-ffbe-4184-867e-3062504162d9",
+     "clientName": "Mr. Rahul Sharma",
+     "name": "Villa - Whitefield 1793039266",
+     "category": "NewBuilding",
+     "siteAddress": "Plot 42, Palm Meadows",
+     "place": "Whitefield",
+     "groundFloorSqft": 1250.5,
+     "firstFloorSqft": 980.25,
+     "totalSqft": 2230.75,
+     "totalSqftOverridden": false,
+     "designerName": "Ar. Meera Iyer",
+     "contractorName": "Heaven Architecture",
+     "status": "Active",
+     "startDate": "2026-10-01",
+     "endDate": null,
+     "notes": null,
+     "closedAtUtc": null,
+     "isArchived": false,
+     "createdAtUtc": "2026-10-26T18:27:46.134582Z",
+     "updatedAtUtc": "2026-10-26T18:27:46.134582Z"
+    },
+    "balance": {
+     "credits": 0,
+     "debits": 0,
+     "balance": 0,
+     "approvedContractValue": 0,
+     "advancesReceived": 0.0
+    },
+    "attachments": [],
+    "assignedUserIds": []
+   },
+   "meta": {}
+  },
+  "bytes": 784
+ },
+ "PUT /api/v1/projects/{projectId}": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/projects/70b27364-8028-4379-9020-30ca5a48c4ce",
+  "request": {
+   "name": "Villa - Whitefield (Postman)",
+   "category": "NewBuilding",
+   "siteAddress": "Plot 42, Palm Meadows",
+   "place": "Whitefield",
+   "groundFloorSqft": 1250.5,
+   "firstFloorSqft": 980.25,
+   "totalSqftOverride": null,
+   "designerName": "Ar. Meera Iyer",
+   "contractorName": "Heaven Architecture",
+   "status": "Active",
+   "startDate": "2026-10-01",
+   "endDate": null,
+   "notes": "Updated"
+  },
+  "response": {
+   "data": {
+    "id": "70b27364-8028-4379-9020-30ca5a48c4ce",
+    "clientId": "0ce9ccac-ffbe-4184-867e-3062504162d9",
+    "clientName": "Mr. Rahul Sharma",
+    "name": "Villa - Whitefield (Postman)",
+    "category": "NewBuilding",
+    "siteAddress": "Plot 42, Palm Meadows",
+    "place": "Whitefield",
+    "groundFloorSqft": 1250.5,
+    "firstFloorSqft": 980.25,
+    "totalSqft": 2230.75,
+    "totalSqftOverridden": false,
+    "designerName": "Ar. Meera Iyer",
+    "contractorName": "Heaven Architecture",
+    "status": "Active",
+    "startDate": "2026-10-01",
+    "endDate": null,
+    "notes": "Updated",
+    "closedAtUtc": null,
+    "isArchived": false,
+    "createdAtUtc": "2026-10-26T18:27:46.134582Z",
+    "updatedAtUtc": "2026-10-26T18:27:47.333234Z"
+   },
+   "meta": {}
+  },
+  "bytes": 640
+ },
+ "POST /api/v1/projects/{projectId}/attachments": {
+  "status": 201,
+  "statusText": "Created",
+  "contentType": "application/json",
+  "url": "/api/v1/projects/70b27364-8028-4379-9020-30ca5a48c4ce/attachments",
+  "request": {
+   "multipart/form-data": [
+    "files=plan.pdf",
+    "files=receipt.png",
+    "type=GroundFloor",
+    "title=Ground floor plan"
+   ]
+  },
+  "response": {
+   "data": [
+    {
+     "id": "f6b7b7e3-92a4-46ee-bb7e-2e6bac4c9fe8",
+     "type": "GroundFloor",
+     "title": "Ground floor plan",
+     "file": {
+      "id": "9807076a-b67b-4b2c-907e-9c6e780f5c5f",
+      "originalFileName": "plan.pdf",
+      "contentType": "application/pdf",
+      "sizeBytes": 202,
+      "pageCount": 1,
+      "ownerType": "ProjectAttachment",
+      "ownerId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+      "url": "/api/v1/files/9807076a-b67b-4b2c-907e-9c6e780f5c5f?token=…",
+      "createdAtUtc": "2026-10-26T18:27:47.4836109Z"
+     }
+    },
+    {
+     "id": "6e4f38a5-6fa6-433f-a346-4e47ae6538a3",
+     "type": "GroundFloor",
+     "title": "Ground floor plan",
+     "file": {
+      "id": "004b4d3b-6593-428e-b981-dd7f7cda849c",
+      "originalFileName": "receipt.png",
+      "contentType": "image/png",
+      "sizeBytes": 70,
+      "pageCount": null,
+      "ownerType": "ProjectAttachment",
+      "ownerId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+      "url": "/api/v1/files/004b4d3b-6593-428e-b981-dd7f7cda849c?token=…",
+      "createdAtUtc": "2026-10-26T18:27:47.4836109Z"
+     }
+    }
+   ],
+   "meta": {}
+  },
+  "bytes": 1315
+ },
+ "GET /api/v1/projects/{projectId}/attachments": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/projects/70b27364-8028-4379-9020-30ca5a48c4ce/attachments",
+  "request": null,
+  "response": {
+   "data": [
+    {
+     "id": "6e4f38a5-6fa6-433f-a346-4e47ae6538a3",
+     "type": "GroundFloor",
+     "title": "Ground floor plan",
+     "file": {
+      "id": "004b4d3b-6593-428e-b981-dd7f7cda849c",
+      "originalFileName": "receipt.png",
+      "contentType": "image/png",
+      "sizeBytes": 70,
+      "pageCount": null,
+      "ownerType": "ProjectAttachment",
+      "ownerId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+      "url": "/api/v1/files/004b4d3b-6593-428e-b981-dd7f7cda849c?token=…",
+      "createdAtUtc": "2026-10-26T18:27:47.48361Z"
+     }
+    },
+    {
+     "id": "f6b7b7e3-92a4-46ee-bb7e-2e6bac4c9fe8",
+     "type": "GroundFloor",
+     "title": "Ground floor plan",
+     "file": {
+      "id": "9807076a-b67b-4b2c-907e-9c6e780f5c5f",
+      "originalFileName": "plan.pdf",
+      "contentType": "application/pdf",
+      "sizeBytes": 202,
+      "pageCount": 1,
+      "ownerType": "ProjectAttachment",
+      "ownerId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+      "url": "/api/v1/files/9807076a-b67b-4b2c-907e-9c6e780f5c5f?token=…",
+      "createdAtUtc": "2026-10-26T18:27:47.48361Z"
+     }
+    }
+   ],
+   "meta": {}
+  },
+  "bytes": 1311
+ },
+ "POST /api/v1/projects/{projectId}/assignments": {
+  "status": 201,
+  "statusText": "Created",
+  "contentType": "application/json",
+  "url": "/api/v1/projects/70b27364-8028-4379-9020-30ca5a48c4ce/assignments",
+  "request": {
+   "userId": "519d5b1e-0a6a-4352-a020-6271d8f6368c"
+  },
+  "response": {
+   "data": {
+    "userId": "519d5b1e-0a6a-4352-a020-6271d8f6368c",
+    "fullName": "Postman Supervisor",
+    "email": "supervisor+1793039265@test.local",
+    "role": "SiteSupervisor",
+    "assignedAtUtc": "2026-10-26T18:27:47.6892463Z"
+   },
+   "meta": {}
+  },
+  "bytes": 214
+ },
+ "GET /api/v1/projects/{projectId}/assignments": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/projects/70b27364-8028-4379-9020-30ca5a48c4ce/assignments",
+  "request": null,
+  "response": {
+   "data": [
+    {
+     "userId": "519d5b1e-0a6a-4352-a020-6271d8f6368c",
+     "fullName": "Postman Supervisor",
+     "email": "supervisor+1793039265@test.local",
+     "role": "SiteSupervisor",
+     "assignedAtUtc": "2026-10-26T18:27:47.689246Z"
+    }
+   ],
+   "meta": {}
+  },
+  "bytes": 215
+ },
+ "DELETE /api/v1/projects/{projectId}/assignments/{userId}": {
+  "status": 204,
+  "statusText": "No Content",
+  "contentType": "",
+  "url": "/api/v1/projects/70b27364-8028-4379-9020-30ca5a48c4ce/assignments/519d5b1e-0a6a-4352-a020-6271d8f6368c",
+  "request": null,
+  "response": null,
+  "bytes": 0
+ },
+ "GET /api/v1/quotation-templates": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/quotation-templates",
+  "request": null,
+  "response": {
+   "data": [
+    {
+     "id": "default-residential",
+     "name": "Residential construction (sample)",
+     "totalLabor": 212700,
+     "totalMaterialsAndDesign": 443500,
+     "designFees": 28500,
+     "grandTotal": 656200,
+     "phases": [
+      {
+       "name": "RCC Belt",
+       "kind": "Construction",
+       "sortOrder": 1,
+       "lines": [
+        {
+         "itemNo": "1.1",
+         "description": "Belt concrete",
+         "laborAmount": 20000,
+         "materialAmount": 40000,
+         "sortOrder": 1
+        },
+        {
+         "itemNo": "1.2",
+         "description": "Plinth waterproofing / DPC",
+         "laborAmount": 4000,
+         "materialAmount": 2000,
+         "sortOrder": 2
+        }
+       ]
+      },
+      {
+       "name": "Super Structure",
+       "kind": "Construction",
+       "sortOrder": 2,
+       "lines": [
+        {
+         "itemNo": "2.1",
+         "description": "Doors / window frames",
+         "laborAmount": 9500,
+         "materialAmount": 80000,
+         "sortOrder": 1
+        },
+        {
+         "itemNo": "2.2",
+         "description": "Laterite wall and 4-inch solid hollow bricks",
+         "laborAmount": 45000,
+         "materialAmount": 120000,
+         "sortOrder": 2
+        }
+       ]
+      },
+      "… 5 more"
+     ]
+    }
+   ],
+   "meta": {}
+  },
+  "bytes": 2086
+ },
+ "POST /api/v1/projects/{projectId}/quotations": {
+  "status": 201,
+  "statusText": "Created",
+  "contentType": "application/json",
+  "url": "/api/v1/projects/70b27364-8028-4379-9020-30ca5a48c4ce/quotations",
+  "request": {
+   "kind": "Initial",
+   "title": "G+1 residence — construction and design",
+   "quotationDate": "2026-10-02",
+   "validUntil": "2026-11-01",
+   "notes": null,
+   "phases": null,
+   "useDefaultTemplate": true
+  },
+  "response": {
+   "data": {
+    "id": "8efe3def-f1eb-47cf-b784-ae8602329a3d",
+    "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+    "projectName": "Villa - Whitefield (Postman)",
+    "quotationNumber": "QT-2026-0008",
+    "version": 1,
+    "rootQuotationId": "8efe3def-f1eb-47cf-b784-ae8602329a3d",
+    "previousVersionId": null,
+    "kind": "Initial",
+    "title": "G+1 residence — construction and design",
+    "quotationDate": "2026-10-02",
+    "validUntil": "2026-11-01",
+    "status": "Draft",
+    "constructionLaborSubtotal": 212700,
+    "constructionMaterialSubtotal": 415000,
+    "designFees": 28500,
+    "totalLabor": 212700,
+    "totalMaterialsAndDesign": 443500,
+    "grandTotal": 656200,
+    "notes": null,
+    "submittedAtUtc": null,
+    "approvedByUserId": null,
+    "approvedAtUtc": null,
+    "rejectedAtUtc": null,
+    "rejectReason": null,
+    "phases": [
+     {
+      "id": "c5c1529b-06d1-4fda-9a7d-eeafb3405656",
+      "name": "RCC Belt",
+      "kind": "Construction",
+      "sortOrder": 1,
+      "laborSubtotal": 24000,
+      "materialSubtotal": 42000,
+      "subtotal": 66000,
+      "lines": [
+       {
+        "id": "556f6790-069e-419d-91dc-e8c54c760c41",
+        "itemNo": "1.1",
+        "description": "Belt concrete",
+        "laborAmount": 20000,
+        "materialAmount": 40000,
+        "lineTotal": 60000,
+        "sortOrder": 1
+       },
+       {
+        "id": "58a41433-0ffa-4705-a7db-fd2df5593b4f",
+        "itemNo": "1.2",
+        "description": "Plinth waterproofing / DPC",
+        "laborAmount": 4000,
+        "materialAmount": 2000,
+        "lineTotal": 6000,
+        "sortOrder": 2
+       }
+      ]
+     },
+     {
+      "id": "c456c741-57f5-4f06-91f9-ddc1c8b1b90c",
+      "name": "Super Structure",
+      "kind": "Construction",
+      "sortOrder": 2,
+      "laborSubtotal": 54500,
+      "materialSubtotal": 200000,
+      "subtotal": 254500,
+      "lines": [
+       {
+        "id": "a570261e-6976-4d82-92d1-c47e412a3a2e",
+        "itemNo": "2.1",
+        "description": "Doors / window frames",
+        "laborAmount": 9500,
+        "materialAmount": 80000,
+        "lineTotal": 89500,
+        "sortOrder": 1
+       },
+       {
+        "id": "89cfbef1-9dba-46be-bcae-5c4d47322703",
+        "itemNo": "2.2",
+        "description": "Laterite wall and 4-inch solid hollow bricks",
+        "laborAmount": 45000,
+        "materialAmount": 120000,
+        "lineTotal": 165000,
+        "sortOrder": 2
+       }
+      ]
+     },
+     "… 5 more"
+    ],
+    "createdAtUtc": "2026-10-26T18:27:48.0809814Z",
+    "updatedAtUtc": "2026-10-26T18:27:48.0809814Z"
+   },
+   "meta": {}
+  },
+  "bytes": 4203
+ },
+ "GET /api/v1/quotations/{quotationId}": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/quotations/8efe3def-f1eb-47cf-b784-ae8602329a3d",
+  "request": null,
+  "response": {
+   "data": {
+    "id": "8efe3def-f1eb-47cf-b784-ae8602329a3d",
+    "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+    "projectName": "Villa - Whitefield (Postman)",
+    "quotationNumber": "QT-2026-0008",
+    "version": 1,
+    "rootQuotationId": "8efe3def-f1eb-47cf-b784-ae8602329a3d",
+    "previousVersionId": null,
+    "kind": "Initial",
+    "title": "G+1 residence — construction and design",
+    "quotationDate": "2026-10-02",
+    "validUntil": "2026-11-01",
+    "status": "Draft",
+    "constructionLaborSubtotal": 212700.0,
+    "constructionMaterialSubtotal": 415000.0,
+    "designFees": 28500.0,
+    "totalLabor": 212700.0,
+    "totalMaterialsAndDesign": 443500.0,
+    "grandTotal": 656200.0,
+    "notes": null,
+    "submittedAtUtc": null,
+    "approvedByUserId": null,
+    "approvedAtUtc": null,
+    "rejectedAtUtc": null,
+    "rejectReason": null,
+    "phases": [
+     {
+      "id": "c5c1529b-06d1-4fda-9a7d-eeafb3405656",
+      "name": "RCC Belt",
+      "kind": "Construction",
+      "sortOrder": 1,
+      "laborSubtotal": 24000.0,
+      "materialSubtotal": 42000.0,
+      "subtotal": 66000.0,
+      "lines": [
+       {
+        "id": "556f6790-069e-419d-91dc-e8c54c760c41",
+        "itemNo": "1.1",
+        "description": "Belt concrete",
+        "laborAmount": 20000.0,
+        "materialAmount": 40000.0,
+        "lineTotal": 60000.0,
+        "sortOrder": 1
+       },
+       {
+        "id": "58a41433-0ffa-4705-a7db-fd2df5593b4f",
+        "itemNo": "1.2",
+        "description": "Plinth waterproofing / DPC",
+        "laborAmount": 4000.0,
+        "materialAmount": 2000.0,
+        "lineTotal": 6000.0,
+        "sortOrder": 2
+       }
+      ]
+     },
+     {
+      "id": "c456c741-57f5-4f06-91f9-ddc1c8b1b90c",
+      "name": "Super Structure",
+      "kind": "Construction",
+      "sortOrder": 2,
+      "laborSubtotal": 54500.0,
+      "materialSubtotal": 200000.0,
+      "subtotal": 254500.0,
+      "lines": [
+       {
+        "id": "a570261e-6976-4d82-92d1-c47e412a3a2e",
+        "itemNo": "2.1",
+        "description": "Doors / window frames",
+        "laborAmount": 9500.0,
+        "materialAmount": 80000.0,
+        "lineTotal": 89500.0,
+        "sortOrder": 1
+       },
+       {
+        "id": "89cfbef1-9dba-46be-bcae-5c4d47322703",
+        "itemNo": "2.2",
+        "description": "Laterite wall and 4-inch solid hollow bricks",
+        "laborAmount": 45000.0,
+        "materialAmount": 120000.0,
+        "lineTotal": 165000.0,
+        "sortOrder": 2
+       }
+      ]
+     },
+     "… 5 more"
+    ],
+    "createdAtUtc": "2026-10-26T18:27:48.080981Z",
+    "updatedAtUtc": "2026-10-26T18:27:48.080981Z"
+   },
+   "meta": {}
+  },
+  "bytes": 4390
+ },
+ "PUT /api/v1/quotations/{quotationId}": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/quotations/8efe3def-f1eb-47cf-b784-ae8602329a3d",
+  "request": {
+   "kind": "Initial",
+   "title": "G+1 residence — construction and design",
+   "quotationDate": "2026-10-02",
+   "validUntil": "2026-11-15",
+   "notes": "Validity extended",
+   "phases": null,
+   "useDefaultTemplate": true
+  },
+  "response": {
+   "data": {
+    "id": "8efe3def-f1eb-47cf-b784-ae8602329a3d",
+    "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+    "projectName": "Villa - Whitefield (Postman)",
+    "quotationNumber": "QT-2026-0008",
+    "version": 1,
+    "rootQuotationId": "8efe3def-f1eb-47cf-b784-ae8602329a3d",
+    "previousVersionId": null,
+    "kind": "Initial",
+    "title": "G+1 residence — construction and design",
+    "quotationDate": "2026-10-02",
+    "validUntil": "2026-11-15",
+    "status": "Draft",
+    "constructionLaborSubtotal": 212700,
+    "constructionMaterialSubtotal": 415000,
+    "designFees": 28500,
+    "totalLabor": 212700,
+    "totalMaterialsAndDesign": 443500,
+    "grandTotal": 656200,
+    "notes": "Validity extended",
+    "submittedAtUtc": null,
+    "approvedByUserId": null,
+    "approvedAtUtc": null,
+    "rejectedAtUtc": null,
+    "rejectReason": null,
+    "phases": [
+     {
+      "id": "f918e5e5-4b1c-41f2-9549-08debe87c5f9",
+      "name": "RCC Belt",
+      "kind": "Construction",
+      "sortOrder": 1,
+      "laborSubtotal": 24000,
+      "materialSubtotal": 42000,
+      "subtotal": 66000,
+      "lines": [
+       {
+        "id": "e53937cd-a724-401e-9e40-7e8a744314f6",
+        "itemNo": "1.1",
+        "description": "Belt concrete",
+        "laborAmount": 20000,
+        "materialAmount": 40000,
+        "lineTotal": 60000,
+        "sortOrder": 1
+       },
+       {
+        "id": "c1b829bd-380c-47e8-8aa8-4aeb77cd880f",
+        "itemNo": "1.2",
+        "description": "Plinth waterproofing / DPC",
+        "laborAmount": 4000,
+        "materialAmount": 2000,
+        "lineTotal": 6000,
+        "sortOrder": 2
+       }
+      ]
+     },
+     {
+      "id": "a025927b-c842-4278-9ef5-14a1c498129d",
+      "name": "Super Structure",
+      "kind": "Construction",
+      "sortOrder": 2,
+      "laborSubtotal": 54500,
+      "materialSubtotal": 200000,
+      "subtotal": 254500,
+      "lines": [
+       {
+        "id": "cfe2fd24-550b-4d4f-939d-2ddfcd59952c",
+        "itemNo": "2.1",
+        "description": "Doors / window frames",
+        "laborAmount": 9500,
+        "materialAmount": 80000,
+        "lineTotal": 89500,
+        "sortOrder": 1
+       },
+       {
+        "id": "7e0a91db-877c-45a7-bf36-aef52536031e",
+        "itemNo": "2.2",
+        "description": "Laterite wall and 4-inch solid hollow bricks",
+        "laborAmount": 45000,
+        "materialAmount": 120000,
+        "lineTotal": 165000,
+        "sortOrder": 2
+       }
+      ]
+     },
+     "… 5 more"
+    ],
+    "createdAtUtc": "2026-10-26T18:27:48.080981Z",
+    "updatedAtUtc": "2026-10-26T18:27:48.3201346Z"
+   },
+   "meta": {}
+  },
+  "bytes": 4217
+ },
+ "POST /api/v1/quotations/{quotationId}/submit": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/quotations/8efe3def-f1eb-47cf-b784-ae8602329a3d/submit",
+  "request": null,
+  "response": {
+   "data": {
+    "id": "8efe3def-f1eb-47cf-b784-ae8602329a3d",
+    "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+    "projectName": "Villa - Whitefield (Postman)",
+    "quotationNumber": "QT-2026-0008",
+    "version": 1,
+    "rootQuotationId": "8efe3def-f1eb-47cf-b784-ae8602329a3d",
+    "previousVersionId": null,
+    "kind": "Initial",
+    "title": "G+1 residence — construction and design",
+    "quotationDate": "2026-10-02",
+    "validUntil": "2026-11-15",
+    "status": "Submitted",
+    "constructionLaborSubtotal": 212700.0,
+    "constructionMaterialSubtotal": 415000.0,
+    "designFees": 28500.0,
+    "totalLabor": 212700.0,
+    "totalMaterialsAndDesign": 443500.0,
+    "grandTotal": 656200.0,
+    "notes": "Validity extended",
+    "submittedAtUtc": "2026-10-26T18:27:48.4436668Z",
+    "approvedByUserId": null,
+    "approvedAtUtc": null,
+    "rejectedAtUtc": null,
+    "rejectReason": null,
+    "phases": [
+     {
+      "id": "f918e5e5-4b1c-41f2-9549-08debe87c5f9",
+      "name": "RCC Belt",
+      "kind": "Construction",
+      "sortOrder": 1,
+      "laborSubtotal": 24000.0,
+      "materialSubtotal": 42000.0,
+      "subtotal": 66000.0,
+      "lines": [
+       {
+        "id": "e53937cd-a724-401e-9e40-7e8a744314f6",
+        "itemNo": "1.1",
+        "description": "Belt concrete",
+        "laborAmount": 20000.0,
+        "materialAmount": 40000.0,
+        "lineTotal": 60000.0,
+        "sortOrder": 1
+       },
+       {
+        "id": "c1b829bd-380c-47e8-8aa8-4aeb77cd880f",
+        "itemNo": "1.2",
+        "description": "Plinth waterproofing / DPC",
+        "laborAmount": 4000.0,
+        "materialAmount": 2000.0,
+        "lineTotal": 6000.0,
+        "sortOrder": 2
+       }
+      ]
+     },
+     {
+      "id": "a025927b-c842-4278-9ef5-14a1c498129d",
+      "name": "Super Structure",
+      "kind": "Construction",
+      "sortOrder": 2,
+      "laborSubtotal": 54500.0,
+      "materialSubtotal": 200000.0,
+      "subtotal": 254500.0,
+      "lines": [
+       {
+        "id": "cfe2fd24-550b-4d4f-939d-2ddfcd59952c",
+        "itemNo": "2.1",
+        "description": "Doors / window frames",
+        "laborAmount": 9500.0,
+        "materialAmount": 80000.0,
+        "lineTotal": 89500.0,
+        "sortOrder": 1
+       },
+       {
+        "id": "7e0a91db-877c-45a7-bf36-aef52536031e",
+        "itemNo": "2.2",
+        "description": "Laterite wall and 4-inch solid hollow bricks",
+        "laborAmount": 45000.0,
+        "materialAmount": 120000.0,
+        "lineTotal": 165000.0,
+        "sortOrder": 2
+       }
+      ]
+     },
+     "… 5 more"
+    ],
+    "createdAtUtc": "2026-10-26T18:27:48.080981Z",
+    "updatedAtUtc": "2026-10-26T18:27:48.4445313Z"
+   },
+   "meta": {}
+  },
+  "bytes": 4436
+ },
+ "POST /api/v1/quotations/{quotationId}/approve": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/quotations/8efe3def-f1eb-47cf-b784-ae8602329a3d/approve",
+  "request": {
+   "notes": "Approved by client on call"
+  },
+  "response": {
+   "data": {
+    "id": "8efe3def-f1eb-47cf-b784-ae8602329a3d",
+    "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+    "projectName": "Villa - Whitefield (Postman)",
+    "quotationNumber": "QT-2026-0008",
+    "version": 1,
+    "rootQuotationId": "8efe3def-f1eb-47cf-b784-ae8602329a3d",
+    "previousVersionId": null,
+    "kind": "Initial",
+    "title": "G+1 residence — construction and design",
+    "quotationDate": "2026-10-02",
+    "validUntil": "2026-11-15",
+    "status": "Approved",
+    "constructionLaborSubtotal": 212700.0,
+    "constructionMaterialSubtotal": 415000.0,
+    "designFees": 28500.0,
+    "totalLabor": 212700.0,
+    "totalMaterialsAndDesign": 443500.0,
+    "grandTotal": 656200.0,
+    "notes": "Validity extended\nApproved by client on call",
+    "submittedAtUtc": "2026-10-26T18:27:48.443666Z",
+    "approvedByUserId": "11111111-1111-4111-8111-111111111111",
+    "approvedAtUtc": "2026-10-26T18:27:48.5668925Z",
+    "rejectedAtUtc": null,
+    "rejectReason": null,
+    "phases": [
+     {
+      "id": "f918e5e5-4b1c-41f2-9549-08debe87c5f9",
+      "name": "RCC Belt",
+      "kind": "Construction",
+      "sortOrder": 1,
+      "laborSubtotal": 24000.0,
+      "materialSubtotal": 42000.0,
+      "subtotal": 66000.0,
+      "lines": [
+       {
+        "id": "e53937cd-a724-401e-9e40-7e8a744314f6",
+        "itemNo": "1.1",
+        "description": "Belt concrete",
+        "laborAmount": 20000.0,
+        "materialAmount": 40000.0,
+        "lineTotal": 60000.0,
+        "sortOrder": 1
+       },
+       {
+        "id": "c1b829bd-380c-47e8-8aa8-4aeb77cd880f",
+        "itemNo": "1.2",
+        "description": "Plinth waterproofing / DPC",
+        "laborAmount": 4000.0,
+        "materialAmount": 2000.0,
+        "lineTotal": 6000.0,
+        "sortOrder": 2
+       }
+      ]
+     },
+     {
+      "id": "a025927b-c842-4278-9ef5-14a1c498129d",
+      "name": "Super Structure",
+      "kind": "Construction",
+      "sortOrder": 2,
+      "laborSubtotal": 54500.0,
+      "materialSubtotal": 200000.0,
+      "subtotal": 254500.0,
+      "lines": [
+       {
+        "id": "cfe2fd24-550b-4d4f-939d-2ddfcd59952c",
+        "itemNo": "2.1",
+        "description": "Doors / window frames",
+        "laborAmount": 9500.0,
+        "materialAmount": 80000.0,
+        "lineTotal": 89500.0,
+        "sortOrder": 1
+       },
+       {
+        "id": "7e0a91db-877c-45a7-bf36-aef52536031e",
+        "itemNo": "2.2",
+        "description": "Laterite wall and 4-inch solid hollow bricks",
+        "laborAmount": 45000.0,
+        "materialAmount": 120000.0,
+        "lineTotal": 165000.0,
+        "sortOrder": 2
+       }
+      ]
+     },
+     "… 5 more"
+    ],
+    "createdAtUtc": "2026-10-26T18:27:48.080981Z",
+    "updatedAtUtc": "2026-10-26T18:27:48.5689702Z"
+   },
+   "meta": {}
+  },
+  "bytes": 4522
+ },
+ "GET /api/v1/projects/{projectId}/quotations": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/projects/70b27364-8028-4379-9020-30ca5a48c4ce/quotations",
+  "request": null,
+  "response": {
+   "data": [
+    {
+     "id": "8efe3def-f1eb-47cf-b784-ae8602329a3d",
+     "quotationNumber": "QT-2026-0008",
+     "version": 1,
+     "kind": "Initial",
+     "title": "G+1 residence — construction and design",
+     "quotationDate": "2026-10-02",
+     "status": "Approved",
+     "grandTotal": 656200.0,
+     "approvedAtUtc": "2026-10-26T18:27:48.566892Z"
+    }
+   ],
+   "meta": {}
+  },
+  "bytes": 298
+ },
+ "GET /api/v1/quotations/{quotationId}/pdf": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/pdf",
+  "url": "/api/v1/quotations/8efe3def-f1eb-47cf-b784-ae8602329a3d/pdf",
+  "request": null,
+  "response": null,
+  "bytes": 77163
+ },
+ "POST /api/v1/quotations/{quotationId}/revise": {
+  "status": 201,
+  "statusText": "Created",
+  "contentType": "application/json",
+  "url": "/api/v1/quotations/8efe3def-f1eb-47cf-b784-ae8602329a3d/revise",
+  "request": null,
+  "response": {
+   "data": {
+    "id": "6f66486a-978b-4c36-b4fb-08d6bdab18fc",
+    "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+    "projectName": "Villa - Whitefield (Postman)",
+    "quotationNumber": "QT-2026-0008",
+    "version": 2,
+    "rootQuotationId": "8efe3def-f1eb-47cf-b784-ae8602329a3d",
+    "previousVersionId": "8efe3def-f1eb-47cf-b784-ae8602329a3d",
+    "kind": "Initial",
+    "title": "G+1 residence — construction and design",
+    "quotationDate": "2026-10-26",
+    "validUntil": "2026-11-15",
+    "status": "Draft",
+    "constructionLaborSubtotal": 212700.0,
+    "constructionMaterialSubtotal": 415000.0,
+    "designFees": 28500.0,
+    "totalLabor": 212700.0,
+    "totalMaterialsAndDesign": 443500.0,
+    "grandTotal": 656200.0,
+    "notes": "Validity extended\nApproved by client on call",
+    "submittedAtUtc": null,
+    "approvedByUserId": null,
+    "approvedAtUtc": null,
+    "rejectedAtUtc": null,
+    "rejectReason": null,
+    "phases": [
+     {
+      "id": "dbbfd8ac-a956-4458-8609-af7cd4dda6eb",
+      "name": "RCC Belt",
+      "kind": "Construction",
+      "sortOrder": 1,
+      "laborSubtotal": 24000.0,
+      "materialSubtotal": 42000.0,
+      "subtotal": 66000.0,
+      "lines": [
+       {
+        "id": "21e70d99-71e4-41c0-b2ed-a4edac804689",
+        "itemNo": "1.1",
+        "description": "Belt concrete",
+        "laborAmount": 20000.0,
+        "materialAmount": 40000.0,
+        "lineTotal": 60000.0,
+        "sortOrder": 1
+       },
+       {
+        "id": "fe88cef2-3f9f-4de0-b4d3-6f40f9c9f01b",
+        "itemNo": "1.2",
+        "description": "Plinth waterproofing / DPC",
+        "laborAmount": 4000.0,
+        "materialAmount": 2000.0,
+        "lineTotal": 6000.0,
+        "sortOrder": 2
+       }
+      ]
+     },
+     {
+      "id": "0274203e-8f8f-4157-ba3f-caf0ff56a4da",
+      "name": "Super Structure",
+      "kind": "Construction",
+      "sortOrder": 2,
+      "laborSubtotal": 54500.0,
+      "materialSubtotal": 200000.0,
+      "subtotal": 254500.0,
+      "lines": [
+       {
+        "id": "4b050a9a-88e5-4cc1-8a99-878dea322be7",
+        "itemNo": "2.1",
+        "description": "Doors / window frames",
+        "laborAmount": 9500.0,
+        "materialAmount": 80000.0,
+        "lineTotal": 89500.0,
+        "sortOrder": 1
+       },
+       {
+        "id": "5366e20b-5ac2-499e-8b5c-0a6f171d2598",
+        "itemNo": "2.2",
+        "description": "Laterite wall and 4-inch solid hollow bricks",
+        "laborAmount": 45000.0,
+        "materialAmount": 120000.0,
+        "lineTotal": 165000.0,
+        "sortOrder": 2
+       }
+      ]
+     },
+     "… 5 more"
+    ],
+    "createdAtUtc": "2026-10-26T18:27:49.6195867Z",
+    "updatedAtUtc": "2026-10-26T18:27:49.6195867Z"
+   },
+   "meta": {}
+  },
+  "bytes": 4469
+ },
+ "POST /api/v1/quotations/{quotationId}/reject": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/quotations/6f66486a-978b-4c36-b4fb-08d6bdab18fc/reject",
+  "request": {
+   "reason": "Client keeps the original scope"
+  },
+  "response": {
+   "data": {
+    "id": "6f66486a-978b-4c36-b4fb-08d6bdab18fc",
+    "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+    "projectName": "Villa - Whitefield (Postman)",
+    "quotationNumber": "QT-2026-0008",
+    "version": 2,
+    "rootQuotationId": "8efe3def-f1eb-47cf-b784-ae8602329a3d",
+    "previousVersionId": "8efe3def-f1eb-47cf-b784-ae8602329a3d",
+    "kind": "Initial",
+    "title": "G+1 residence — construction and design",
+    "quotationDate": "2026-10-26",
+    "validUntil": "2026-11-15",
+    "status": "Rejected",
+    "constructionLaborSubtotal": 212700.0,
+    "constructionMaterialSubtotal": 415000.0,
+    "designFees": 28500.0,
+    "totalLabor": 212700.0,
+    "totalMaterialsAndDesign": 443500.0,
+    "grandTotal": 656200.0,
+    "notes": "Validity extended\nApproved by client on call",
+    "submittedAtUtc": "2026-10-26T18:27:49.720847Z",
+    "approvedByUserId": null,
+    "approvedAtUtc": null,
+    "rejectedAtUtc": "2026-10-26T18:27:49.8315919Z",
+    "rejectReason": "Client keeps the original scope",
+    "phases": [
+     {
+      "id": "dbbfd8ac-a956-4458-8609-af7cd4dda6eb",
+      "name": "RCC Belt",
+      "kind": "Construction",
+      "sortOrder": 1,
+      "laborSubtotal": 24000.0,
+      "materialSubtotal": 42000.0,
+      "subtotal": 66000.0,
+      "lines": [
+       {
+        "id": "21e70d99-71e4-41c0-b2ed-a4edac804689",
+        "itemNo": "1.1",
+        "description": "Belt concrete",
+        "laborAmount": 20000.0,
+        "materialAmount": 40000.0,
+        "lineTotal": 60000.0,
+        "sortOrder": 1
+       },
+       {
+        "id": "fe88cef2-3f9f-4de0-b4d3-6f40f9c9f01b",
+        "itemNo": "1.2",
+        "description": "Plinth waterproofing / DPC",
+        "laborAmount": 4000.0,
+        "materialAmount": 2000.0,
+        "lineTotal": 6000.0,
+        "sortOrder": 2
+       }
+      ]
+     },
+     {
+      "id": "0274203e-8f8f-4157-ba3f-caf0ff56a4da",
+      "name": "Super Structure",
+      "kind": "Construction",
+      "sortOrder": 2,
+      "laborSubtotal": 54500.0,
+      "materialSubtotal": 200000.0,
+      "subtotal": 254500.0,
+      "lines": [
+       {
+        "id": "4b050a9a-88e5-4cc1-8a99-878dea322be7",
+        "itemNo": "2.1",
+        "description": "Doors / window frames",
+        "laborAmount": 9500.0,
+        "materialAmount": 80000.0,
+        "lineTotal": 89500.0,
+        "sortOrder": 1
+       },
+       {
+        "id": "5366e20b-5ac2-499e-8b5c-0a6f171d2598",
+        "itemNo": "2.2",
+        "description": "Laterite wall and 4-inch solid hollow bricks",
+        "laborAmount": 45000.0,
+        "materialAmount": 120000.0,
+        "lineTotal": 165000.0,
+        "sortOrder": 2
+       }
+      ]
+     },
+     "… 5 more"
+    ],
+    "createdAtUtc": "2026-10-26T18:27:49.619586Z",
+    "updatedAtUtc": "2026-10-26T18:27:49.8316766Z"
+   },
+   "meta": {}
+  },
+  "bytes": 4551
+ },
+ "POST /api/v1/projects/{projectId}/advances": {
+  "status": 201,
+  "statusText": "Created",
+  "contentType": "application/json",
+  "url": "/api/v1/projects/70b27364-8028-4379-9020-30ca5a48c4ce/advances",
+  "request": {
+   "receivedDate": "2026-10-05",
+   "amount": 200000,
+   "mode": "Bank",
+   "cashAccountId": null,
+   "reference": "RTGS-1793039270",
+   "notes": "First advance"
+  },
+  "response": {
+   "data": {
+    "id": "026a4aa5-349a-4c37-b69b-bbed0f5e5a61",
+    "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+    "receivedDate": "2026-10-05",
+    "amount": 200000,
+    "mode": "Bank",
+    "cashAccountId": "44444444-4444-4444-8444-444444444441",
+    "reference": "RTGS-1793039270",
+    "notes": "First advance",
+    "status": "Active",
+    "createdAtUtc": "2026-10-26T18:27:50.244667Z"
+   },
+   "meta": {}
+  },
+  "bytes": 345
+ },
+ "GET /api/v1/projects/{projectId}/advances": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/projects/70b27364-8028-4379-9020-30ca5a48c4ce/advances",
+  "request": null,
+  "response": {
+   "data": [
+    {
+     "id": "026a4aa5-349a-4c37-b69b-bbed0f5e5a61",
+     "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+     "receivedDate": "2026-10-05",
+     "amount": 200000.0,
+     "mode": "Bank",
+     "cashAccountId": "44444444-4444-4444-8444-444444444441",
+     "reference": "RTGS-1793039270",
+     "notes": "First advance",
+     "status": "Active",
+     "createdAtUtc": "2026-10-26T18:27:50.244667Z"
+    }
+   ],
+   "meta": {}
+  },
+  "bytes": 350
+ },
+ "GET /api/v1/projects/{projectId}/ledger": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/projects/70b27364-8028-4379-9020-30ca5a48c4ce/ledger?from=2026-10-01&to=2026-12-31",
+  "request": null,
+  "response": {
+   "data": {
+    "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+    "projectName": "Villa - Whitefield (Postman)",
+    "from": "2026-10-01",
+    "to": "2026-12-31",
+    "opening": 0,
+    "credits": 906200.0,
+    "debits": 0,
+    "closing": 906200.0,
+    "signConvention": "Credit = approved quotations/variations, client advances, material returns. Debit = material cost, labour, site and vehicle expenses. Balance = credits − deb…",
+    "entries": [
+     {
+      "id": "6446d476-6a92-4d66-beb9-faec60c62a72",
+      "entryDate": "2026-10-05",
+      "direction": "Credit",
+      "kind": "ClientAdvance",
+      "amount": 200000.0,
+      "description": "Client advance (RTGS-1793039270)",
+      "sourceType": "ClientAdvance",
+      "sourceId": "026a4aa5-349a-4c37-b69b-bbed0f5e5a61",
+      "reversesEntryId": null,
+      "isReversed": false,
+      "runningBalance": 200000.0
+     },
+     {
+      "id": "515282e9-fc43-49ae-9d3c-80e407412042",
+      "entryDate": "2026-10-26",
+      "direction": "Credit",
+      "kind": "QuotationApproved",
+      "amount": 656200.0,
+      "description": "Approved quotation QT-2026-0008 v1",
+      "sourceType": "Quotation",
+      "sourceId": "8efe3def-f1eb-47cf-b784-ae8602329a3d",
+      "reversesEntryId": null,
+      "isReversed": false,
+      "runningBalance": 856200.0
+     },
+     "… 1 more"
+    ]
+   },
+   "meta": {}
+  },
+  "bytes": 1408
+ },
+ "GET /api/v1/cash-accounts": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/cash-accounts",
+  "request": null,
+  "response": {
+   "data": [
+    {
+     "id": "44444444-4444-4444-8444-444444444441",
+     "name": "Cash in hand",
+     "type": "Cash",
+     "openingBalance": 0.0,
+     "openingDate": "2026-09-01",
+     "isDefault": true,
+     "isActive": true,
+     "currentBalance": 645610.0
+    },
+    {
+     "id": "44444444-4444-4444-8444-444444444442",
+     "name": "Bank",
+     "type": "Bank",
+     "openingBalance": 0.0,
+     "openingDate": "2026-09-01",
+     "isDefault": false,
+     "isActive": true,
+     "currentBalance": -28431.0
+    },
+    "… 2 more"
+   ],
+   "meta": {}
+  },
+  "bytes": 799
+ },
+ "POST /api/v1/cash-accounts": {
+  "status": 201,
+  "statusText": "Created",
+  "contentType": "application/json",
+  "url": "/api/v1/cash-accounts",
+  "request": {
+   "name": "Petty cash 1793039271",
+   "type": "Cash",
+   "openingBalance": 2000,
+   "openingDate": "2026-10-01",
+   "isDefault": false,
+   "isActive": true
+  },
+  "response": {
+   "data": {
+    "id": "842e135b-4336-4720-86e3-95d2da0cd45c",
+    "name": "Petty cash 1793039271",
+    "type": "Cash",
+    "openingBalance": 2000,
+    "openingDate": "2026-10-01",
+    "isDefault": false,
+    "isActive": true,
+    "currentBalance": 2000
+   },
+   "meta": {}
+  },
+  "bytes": 214
+ },
+ "PUT /api/v1/cash-accounts/{accountId}": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/cash-accounts/842e135b-4336-4720-86e3-95d2da0cd45c",
+  "request": {
+   "name": "Petty cash 1793039271",
+   "type": "Cash",
+   "openingBalance": 2500,
+   "openingDate": "2026-10-01",
+   "isDefault": false,
+   "isActive": true
+  },
+  "response": {
+   "data": {
+    "id": "842e135b-4336-4720-86e3-95d2da0cd45c",
+    "name": "Petty cash 1793039271",
+    "type": "Cash",
+    "openingBalance": 2500.0,
+    "openingDate": "2026-10-01",
+    "isDefault": false,
+    "isActive": true,
+    "currentBalance": 2500.0
+   },
+   "meta": {}
+  },
+  "bytes": 220
+ },
+ "POST /api/v1/cashbook/entries": {
+  "status": 201,
+  "statusText": "Created",
+  "contentType": "application/json",
+  "url": "/api/v1/cashbook/entries",
+  "request": {
+   "accountId": "44444444-4444-4444-8444-444444444442",
+   "entryDate": "2026-10-31",
+   "direction": "Outflow",
+   "amount": 118,
+   "description": "Bank charges",
+   "projectId": null
+  },
+  "response": {
+   "data": {
+    "id": "b21805b3-01be-4915-a9af-487e91bfaeb7",
+    "entryDate": "2026-10-31",
+    "accountId": "44444444-4444-4444-8444-444444444442",
+    "accountName": "Bank",
+    "direction": "Outflow",
+    "amount": 118,
+    "description": "Bank charges",
+    "sourceType": "ManualCashEntry",
+    "sourceId": "5acb3f74-1cb9-4381-9e78-d85bd91ec99f",
+    "projectId": null,
+    "reconciliationState": "Unreconciled",
+    "reversesEntryId": null,
+    "isReversed": false
+   },
+   "meta": {}
+  },
+  "bytes": 402
+ },
+ "POST /api/v1/cashbook/transfers": {
+  "status": 201,
+  "statusText": "Created",
+  "contentType": "application/json",
+  "url": "/api/v1/cashbook/transfers",
+  "request": {
+   "fromAccountId": "44444444-4444-4444-8444-444444444442",
+   "toAccountId": "44444444-4444-4444-8444-444444444441",
+   "transferDate": "2026-10-06",
+   "amount": 25000,
+   "description": null
+  },
+  "response": {
+   "data": [
+    {
+     "id": "694a8645-990b-4e45-a5f8-5866ad4942bd",
+     "entryDate": "2026-10-06",
+     "accountId": "44444444-4444-4444-8444-444444444442",
+     "accountName": "Bank",
+     "direction": "Outflow",
+     "amount": 25000,
+     "description": "Transfer Bank → Cash in hand",
+     "sourceType": "CashTransfer",
+     "sourceId": "02b42ef9-e618-4670-98d9-88d1e73cb6e5",
+     "projectId": null,
+     "reconciliationState": "Unreconciled",
+     "reversesEntryId": null,
+     "isReversed": false
+    },
+    {
+     "id": "f9e4fa31-94e3-4731-a2a4-3f43696dfbb3",
+     "entryDate": "2026-10-06",
+     "accountId": "44444444-4444-4444-8444-444444444441",
+     "accountName": "Cash in hand",
+     "direction": "Inflow",
+     "amount": 25000,
+     "description": "Transfer Bank → Cash in hand",
+     "sourceType": "CashTransfer",
+     "sourceId": "02b42ef9-e618-4670-98d9-88d1e73cb6e5",
+     "projectId": null,
+     "reconciliationState": "Unreconciled",
+     "reversesEntryId": null,
+     "isReversed": false
+    }
+   ],
+   "meta": {}
+  },
+  "bytes": 829
+ },
+ "POST /api/v1/cashbook/reconcile": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/cashbook/reconcile",
+  "request": {
+   "entryIds": [
+    "694a8645-990b-4e45-a5f8-5866ad4942bd"
+   ],
+   "reconciled": true
+  },
+  "response": {
+   "data": {
+    "updated": 1
+   },
+   "meta": {}
+  },
+  "bytes": 32
+ },
+ "GET /api/v1/cashbook": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/cashbook?from=2026-10-01&to=2026-12-31",
+  "request": null,
+  "response": {
+   "data": {
+    "from": "2026-10-01",
+    "to": "2026-12-31",
+    "accountId": null,
+    "opening": 101420.0,
+    "inflows": 984300.0,
+    "outflows": 461159.0,
+    "closing": 624561.0,
+    "rule": "Closing = opening + inflows − outflows. The cashbook shows actual cash/bank movements and is never the project balance.",
+    "accounts": [
+     {
+      "accountId": "44444444-4444-4444-8444-444444444442",
+      "name": "Bank",
+      "type": "Bank",
+      "opening": 100000.0,
+      "inflows": 278000.0,
+      "outflows": 431549.0,
+      "closing": -53549.0
+     },
+     {
+      "accountId": "44444444-4444-4444-8444-444444444441",
+      "name": "Cash in hand",
+      "type": "Cash",
+      "opening": -6080.0,
+      "inflows": 706300.0,
+      "outflows": 29610.0,
+      "closing": 670610.0
+     },
+     "… 3 more"
+    ],
+    "entries": [
+     {
+      "id": "b6000000-0000-4000-8000-000000000002",
+      "entryDate": "2026-10-01",
+      "accountId": "44444444-4444-4444-8444-444444444442",
+      "accountName": "Bank",
+      "direction": "Outflow",
+      "amount": 25000.0,
+      "description": "Transfer Bank → Cash in hand",
+      "sourceType": "CashTransfer",
+      "sourceId": "ad000000-0000-4000-8000-000000000001",
+      "projectId": null,
+      "reconciliationState": "Reconciled",
+      "reversesEntryId": null,
+      "isReversed": false
+     },
+     {
+      "id": "b6000000-0000-4000-8000-000000000003",
+      "entryDate": "2026-10-01",
+      "accountId": "44444444-4444-4444-8444-444444444441",
+      "accountName": "Cash in hand",
+      "direction": "Inflow",
+      "amount": 25000.0,
+      "description": "Transfer Bank → Cash in hand",
+      "sourceType": "CashTransfer",
+      "sourceId": "ad000000-0000-4000-8000-000000000001",
+      "projectId": null,
+      "reconciliationState": "Unreconciled",
+      "reversesEntryId": null,
+      "isReversed": false
+     },
+     "… 54 more"
+    ]
+   },
+   "meta": {}
+  },
+  "bytes": 25540
+ },
+ "POST /api/v1/vendors": {
+  "status": 201,
+  "statusText": "Created",
+  "contentType": "application/json",
+  "url": "/api/v1/vendors",
+  "request": {
+   "name": "Bright Electricals 1793039271",
+   "contactPerson": "Anil",
+   "phone": "9886012345",
+   "email": null,
+   "category": "Electrical",
+   "address": "KR Puram",
+   "gstin": null,
+   "openingBalance": 5000,
+   "openingBalanceDate": "2026-09-30",
+   "notes": null
+  },
+  "response": {
+   "data": {
+    "id": "4f9f3f2c-7e96-43cc-87cb-76f264d2cabb",
+    "name": "Bright Electricals 1793039271",
+    "contactPerson": "Anil",
+    "phone": "9886012345",
+    "email": null,
+    "category": "Electrical",
+    "address": "KR Puram",
+    "gstin": null,
+    "openingBalance": 5000,
+    "openingBalanceDate": "2026-09-30",
+    "notes": null,
+    "isArchived": false,
+    "remainingPayable": 5000,
+    "createdAtUtc": "2026-10-26T18:27:51.2966139Z",
+    "updatedAtUtc": "2026-10-26T18:27:51.2966139Z"
+   },
+   "meta": {}
+  },
+  "bytes": 422
+ },
+ "GET /api/v1/vendors": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/vendors?search=Bright&page=1&pageSize=25",
+  "request": null,
+  "response": {
+   "data": [
+    {
+     "id": "d1000000-0000-4000-8000-000000000003",
+     "name": "Bright Electricals",
+     "contactPerson": "Anil",
+     "phone": "9886012345",
+     "email": null,
+     "category": "Electrical",
+     "address": "KR Puram, Bengaluru",
+     "gstin": null,
+     "openingBalance": 0.0,
+     "openingBalanceDate": "2026-09-30",
+     "notes": null,
+     "isArchived": false,
+     "remainingPayable": 5298.3,
+     "createdAtUtc": "2026-10-26T18:04:48.480057Z",
+     "updatedAtUtc": "2026-10-26T18:04:48.480057Z"
+    },
+    {
+     "id": "4f9f3f2c-7e96-43cc-87cb-76f264d2cabb",
+     "name": "Bright Electricals 1793039271",
+     "contactPerson": "Anil",
+     "phone": "9886012345",
+     "email": null,
+     "category": "Electrical",
+     "address": "KR Puram",
+     "gstin": null,
+     "openingBalance": 5000.0,
+     "openingBalanceDate": "2026-09-30",
+     "notes": null,
+     "isArchived": false,
+     "remainingPayable": 5000.0,
+     "createdAtUtc": "2026-10-26T18:27:51.296613Z",
+     "updatedAtUtc": "2026-10-26T18:27:51.296613Z"
+    }
+   ],
+   "meta": {
+    "page": 1,
+    "pageSize": 25,
+    "totalCount": 2,
+    "totalPages": 1
+   }
+  },
+  "bytes": 885
+ },
+ "GET /api/v1/vendors/{vendorId}": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/vendors/4f9f3f2c-7e96-43cc-87cb-76f264d2cabb",
+  "request": null,
+  "response": {
+   "data": {
+    "id": "4f9f3f2c-7e96-43cc-87cb-76f264d2cabb",
+    "name": "Bright Electricals 1793039271",
+    "contactPerson": "Anil",
+    "phone": "9886012345",
+    "email": null,
+    "category": "Electrical",
+    "address": "KR Puram",
+    "gstin": null,
+    "openingBalance": 5000.0,
+    "openingBalanceDate": "2026-09-30",
+    "notes": null,
+    "isArchived": false,
+    "remainingPayable": 5000.0,
+    "createdAtUtc": "2026-10-26T18:27:51.296613Z",
+    "updatedAtUtc": "2026-10-26T18:27:51.296613Z"
+   },
+   "meta": {}
+  },
+  "bytes": 426
+ },
+ "PUT /api/v1/vendors/{vendorId}": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/vendors/4f9f3f2c-7e96-43cc-87cb-76f264d2cabb",
+  "request": {
+   "name": "Bright Electricals 1793039272",
+   "contactPerson": "Anil Kumar",
+   "phone": "9886012345",
+   "email": null,
+   "category": "Electrical",
+   "address": "KR Puram, Bengaluru",
+   "gstin": null,
+   "openingBalance": 5000,
+   "openingBalanceDate": "2026-09-30",
+   "notes": null
+  },
+  "response": {
+   "data": {
+    "id": "4f9f3f2c-7e96-43cc-87cb-76f264d2cabb",
+    "name": "Bright Electricals 1793039272",
+    "contactPerson": "Anil Kumar",
+    "phone": "9886012345",
+    "email": null,
+    "category": "Electrical",
+    "address": "KR Puram, Bengaluru",
+    "gstin": null,
+    "openingBalance": 5000.0,
+    "openingBalanceDate": "2026-09-30",
+    "notes": null,
+    "isArchived": false,
+    "remainingPayable": 5000.0,
+    "createdAtUtc": "2026-10-26T18:27:51.296613Z",
+    "updatedAtUtc": "2026-10-26T18:27:51.5750527Z"
+   },
+   "meta": {}
+  },
+  "bytes": 444
+ },
+ "POST /api/v1/material-bills": {
+  "status": 201,
+  "statusText": "Created",
+  "contentType": "application/json",
+  "url": "/api/v1/material-bills",
+  "request": {
+   "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+   "vendorId": "4f9f3f2c-7e96-43cc-87cb-76f264d2cabb",
+   "billNumber": "W-1793039272",
+   "billDate": "2026-10-12",
+   "category": "Electrical",
+   "siteReference": null,
+   "freight": 0,
+   "loading": 0,
+   "otherCharges": 0,
+   "otherAdjustment": 0,
+   "rounding": -0.5,
+   "notes": null,
+   "lines": [
+    {
+     "itemName": "2.5 sq mm FR wire",
+     "quantity": 2,
+     "unit": "ROL",
+     "rate": 2450,
+     "isReturn": false,
+     "sortOrder": 1
+    },
+    {
+     "itemName": "PVC insulation tape",
+     "quantity": 10,
+     "unit": "NOS",
+     "rate": 49.85,
+     "isReturn": false,
+     "sortOrder": 2
+    },
+    {
+     "itemName": "Sample switch (free)",
+     "quantity": 1,
+     "unit": "NOS",
+     "rate": 0,
+     "isReturn": false,
+     "sortOrder": 3
+    }
+   ]
+  },
+  "response": {
+   "data": {
+    "id": "feb5fff9-289d-443a-b2f0-7a0a14a0dddd",
+    "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+    "projectName": "Villa - Whitefield (Postman)",
+    "vendorId": "4f9f3f2c-7e96-43cc-87cb-76f264d2cabb",
+    "vendorName": "Bright Electricals 1793039272",
+    "billNumber": "W-1793039272",
+    "billDate": "2026-10-12",
+    "category": "Electrical",
+    "siteReference": null,
+    "captureMode": "Manual",
+    "status": "Draft",
+    "grossAmount": 5398.5,
+    "freight": 0.0,
+    "loading": 0.0,
+    "otherCharges": 0.0,
+    "returnTotal": 0.0,
+    "otherAdjustment": 0.0,
+    "rounding": -0.5,
+    "netAmount": 5398.0,
+    "postedReturnTotal": 0.0,
+    "netAfterReturns": 5398.0,
+    "notes": null,
+    "sourceCaptureId": null,
+    "reviewedAtUtc": null,
+    "postedAtUtc": null,
+    "voidedAtUtc": null,
+    "voidReason": null,
+    "lines": [
+     {
+      "id": "2751314d-2fcd-483c-a569-e6f3c2ddd0c6",
+      "itemName": "2.5 sq mm FR wire",
+      "quantity": 2.0,
+      "unit": "ROL",
+      "rate": 2450.0,
+      "amount": 4900.0,
+      "isReturn": false,
+      "sortOrder": 1
+     },
+     {
+      "id": "57846647-e160-4dcd-8ad0-4f081afbdbf0",
+      "itemName": "PVC insulation tape",
+      "quantity": 10.0,
+      "unit": "NOS",
+      "rate": 49.85,
+      "amount": 498.5,
+      "isReturn": false,
+      "sortOrder": 2
+     },
+     "… 1 more"
+    ],
+    "returns": [],
+    "attachments": [],
+    "createdAtUtc": "2026-10-26T18:27:51.676428Z",
+    "updatedAtUtc": "2026-10-26T18:27:51.676428Z"
+   },
+   "meta": {}
+  },
+  "bytes": 1350
+ },
+ "GET /api/v1/material-bills": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/material-bills?projectId=70b27364-8028-4379-9020-30ca5a48c4ce&status=Draft",
+  "request": null,
+  "response": {
+   "data": [
+    {
+     "id": "feb5fff9-289d-443a-b2f0-7a0a14a0dddd",
+     "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+     "projectName": "Villa - Whitefield (Postman)",
+     "vendorId": "4f9f3f2c-7e96-43cc-87cb-76f264d2cabb",
+     "vendorName": "Bright Electricals 1793039272",
+     "billNumber": "W-1793039272",
+     "billDate": "2026-10-12",
+     "category": "Electrical",
+     "siteReference": null,
+     "captureMode": "Manual",
+     "status": "Draft",
+     "grossAmount": 5398.5,
+     "freight": 0.0,
+     "loading": 0.0,
+     "otherCharges": 0.0,
+     "returnTotal": 0.0,
+     "otherAdjustment": 0.0,
+     "rounding": -0.5,
+     "netAmount": 5398.0,
+     "postedReturnTotal": 0.0,
+     "netAfterReturns": 5398.0,
+     "notes": null,
+     "sourceCaptureId": null,
+     "reviewedAtUtc": null,
+     "postedAtUtc": null,
+     "voidedAtUtc": null,
+     "voidReason": null,
+     "lines": [
+      {
+       "id": "2751314d-2fcd-483c-a569-e6f3c2ddd0c6",
+       "itemName": "2.5 sq mm FR wire",
+       "quantity": 2.0,
+       "unit": "ROL",
+       "rate": 2450.0,
+       "amount": 4900.0,
+       "isReturn": false,
+       "sortOrder": 1
+      },
+      {
+       "id": "57846647-e160-4dcd-8ad0-4f081afbdbf0",
+       "itemName": "PVC insulation tape",
+       "quantity": 10.0,
+       "unit": "NOS",
+       "rate": 49.85,
+       "amount": 498.5,
+       "isReturn": false,
+       "sortOrder": 2
+      },
+      "… 1 more"
+     ],
+     "returns": [],
+     "attachments": [],
+     "createdAtUtc": "2026-10-26T18:27:51.676428Z",
+     "updatedAtUtc": "2026-10-26T18:27:51.676428Z"
+    }
+   ],
+   "meta": {
+    "page": 1,
+    "pageSize": 25,
+    "totalCount": 1,
+    "totalPages": 1
+   }
+  },
+  "bytes": 1404
+ },
+ "GET /api/v1/material-bills/{billId}": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/material-bills/feb5fff9-289d-443a-b2f0-7a0a14a0dddd",
+  "request": null,
+  "response": {
+   "data": {
+    "id": "feb5fff9-289d-443a-b2f0-7a0a14a0dddd",
+    "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+    "projectName": "Villa - Whitefield (Postman)",
+    "vendorId": "4f9f3f2c-7e96-43cc-87cb-76f264d2cabb",
+    "vendorName": "Bright Electricals 1793039272",
+    "billNumber": "W-1793039272",
+    "billDate": "2026-10-12",
+    "category": "Electrical",
+    "siteReference": null,
+    "captureMode": "Manual",
+    "status": "Draft",
+    "grossAmount": 5398.5,
+    "freight": 0.0,
+    "loading": 0.0,
+    "otherCharges": 0.0,
+    "returnTotal": 0.0,
+    "otherAdjustment": 0.0,
+    "rounding": -0.5,
+    "netAmount": 5398.0,
+    "postedReturnTotal": 0.0,
+    "netAfterReturns": 5398.0,
+    "notes": null,
+    "sourceCaptureId": null,
+    "reviewedAtUtc": null,
+    "postedAtUtc": null,
+    "voidedAtUtc": null,
+    "voidReason": null,
+    "lines": [
+     {
+      "id": "2751314d-2fcd-483c-a569-e6f3c2ddd0c6",
+      "itemName": "2.5 sq mm FR wire",
+      "quantity": 2.0,
+      "unit": "ROL",
+      "rate": 2450.0,
+      "amount": 4900.0,
+      "isReturn": false,
+      "sortOrder": 1
+     },
+     {
+      "id": "57846647-e160-4dcd-8ad0-4f081afbdbf0",
+      "itemName": "PVC insulation tape",
+      "quantity": 10.0,
+      "unit": "NOS",
+      "rate": 49.85,
+      "amount": 498.5,
+      "isReturn": false,
+      "sortOrder": 2
+     },
+     "… 1 more"
+    ],
+    "returns": [],
+    "attachments": [],
+    "createdAtUtc": "2026-10-26T18:27:51.676428Z",
+    "updatedAtUtc": "2026-10-26T18:27:51.676428Z"
+   },
+   "meta": {}
+  },
+  "bytes": 1350
+ },
+ "PUT /api/v1/material-bills/{billId}": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/material-bills/feb5fff9-289d-443a-b2f0-7a0a14a0dddd",
+  "request": {
+   "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+   "vendorId": "4f9f3f2c-7e96-43cc-87cb-76f264d2cabb",
+   "billNumber": "W-1793039272",
+   "billDate": "2026-10-12",
+   "category": "Electrical",
+   "siteReference": null,
+   "freight": 0,
+   "loading": 0,
+   "otherCharges": 0,
+   "otherAdjustment": 0,
+   "rounding": -0.5,
+   "notes": "Checked against delivery challan",
+   "lines": [
+    {
+     "itemName": "2.5 sq mm FR wire",
+     "quantity": 2,
+     "unit": "ROL",
+     "rate": 2450,
+     "isReturn": false,
+     "sortOrder": 1
+    },
+    {
+     "itemName": "PVC insulation tape",
+     "quantity": 10,
+     "unit": "NOS",
+     "rate": 49.85,
+     "isReturn": false,
+     "sortOrder": 2
+    },
+    {
+     "itemName": "Sample switch (free)",
+     "quantity": 1,
+     "unit": "NOS",
+     "rate": 0,
+     "isReturn": false,
+     "sortOrder": 3
+    }
+   ]
+  },
+  "response": {
+   "data": {
+    "id": "feb5fff9-289d-443a-b2f0-7a0a14a0dddd",
+    "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+    "projectName": "Villa - Whitefield (Postman)",
+    "vendorId": "4f9f3f2c-7e96-43cc-87cb-76f264d2cabb",
+    "vendorName": "Bright Electricals 1793039272",
+    "billNumber": "W-1793039272",
+    "billDate": "2026-10-12",
+    "category": "Electrical",
+    "siteReference": null,
+    "captureMode": "Manual",
+    "status": "Draft",
+    "grossAmount": 5398.5,
+    "freight": 0.0,
+    "loading": 0.0,
+    "otherCharges": 0.0,
+    "returnTotal": 0.0,
+    "otherAdjustment": 0.0,
+    "rounding": -0.5,
+    "netAmount": 5398.0,
+    "postedReturnTotal": 0.0,
+    "netAfterReturns": 5398.0,
+    "notes": "Checked against delivery challan",
+    "sourceCaptureId": null,
+    "reviewedAtUtc": null,
+    "postedAtUtc": null,
+    "voidedAtUtc": null,
+    "voidReason": null,
+    "lines": [
+     {
+      "id": "f3e2d90e-1f4b-4220-babf-9ca2048cf365",
+      "itemName": "2.5 sq mm FR wire",
+      "quantity": 2.0,
+      "unit": "ROL",
+      "rate": 2450.0,
+      "amount": 4900.0,
+      "isReturn": false,
+      "sortOrder": 1
+     },
+     {
+      "id": "8e5c40d4-362d-4ad7-928c-506a114fe8b2",
+      "itemName": "PVC insulation tape",
+      "quantity": 10.0,
+      "unit": "NOS",
+      "rate": 49.85,
+      "amount": 498.5,
+      "isReturn": false,
+      "sortOrder": 2
+     },
+     "… 1 more"
+    ],
+    "returns": [],
+    "attachments": [],
+    "createdAtUtc": "2026-10-26T18:27:51.676428Z",
+    "updatedAtUtc": "2026-10-26T18:27:51.996857Z"
+   },
+   "meta": {}
+  },
+  "bytes": 1380
+ },
+ "POST /api/v1/material-bills/{billId}/review": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/material-bills/feb5fff9-289d-443a-b2f0-7a0a14a0dddd/review",
+  "request": null,
+  "response": {
+   "data": {
+    "id": "feb5fff9-289d-443a-b2f0-7a0a14a0dddd",
+    "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+    "projectName": "Villa - Whitefield (Postman)",
+    "vendorId": "4f9f3f2c-7e96-43cc-87cb-76f264d2cabb",
+    "vendorName": "Bright Electricals 1793039272",
+    "billNumber": "W-1793039272",
+    "billDate": "2026-10-12",
+    "category": "Electrical",
+    "siteReference": null,
+    "captureMode": "Manual",
+    "status": "Reviewed",
+    "grossAmount": 5398.5,
+    "freight": 0.0,
+    "loading": 0.0,
+    "otherCharges": 0.0,
+    "returnTotal": 0.0,
+    "otherAdjustment": 0.0,
+    "rounding": -0.5,
+    "netAmount": 5398.0,
+    "postedReturnTotal": 0.0,
+    "netAfterReturns": 5398.0,
+    "notes": "Checked against delivery challan",
+    "sourceCaptureId": null,
+    "reviewedAtUtc": "2026-10-26T18:27:52.0990039Z",
+    "postedAtUtc": null,
+    "voidedAtUtc": null,
+    "voidReason": null,
+    "lines": [
+     {
+      "id": "f3e2d90e-1f4b-4220-babf-9ca2048cf365",
+      "itemName": "2.5 sq mm FR wire",
+      "quantity": 2.0,
+      "unit": "ROL",
+      "rate": 2450.0,
+      "amount": 4900.0,
+      "isReturn": false,
+      "sortOrder": 1
+     },
+     {
+      "id": "8e5c40d4-362d-4ad7-928c-506a114fe8b2",
+      "itemName": "PVC insulation tape",
+      "quantity": 10.0,
+      "unit": "NOS",
+      "rate": 49.85,
+      "amount": 498.5,
+      "isReturn": false,
+      "sortOrder": 2
+     },
+     "… 1 more"
+    ],
+    "returns": [],
+    "attachments": [],
+    "createdAtUtc": "2026-10-26T18:27:51.676428Z",
+    "updatedAtUtc": "2026-10-26T18:27:52.0990619Z"
+   },
+   "meta": {}
+  },
+  "bytes": 1410
+ },
+ "POST /api/v1/material-bills/{billId}/post": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/material-bills/feb5fff9-289d-443a-b2f0-7a0a14a0dddd/post",
+  "request": {
+   "confirmedNetAmount": 5398.0
+  },
+  "response": {
+   "data": {
+    "id": "feb5fff9-289d-443a-b2f0-7a0a14a0dddd",
+    "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+    "projectName": "Villa - Whitefield (Postman)",
+    "vendorId": "4f9f3f2c-7e96-43cc-87cb-76f264d2cabb",
+    "vendorName": "Bright Electricals 1793039272",
+    "billNumber": "W-1793039272",
+    "billDate": "2026-10-12",
+    "category": "Electrical",
+    "siteReference": null,
+    "captureMode": "Manual",
+    "status": "Posted",
+    "grossAmount": 5398.5,
+    "freight": 0.0,
+    "loading": 0.0,
+    "otherCharges": 0.0,
+    "returnTotal": 0.0,
+    "otherAdjustment": 0.0,
+    "rounding": -0.5,
+    "netAmount": 5398.0,
+    "postedReturnTotal": 0.0,
+    "netAfterReturns": 5398.0,
+    "notes": "Checked against delivery challan",
+    "sourceCaptureId": null,
+    "reviewedAtUtc": "2026-10-26T18:27:52.099003Z",
+    "postedAtUtc": "2026-10-26T18:27:52.229066Z",
+    "voidedAtUtc": null,
+    "voidReason": null,
+    "lines": [
+     {
+      "id": "f3e2d90e-1f4b-4220-babf-9ca2048cf365",
+      "itemName": "2.5 sq mm FR wire",
+      "quantity": 2.0,
+      "unit": "ROL",
+      "rate": 2450.0,
+      "amount": 4900.0,
+      "isReturn": false,
+      "sortOrder": 1
+     },
+     {
+      "id": "8e5c40d4-362d-4ad7-928c-506a114fe8b2",
+      "itemName": "PVC insulation tape",
+      "quantity": 10.0,
+      "unit": "NOS",
+      "rate": 49.85,
+      "amount": 498.5,
+      "isReturn": false,
+      "sortOrder": 2
+     },
+     "… 1 more"
+    ],
+    "returns": [],
+    "attachments": [],
+    "createdAtUtc": "2026-10-26T18:27:51.676428Z",
+    "updatedAtUtc": "2026-10-26T18:27:52.229144Z"
+   },
+   "meta": {}
+  },
+  "bytes": 1431
+ },
+ "POST /api/v1/material-bills/{billId}/returns": {
+  "status": 201,
+  "statusText": "Created",
+  "contentType": "application/json",
+  "url": "/api/v1/material-bills/feb5fff9-289d-443a-b2f0-7a0a14a0dddd/returns",
+  "request": {
+   "returnDate": "2026-10-14",
+   "reason": "Excess tape",
+   "lines": [
+    {
+     "itemName": "PVC insulation tape",
+     "quantity": 2,
+     "unit": "NOS",
+     "rate": 49.85
+    }
+   ]
+  },
+  "response": {
+   "data": {
+    "id": "feb5fff9-289d-443a-b2f0-7a0a14a0dddd",
+    "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+    "projectName": "Villa - Whitefield (Postman)",
+    "vendorId": "4f9f3f2c-7e96-43cc-87cb-76f264d2cabb",
+    "vendorName": "Bright Electricals 1793039272",
+    "billNumber": "W-1793039272",
+    "billDate": "2026-10-12",
+    "category": "Electrical",
+    "siteReference": null,
+    "captureMode": "Manual",
+    "status": "Posted",
+    "grossAmount": 5398.5,
+    "freight": 0.0,
+    "loading": 0.0,
+    "otherCharges": 0.0,
+    "returnTotal": 0.0,
+    "otherAdjustment": 0.0,
+    "rounding": -0.5,
+    "netAmount": 5398.0,
+    "postedReturnTotal": 99.7,
+    "netAfterReturns": 5298.3,
+    "notes": "Checked against delivery challan",
+    "sourceCaptureId": null,
+    "reviewedAtUtc": "2026-10-26T18:27:52.099003Z",
+    "postedAtUtc": "2026-10-26T18:27:52.229066Z",
+    "voidedAtUtc": null,
+    "voidReason": null,
+    "lines": [
+     {
+      "id": "f3e2d90e-1f4b-4220-babf-9ca2048cf365",
+      "itemName": "2.5 sq mm FR wire",
+      "quantity": 2.0,
+      "unit": "ROL",
+      "rate": 2450.0,
+      "amount": 4900.0,
+      "isReturn": false,
+      "sortOrder": 1
+     },
+     {
+      "id": "8e5c40d4-362d-4ad7-928c-506a114fe8b2",
+      "itemName": "PVC insulation tape",
+      "quantity": 10.0,
+      "unit": "NOS",
+      "rate": 49.85,
+      "amount": 498.5,
+      "isReturn": false,
+      "sortOrder": 2
+     },
+     "… 1 more"
+    ],
+    "returns": [
+     {
+      "id": "7ffaca48-6c7f-45fd-90ed-f434be7f804c",
+      "returnDate": "2026-10-14",
+      "amount": 99.7,
+      "reason": "Excess tape",
+      "lines": [
+       {
+        "itemName": "PVC insulation tape",
+        "quantity": 2.0,
+        "unit": "NOS",
+        "rate": 49.85,
+        "amount": 99.7
+       }
+      ],
+      "createdAtUtc": "2026-10-26T18:27:52.370935Z"
+     }
+    ],
+    "attachments": [],
+    "createdAtUtc": "2026-10-26T18:27:51.676428Z",
+    "updatedAtUtc": "2026-10-26T18:27:52.370935Z"
+   },
+   "meta": {}
+  },
+  "bytes": 1691
+ },
+ "POST /api/v1/material-bills/{billId}/attachments": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/material-bills/feb5fff9-289d-443a-b2f0-7a0a14a0dddd/attachments",
+  "request": {
+   "multipart/form-data": [
+    "files=receipt.png"
+   ]
+  },
+  "response": {
+   "data": {
+    "id": "feb5fff9-289d-443a-b2f0-7a0a14a0dddd",
+    "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+    "projectName": "Villa - Whitefield (Postman)",
+    "vendorId": "4f9f3f2c-7e96-43cc-87cb-76f264d2cabb",
+    "vendorName": "Bright Electricals 1793039272",
+    "billNumber": "W-1793039272",
+    "billDate": "2026-10-12",
+    "category": "Electrical",
+    "siteReference": null,
+    "captureMode": "Manual",
+    "status": "Posted",
+    "grossAmount": 5398.5,
+    "freight": 0.0,
+    "loading": 0.0,
+    "otherCharges": 0.0,
+    "returnTotal": 0.0,
+    "otherAdjustment": 0.0,
+    "rounding": -0.5,
+    "netAmount": 5398.0,
+    "postedReturnTotal": 99.7,
+    "netAfterReturns": 5298.3,
+    "notes": "Checked against delivery challan",
+    "sourceCaptureId": null,
+    "reviewedAtUtc": "2026-10-26T18:27:52.099003Z",
+    "postedAtUtc": "2026-10-26T18:27:52.229066Z",
+    "voidedAtUtc": null,
+    "voidReason": null,
+    "lines": [
+     {
+      "id": "f3e2d90e-1f4b-4220-babf-9ca2048cf365",
+      "itemName": "2.5 sq mm FR wire",
+      "quantity": 2.0,
+      "unit": "ROL",
+      "rate": 2450.0,
+      "amount": 4900.0,
+      "isReturn": false,
+      "sortOrder": 1
+     },
+     {
+      "id": "8e5c40d4-362d-4ad7-928c-506a114fe8b2",
+      "itemName": "PVC insulation tape",
+      "quantity": 10.0,
+      "unit": "NOS",
+      "rate": 49.85,
+      "amount": 498.5,
+      "isReturn": false,
+      "sortOrder": 2
+     },
+     "… 1 more"
+    ],
+    "returns": [
+     {
+      "id": "7ffaca48-6c7f-45fd-90ed-f434be7f804c",
+      "returnDate": "2026-10-14",
+      "amount": 99.7,
+      "reason": "Excess tape",
+      "lines": [
+       {
+        "itemName": "PVC insulation tape",
+        "quantity": 2.0,
+        "unit": "NOS",
+        "rate": 49.85,
+        "amount": 99.7
+       }
+      ],
+      "createdAtUtc": "2026-10-26T18:27:52.370935Z"
+     }
+    ],
+    "attachments": [
+     {
+      "id": "12a0c6ef-85bc-45d9-a86d-d55637ee8e9e",
+      "originalFileName": "receipt.png",
+      "contentType": "image/png",
+      "sizeBytes": 70,
+      "pageCount": null,
+      "ownerType": "MaterialBill",
+      "ownerId": "feb5fff9-289d-443a-b2f0-7a0a14a0dddd",
+      "url": "/api/v1/files/12a0c6ef-85bc-45d9-a86d-d55637ee8e9e?token=…",
+      "createdAtUtc": "2026-10-26T18:27:52.494514Z"
+     }
+    ],
+    "createdAtUtc": "2026-10-26T18:27:51.676428Z",
+    "updatedAtUtc": "2026-10-26T18:27:52.370935Z"
+   },
+   "meta": {}
+  },
+  "bytes": 2229
+ },
+ "POST /api/v1/material-bills/{billId}/void": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/material-bills/99e76ce9-5902-4fe4-afa5-3481f70b2208/void",
+  "request": {
+   "reason": "Entered twice"
+  },
+  "response": {
+   "data": {
+    "id": "99e76ce9-5902-4fe4-afa5-3481f70b2208",
+    "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+    "projectName": "Villa - Whitefield (Postman)",
+    "vendorId": "4f9f3f2c-7e96-43cc-87cb-76f264d2cabb",
+    "vendorName": "Bright Electricals 1793039272",
+    "billNumber": "C-1793039273",
+    "billDate": "2026-10-20",
+    "category": "Cement",
+    "siteReference": null,
+    "captureMode": "Manual",
+    "status": "Voided",
+    "grossAmount": 24923.68,
+    "freight": 0.0,
+    "loading": 115.01,
+    "otherCharges": 0.0,
+    "returnTotal": 0.0,
+    "otherAdjustment": 0.0,
+    "rounding": 0.0,
+    "netAmount": 25038.69,
+    "postedReturnTotal": 0.0,
+    "netAfterReturns": 25038.69,
+    "notes": null,
+    "sourceCaptureId": null,
+    "reviewedAtUtc": null,
+    "postedAtUtc": null,
+    "voidedAtUtc": "2026-10-26T18:27:52.709286Z",
+    "voidReason": "Entered twice",
+    "lines": [
+     {
+      "id": "27305e51-3fd1-41a6-a5da-a63fe26ea064",
+      "itemName": "OPC 53 grade cement",
+      "quantity": 50.0,
+      "unit": "BAG",
+      "rate": 498.4736,
+      "amount": 24923.68,
+      "isReturn": false,
+      "sortOrder": 1
+     }
+    ],
+    "returns": [],
+    "attachments": [],
+    "createdAtUtc": "2026-10-26T18:27:52.601737Z",
+    "updatedAtUtc": "2026-10-26T18:27:52.709378Z"
+   },
+   "meta": {}
+  },
+  "bytes": 1049
+ },
+ "POST /api/v1/vendors/{vendorId}/payments": {
+  "status": 201,
+  "statusText": "Created",
+  "contentType": "application/json",
+  "url": "/api/v1/vendors/4f9f3f2c-7e96-43cc-87cb-76f264d2cabb/payments",
+  "request": {
+   "paymentDate": "2026-10-15",
+   "amount": 4000,
+   "mode": "Upi",
+   "cashAccountId": "44444444-4444-4444-8444-444444444442",
+   "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+   "reference": "UPI-1793039273",
+   "notes": null
+  },
+  "response": {
+   "data": {
+    "id": "98361a83-ab43-43cc-af8b-45d9ae0549f2",
+    "vendorId": "4f9f3f2c-7e96-43cc-87cb-76f264d2cabb",
+    "paymentDate": "2026-10-15",
+    "amount": 4000,
+    "mode": "Upi",
+    "cashAccountId": "44444444-4444-4444-8444-444444444442",
+    "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+    "reference": "UPI-1793039273",
+    "notes": null,
+    "status": "Active",
+    "createdAtUtc": "2026-10-26T18:27:52.8168573Z"
+   },
+   "meta": {}
+  },
+  "bytes": 380
+ },
+ "GET /api/v1/vendors/{vendorId}/payments": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/vendors/4f9f3f2c-7e96-43cc-87cb-76f264d2cabb/payments",
+  "request": null,
+  "response": {
+   "data": [
+    {
+     "id": "98361a83-ab43-43cc-af8b-45d9ae0549f2",
+     "vendorId": "4f9f3f2c-7e96-43cc-87cb-76f264d2cabb",
+     "paymentDate": "2026-10-15",
+     "amount": 4000.0,
+     "mode": "Upi",
+     "cashAccountId": "44444444-4444-4444-8444-444444444442",
+     "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+     "reference": "UPI-1793039273",
+     "notes": null,
+     "status": "Active",
+     "createdAtUtc": "2026-10-26T18:27:52.816857Z"
+    }
+   ],
+   "meta": {}
+  },
+  "bytes": 384
+ },
+ "GET /api/v1/vendors/{vendorId}/ledger": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/vendors/4f9f3f2c-7e96-43cc-87cb-76f264d2cabb/ledger?from=2026-09-01&to=2026-12-31",
+  "request": null,
+  "response": {
+   "data": {
+    "vendorId": "4f9f3f2c-7e96-43cc-87cb-76f264d2cabb",
+    "vendorName": "Bright Electricals 1793039272",
+    "from": "2026-09-01",
+    "to": "2026-12-31",
+    "openingPayable": 0,
+    "credits": 10398.0,
+    "debits": 4099.7,
+    "closingPayable": 6298.3,
+    "signConvention": "Payable convention: Credit increases the amount owed (opening balance, posted bill); Debit decreases it (payment, return). Remaining payable = credits − debits.",
+    "entries": [
+     {
+      "id": "16699ca3-4290-48c4-bc03-f3dd1f1cda62",
+      "entryDate": "2026-09-30",
+      "direction": "Credit",
+      "kind": "OpeningBalance",
+      "amount": 5000.0,
+      "description": "Opening balance",
+      "sourceType": "VendorOpeningBalance",
+      "sourceId": "4f9f3f2c-7e96-43cc-87cb-76f264d2cabb",
+      "projectId": null,
+      "reversesEntryId": null,
+      "isReversed": false,
+      "runningPayable": 5000.0
+     },
+     {
+      "id": "c3f8ea63-4368-4da9-8fa5-2f09caffc513",
+      "entryDate": "2026-10-12",
+      "direction": "Credit",
+      "kind": "BillPosted",
+      "amount": 5398.0,
+      "description": "Bill W-1793039272 — Bright Electricals 1793039272",
+      "sourceType": "MaterialBill",
+      "sourceId": "feb5fff9-289d-443a-b2f0-7a0a14a0dddd",
+      "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+      "reversesEntryId": null,
+      "isReversed": false,
+      "runningPayable": 10398.0
+     },
+     "… 2 more"
+    ]
+   },
+   "meta": {}
+  },
+  "bytes": 1956
+ },
+ "POST /api/v1/captures/images": {
+  "status": 201,
+  "statusText": "Created",
+  "contentType": "application/json",
+  "url": "/api/v1/captures/images",
+  "request": {
+   "multipart/form-data": [
+    "files=receipt.png",
+    "target=MaterialBill",
+    "projectId=70b27364-8028-4379-9020-30ca5a48c4ce",
+    "vendorId=4f9f3f2c-7e96-43cc-87cb-76f264d2cabb"
+   ]
+  },
+  "response": {
+   "data": {
+    "id": "f3d1a678-92f8-484d-8798-f9fcf442ec1e",
+    "mode": "Image",
+    "target": "MaterialBill",
+    "state": "NeedsReview",
+    "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+    "vendorId": "4f9f3f2c-7e96-43cc-87cb-76f264d2cabb",
+    "transcript": null,
+    "provider": "None",
+    "confidence": null,
+    "processingError": "No OCR provider configured (None). The original is stored; enter the details manually.",
+    "original": {
+     "vendorId": "4f9f3f2c-7e96-43cc-87cb-76f264d2cabb",
+     "vendorName": null,
+     "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+     "billNumber": null,
+     "date": null,
+     "category": null,
+     "freight": 0,
+     "loading": 0,
+     "otherCharges": 0,
+     "otherAdjustment": 0,
+     "rounding": 0,
+     "lines": [],
+     "expenseKind": null,
+     "expenseName": null,
+     "amount": null,
+     "notes": null
+    },
+    "reviewed": {
+     "vendorId": "4f9f3f2c-7e96-43cc-87cb-76f264d2cabb",
+     "vendorName": null,
+     "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+     "billNumber": null,
+     "date": null,
+     "category": null,
+     "freight": 0,
+     "loading": 0,
+     "otherCharges": 0,
+     "otherAdjustment": 0,
+     "rounding": 0,
+     "lines": [],
+     "expenseKind": null,
+     "expenseName": null,
+     "amount": null,
+     "notes": null
+    },
+    "reviewedNetAmount": null,
+    "attachments": [
+     {
+      "id": "2c4beaba-2ea8-423f-92cb-fc266378de84",
+      "originalFileName": "receipt.png",
+      "contentType": "image/png",
+      "sizeBytes": 70,
+      "pageCount": null,
+      "ownerType": "CaptureRecord",
+      "ownerId": "f3d1a678-92f8-484d-8798-f9fcf442ec1e",
+      "url": "/api/v1/files/2c4beaba-2ea8-423f-92cb-fc266378de84?token=…",
+      "createdAtUtc": "2026-10-26T18:27:53.139352Z"
+     }
+    ],
+    "reviewerUserId": null,
+    "reviewedAtUtc": null,
+    "confirmedAtUtc": null,
+    "rejectedAtUtc": null,
+    "rejectReason": null,
+    "resultMaterialBillId": null,
+    "resultExpenseId": null,
+    "createdAtUtc": "2026-10-26T18:27:53.139352Z"
+   },
+   "meta": {}
+  },
+  "bytes": 1826
+ },
+ "GET /api/v1/captures/{captureId}": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/captures/f3d1a678-92f8-484d-8798-f9fcf442ec1e",
+  "request": null,
+  "response": {
+   "data": {
+    "id": "f3d1a678-92f8-484d-8798-f9fcf442ec1e",
+    "mode": "Image",
+    "target": "MaterialBill",
+    "state": "NeedsReview",
+    "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+    "vendorId": "4f9f3f2c-7e96-43cc-87cb-76f264d2cabb",
+    "transcript": null,
+    "provider": "None",
+    "confidence": null,
+    "processingError": "No OCR provider configured (None). The original is stored; enter the details manually.",
+    "original": {
+     "vendorId": "4f9f3f2c-7e96-43cc-87cb-76f264d2cabb",
+     "vendorName": null,
+     "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+     "billNumber": null,
+     "date": null,
+     "category": null,
+     "freight": 0,
+     "loading": 0,
+     "otherCharges": 0,
+     "otherAdjustment": 0,
+     "rounding": 0,
+     "lines": [],
+     "expenseKind": null,
+     "expenseName": null,
+     "amount": null,
+     "notes": null
+    },
+    "reviewed": {
+     "vendorId": "4f9f3f2c-7e96-43cc-87cb-76f264d2cabb",
+     "vendorName": null,
+     "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+     "billNumber": null,
+     "date": null,
+     "category": null,
+     "freight": 0,
+     "loading": 0,
+     "otherCharges": 0,
+     "otherAdjustment": 0,
+     "rounding": 0,
+     "lines": [],
+     "expenseKind": null,
+     "expenseName": null,
+     "amount": null,
+     "notes": null
+    },
+    "reviewedNetAmount": null,
+    "attachments": [
+     {
+      "id": "2c4beaba-2ea8-423f-92cb-fc266378de84",
+      "originalFileName": "receipt.png",
+      "contentType": "image/png",
+      "sizeBytes": 70,
+      "pageCount": null,
+      "ownerType": "CaptureRecord",
+      "ownerId": "f3d1a678-92f8-484d-8798-f9fcf442ec1e",
+      "url": "/api/v1/files/2c4beaba-2ea8-423f-92cb-fc266378de84?token=…",
+      "createdAtUtc": "2026-10-26T18:27:53.139352Z"
+     }
+    ],
+    "reviewerUserId": null,
+    "reviewedAtUtc": null,
+    "confirmedAtUtc": null,
+    "rejectedAtUtc": null,
+    "rejectReason": null,
+    "resultMaterialBillId": null,
+    "resultExpenseId": null,
+    "createdAtUtc": "2026-10-26T18:27:53.139352Z"
+   },
+   "meta": {}
+  },
+  "bytes": 1826
+ },
+ "GET /api/v1/captures": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/captures?state=NeedsReview",
+  "request": null,
+  "response": {
+   "data": [
+    {
+     "id": "f3d1a678-92f8-484d-8798-f9fcf442ec1e",
+     "mode": "Image",
+     "target": "MaterialBill",
+     "state": "NeedsReview",
+     "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+     "vendorId": "4f9f3f2c-7e96-43cc-87cb-76f264d2cabb",
+     "transcript": null,
+     "provider": "None",
+     "confidence": null,
+     "processingError": "No OCR provider configured (None). The original is stored; enter the details manually.",
+     "original": {
+      "vendorId": "4f9f3f2c-7e96-43cc-87cb-76f264d2cabb",
+      "vendorName": null,
+      "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+      "billNumber": null,
+      "date": null,
+      "category": null,
+      "freight": 0,
+      "loading": 0,
+      "otherCharges": 0,
+      "otherAdjustment": 0,
+      "rounding": 0,
+      "lines": [],
+      "expenseKind": null,
+      "expenseName": null,
+      "amount": null,
+      "notes": null
+     },
+     "reviewed": {
+      "vendorId": "4f9f3f2c-7e96-43cc-87cb-76f264d2cabb",
+      "vendorName": null,
+      "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+      "billNumber": null,
+      "date": null,
+      "category": null,
+      "freight": 0,
+      "loading": 0,
+      "otherCharges": 0,
+      "otherAdjustment": 0,
+      "rounding": 0,
+      "lines": [],
+      "expenseKind": null,
+      "expenseName": null,
+      "amount": null,
+      "notes": null
+     },
+     "reviewedNetAmount": null,
+     "attachments": [
+      {
+       "id": "2c4beaba-2ea8-423f-92cb-fc266378de84",
+       "originalFileName": "receipt.png",
+       "contentType": "image/png",
+       "sizeBytes": 70,
+       "pageCount": null,
+       "ownerType": "CaptureRecord",
+       "ownerId": "f3d1a678-92f8-484d-8798-f9fcf442ec1e",
+       "url": "/api/v1/files/2c4beaba-2ea8-423f-92cb-fc266378de84?token=…",
+       "createdAtUtc": "2026-10-26T18:27:53.139352Z"
+      }
+     ],
+     "reviewerUserId": null,
+     "reviewedAtUtc": null,
+     "confirmedAtUtc": null,
+     "rejectedAtUtc": null,
+     "rejectReason": null,
+     "resultMaterialBillId": null,
+     "resultExpenseId": null,
+     "createdAtUtc": "2026-10-26T18:27:53.139352Z"
+    },
+    {
+     "id": "a8000000-0000-4000-8000-000000000002",
+     "mode": "Image",
+     "target": "MaterialBill",
+     "state": "NeedsReview",
+     "projectId": "a1000000-0000-4000-8000-000000000001",
+     "vendorId": "d1000000-0000-4000-8000-000000000001",
+     "transcript": null,
+     "provider": "None",
+     "confidence": null,
+     "processingError": "No OCR provider configured (None). The original is stored; enter the details manually.",
+     "original": {
+      "vendorId": "d1000000-0000-4000-8000-000000000001",
+      "vendorName": null,
+      "projectId": "a1000000-0000-4000-8000-000000000001",
+      "billNumber": null,
+      "date": null,
+      "category": null,
+      "freight": 0,
+      "loading": 0,
+      "otherCharges": 0,
+      "otherAdjustment": 0,
+      "rounding": 0,
+      "lines": [],
+      "expenseKind": null,
+      "expenseName": null,
+      "amount": null,
+      "notes": null
+     },
+     "reviewed": {
+      "vendorId": "d1000000-0000-4000-8000-000000000001",
+      "vendorName": null,
+      "projectId": "a1000000-0000-4000-8000-000000000001",
+      "billNumber": null,
+      "date": null,
+      "category": null,
+      "freight": 0,
+      "loading": 0,
+      "otherCharges": 0,
+      "otherAdjustment": 0,
+      "rounding": 0,
+      "lines": [],
+      "expenseKind": null,
+      "expenseName": null,
+      "amount": null,
+      "notes": null
+     },
+     "reviewedNetAmount": null,
+     "attachments": [
+      {
+       "id": "a6000000-0000-4000-8000-000000000004",
+       "originalFileName": "receipt-cement-2.png",
+       "contentType": "image/png",
+       "sizeBytes": 70,
+       "pageCount": null,
+       "ownerType": "CaptureRecord",
+       "ownerId": "a8000000-0000-4000-8000-000000000002",
+       "url": "/api/v1/files/a6000000-0000-4000-8000-000000000004?token=…",
+       "createdAtUtc": "2026-10-26T18:04:48.480057Z"
+      }
+     ],
+     "reviewerUserId": null,
+     "reviewedAtUtc": null,
+     "confirmedAtUtc": null,
+     "rejectedAtUtc": null,
+     "rejectReason": null,
+     "resultMaterialBillId": null,
+     "resultExpenseId": null,
+     "createdAtUtc": "2026-10-26T18:04:48.480057Z"
+    }
+   ],
+   "meta": {
+    "page": 1,
+    "pageSize": 25,
+    "totalCount": 2,
+    "totalPages": 1
+   }
+  },
+  "bytes": 3697
+ },
+ "PUT /api/v1/captures/{captureId}/review": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/captures/f3d1a678-92f8-484d-8798-f9fcf442ec1e/review",
+  "request": {
+   "target": null,
+   "fields": {
+    "vendorId": "4f9f3f2c-7e96-43cc-87cb-76f264d2cabb",
+    "vendorName": null,
+    "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+    "billNumber": "IMG-1793039273",
+    "date": "2026-10-21",
+    "category": "Cement",
+    "freight": 0,
+    "loading": 115.01,
+    "otherCharges": 0,
+    "otherAdjustment": 0,
+    "rounding": 0,
+    "lines": [
+     {
+      "itemName": "OPC 53 grade cement",
+      "quantity": 50,
+      "unit": "BAG",
+      "rate": 498.4736,
+      "isReturn": false
+     }
+    ],
+    "expenseKind": null,
+    "expenseName": null,
+    "amount": null,
+    "notes": null
+   }
+  },
+  "response": {
+   "data": {
+    "id": "f3d1a678-92f8-484d-8798-f9fcf442ec1e",
+    "mode": "Image",
+    "target": "MaterialBill",
+    "state": "NeedsReview",
+    "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+    "vendorId": "4f9f3f2c-7e96-43cc-87cb-76f264d2cabb",
+    "transcript": null,
+    "provider": "None",
+    "confidence": null,
+    "processingError": "No OCR provider configured (None). The original is stored; enter the details manually.",
+    "original": {
+     "vendorId": "4f9f3f2c-7e96-43cc-87cb-76f264d2cabb",
+     "vendorName": null,
+     "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+     "billNumber": null,
+     "date": null,
+     "category": null,
+     "freight": 0,
+     "loading": 0,
+     "otherCharges": 0,
+     "otherAdjustment": 0,
+     "rounding": 0,
+     "lines": [],
+     "expenseKind": null,
+     "expenseName": null,
+     "amount": null,
+     "notes": null
+    },
+    "reviewed": {
+     "vendorId": "4f9f3f2c-7e96-43cc-87cb-76f264d2cabb",
+     "vendorName": null,
+     "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+     "billNumber": "IMG-1793039273",
+     "date": "2026-10-21",
+     "category": "Cement",
+     "freight": 0,
+     "loading": 115.01,
+     "otherCharges": 0,
+     "otherAdjustment": 0,
+     "rounding": 0,
+     "lines": [
+      {
+       "itemName": "OPC 53 grade cement",
+       "quantity": 50,
+       "unit": "BAG",
+       "rate": 498.4736,
+       "isReturn": false
+      }
+     ],
+     "expenseKind": null,
+     "expenseName": null,
+     "amount": null,
+     "notes": null
+    },
+    "reviewedNetAmount": 25038.69,
+    "attachments": [
+     {
+      "id": "2c4beaba-2ea8-423f-92cb-fc266378de84",
+      "originalFileName": "receipt.png",
+      "contentType": "image/png",
+      "sizeBytes": 70,
+      "pageCount": null,
+      "ownerType": "CaptureRecord",
+      "ownerId": "f3d1a678-92f8-484d-8798-f9fcf442ec1e",
+      "url": "/api/v1/files/2c4beaba-2ea8-423f-92cb-fc266378de84?token=…",
+      "createdAtUtc": "2026-10-26T18:27:53.139352Z"
+     }
+    ],
+    "reviewerUserId": "11111111-1111-4111-8111-111111111111",
+    "reviewedAtUtc": "2026-10-26T18:27:53.4261309Z",
+    "confirmedAtUtc": null,
+    "rejectedAtUtc": null,
+    "rejectReason": null,
+    "resultMaterialBillId": null,
+    "resultExpenseId": null,
+    "createdAtUtc": "2026-10-26T18:27:53.139352Z"
+   },
+   "meta": {}
+  },
+  "bytes": 2013
+ },
+ "POST /api/v1/captures/{captureId}/confirm": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/captures/f3d1a678-92f8-484d-8798-f9fcf442ec1e/confirm",
+  "request": {
+   "confirmedNetAmount": 25038.69,
+   "cashAccountId": null,
+   "paidFromCashAccount": true
+  },
+  "response": {
+   "data": {
+    "id": "f3d1a678-92f8-484d-8798-f9fcf442ec1e",
+    "mode": "Image",
+    "target": "MaterialBill",
+    "state": "Confirmed",
+    "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+    "vendorId": "4f9f3f2c-7e96-43cc-87cb-76f264d2cabb",
+    "transcript": null,
+    "provider": "None",
+    "confidence": null,
+    "processingError": "No OCR provider configured (None). The original is stored; enter the details manually.",
+    "original": {
+     "vendorId": "4f9f3f2c-7e96-43cc-87cb-76f264d2cabb",
+     "vendorName": null,
+     "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+     "billNumber": null,
+     "date": null,
+     "category": null,
+     "freight": 0,
+     "loading": 0,
+     "otherCharges": 0,
+     "otherAdjustment": 0,
+     "rounding": 0,
+     "lines": [],
+     "expenseKind": null,
+     "expenseName": null,
+     "amount": null,
+     "notes": null
+    },
+    "reviewed": {
+     "vendorId": "4f9f3f2c-7e96-43cc-87cb-76f264d2cabb",
+     "vendorName": null,
+     "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+     "billNumber": "IMG-1793039273",
+     "date": "2026-10-21",
+     "category": "Cement",
+     "freight": 0,
+     "loading": 115.01,
+     "otherCharges": 0,
+     "otherAdjustment": 0,
+     "rounding": 0,
+     "lines": [
+      {
+       "itemName": "OPC 53 grade cement",
+       "quantity": 50,
+       "unit": "BAG",
+       "rate": 498.4736,
+       "isReturn": false
+      }
+     ],
+     "expenseKind": null,
+     "expenseName": null,
+     "amount": null,
+     "notes": null
+    },
+    "reviewedNetAmount": 25038.69,
+    "attachments": [
+     {
+      "id": "2c4beaba-2ea8-423f-92cb-fc266378de84",
+      "originalFileName": "receipt.png",
+      "contentType": "image/png",
+      "sizeBytes": 70,
+      "pageCount": null,
+      "ownerType": "CaptureRecord",
+      "ownerId": "f3d1a678-92f8-484d-8798-f9fcf442ec1e",
+      "url": "/api/v1/files/2c4beaba-2ea8-423f-92cb-fc266378de84?token=…",
+      "createdAtUtc": "2026-10-26T18:27:53.139352Z"
+     }
+    ],
+    "reviewerUserId": "11111111-1111-4111-8111-111111111111",
+    "reviewedAtUtc": "2026-10-26T18:27:53.42613Z",
+    "confirmedAtUtc": "2026-10-26T18:27:53.5437802Z",
+    "rejectedAtUtc": null,
+    "rejectReason": null,
+    "resultMaterialBillId": "93c43dd1-c461-4fc5-a385-f6d958cfb3ca",
+    "resultExpenseId": null,
+    "createdAtUtc": "2026-10-26T18:27:53.139352Z"
+   },
+   "meta": {}
+  },
+  "bytes": 2069
+ },
+ "POST /api/v1/captures/voice": {
+  "status": 201,
+  "statusText": "Created",
+  "contentType": "application/json",
+  "url": "/api/v1/captures/voice",
+  "request": {
+   "multipart/form-data": [
+    "transcript=Paid one thousand four hundred fifty for diesel for the site generator today",
+    "target=Expense",
+    "projectId=70b27364-8028-4379-9020-30ca5a48c4ce"
+   ]
+  },
+  "response": {
+   "data": {
+    "id": "a51fbb94-fdfa-43b9-ac63-0494740e2c1c",
+    "mode": "Voice",
+    "target": "Expense",
+    "state": "NeedsReview",
+    "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+    "vendorId": null,
+    "transcript": "Paid one thousand four hundred fifty for diesel for the site generator today",
+    "provider": "None",
+    "confidence": 0.85,
+    "processingError": null,
+    "original": {
+     "vendorId": null,
+     "vendorName": null,
+     "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+     "billNumber": null,
+     "date": "2026-10-26",
+     "category": "Fuel",
+     "freight": 0,
+     "loading": 0,
+     "otherCharges": 0,
+     "otherAdjustment": 0,
+     "rounding": 0,
+     "lines": [],
+     "expenseKind": "SiteExpense",
+     "expenseName": "Diesel for the site generator",
+     "amount": 1450,
+     "notes": "Extracted from: Paid one thousand four hundred fifty for diesel for the site generator today"
+    },
+    "reviewed": {
+     "vendorId": null,
+     "vendorName": null,
+     "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+     "billNumber": null,
+     "date": "2026-10-26",
+     "category": "Fuel",
+     "freight": 0,
+     "loading": 0,
+     "otherCharges": 0,
+     "otherAdjustment": 0,
+     "rounding": 0,
+     "lines": [],
+     "expenseKind": "SiteExpense",
+     "expenseName": "Diesel for the site generator",
+     "amount": 1450,
+     "notes": "Extracted from: Paid one thousand four hundred fifty for diesel for the site generator today"
+    },
+    "reviewedNetAmount": null,
+    "attachments": [],
+    "reviewerUserId": null,
+    "reviewedAtUtc": null,
+    "confirmedAtUtc": null,
+    "rejectedAtUtc": null,
+    "rejectReason": null,
+    "resultMaterialBillId": null,
+    "resultExpenseId": null,
+    "createdAtUtc": "2026-10-26T18:27:53.6651824Z"
+   },
+   "meta": {}
+  },
+  "bytes": 1443
+ },
+ "POST /api/v1/captures/pdfs": {
+  "status": 201,
+  "statusText": "Created",
+  "contentType": "application/json",
+  "url": "/api/v1/captures/pdfs",
+  "request": {
+   "multipart/form-data": [
+    "files=plan.pdf",
+    "target=MaterialBill"
+   ]
+  },
+  "response": {
+   "data": {
+    "id": "7705530e-72d7-4cb6-8eb6-9fe1afa15935",
+    "mode": "Pdf",
+    "target": "MaterialBill",
+    "state": "NeedsReview",
+    "projectId": null,
+    "vendorId": null,
+    "transcript": null,
+    "provider": "None",
+    "confidence": null,
+    "processingError": "No OCR provider configured (None). The original is stored; enter the details manually.",
+    "original": {
+     "vendorId": null,
+     "vendorName": null,
+     "projectId": null,
+     "billNumber": null,
+     "date": null,
+     "category": null,
+     "freight": 0,
+     "loading": 0,
+     "otherCharges": 0,
+     "otherAdjustment": 0,
+     "rounding": 0,
+     "lines": [],
+     "expenseKind": null,
+     "expenseName": null,
+     "amount": null,
+     "notes": null
+    },
+    "reviewed": {
+     "vendorId": null,
+     "vendorName": null,
+     "projectId": null,
+     "billNumber": null,
+     "date": null,
+     "category": null,
+     "freight": 0,
+     "loading": 0,
+     "otherCharges": 0,
+     "otherAdjustment": 0,
+     "rounding": 0,
+     "lines": [],
+     "expenseKind": null,
+     "expenseName": null,
+     "amount": null,
+     "notes": null
+    },
+    "reviewedNetAmount": null,
+    "attachments": [
+     {
+      "id": "b41b4a6b-299c-434e-a04c-08a56a8b1986",
+      "originalFileName": "plan.pdf",
+      "contentType": "application/pdf",
+      "sizeBytes": 202,
+      "pageCount": 1,
+      "ownerType": "CaptureRecord",
+      "ownerId": "7705530e-72d7-4cb6-8eb6-9fe1afa15935",
+      "url": "/api/v1/files/b41b4a6b-299c-434e-a04c-08a56a8b1986?token=…",
+      "createdAtUtc": "2026-10-26T18:27:54.011702Z"
+     }
+    ],
+    "reviewerUserId": null,
+    "reviewedAtUtc": null,
+    "confirmedAtUtc": null,
+    "rejectedAtUtc": null,
+    "rejectReason": null,
+    "resultMaterialBillId": null,
+    "resultExpenseId": null,
+    "createdAtUtc": "2026-10-26T18:27:54.0117025Z"
+   },
+   "meta": {}
+  },
+  "bytes": 1622
+ },
+ "POST /api/v1/captures/{captureId}/reprocess": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/captures/7705530e-72d7-4cb6-8eb6-9fe1afa15935/reprocess",
+  "request": null,
+  "response": {
+   "data": {
+    "id": "7705530e-72d7-4cb6-8eb6-9fe1afa15935",
+    "mode": "Pdf",
+    "target": "MaterialBill",
+    "state": "NeedsReview",
+    "projectId": null,
+    "vendorId": null,
+    "transcript": null,
+    "provider": "None",
+    "confidence": null,
+    "processingError": "No OCR provider configured (None). The original is stored; enter the details manually.",
+    "original": {
+     "vendorId": null,
+     "vendorName": null,
+     "projectId": null,
+     "billNumber": null,
+     "date": null,
+     "category": null,
+     "freight": 0,
+     "loading": 0,
+     "otherCharges": 0,
+     "otherAdjustment": 0,
+     "rounding": 0,
+     "lines": [],
+     "expenseKind": null,
+     "expenseName": null,
+     "amount": null,
+     "notes": null
+    },
+    "reviewed": {
+     "vendorId": null,
+     "vendorName": null,
+     "projectId": null,
+     "billNumber": null,
+     "date": null,
+     "category": null,
+     "freight": 0,
+     "loading": 0,
+     "otherCharges": 0,
+     "otherAdjustment": 0,
+     "rounding": 0,
+     "lines": [],
+     "expenseKind": null,
+     "expenseName": null,
+     "amount": null,
+     "notes": null
+    },
+    "reviewedNetAmount": null,
+    "attachments": [
+     {
+      "id": "b41b4a6b-299c-434e-a04c-08a56a8b1986",
+      "originalFileName": "plan.pdf",
+      "contentType": "application/pdf",
+      "sizeBytes": 202,
+      "pageCount": 1,
+      "ownerType": "CaptureRecord",
+      "ownerId": "7705530e-72d7-4cb6-8eb6-9fe1afa15935",
+      "url": "/api/v1/files/b41b4a6b-299c-434e-a04c-08a56a8b1986?token=…",
+      "createdAtUtc": "2026-10-26T18:27:54.011702Z"
+     }
+    ],
+    "reviewerUserId": null,
+    "reviewedAtUtc": null,
+    "confirmedAtUtc": null,
+    "rejectedAtUtc": null,
+    "rejectReason": null,
+    "resultMaterialBillId": null,
+    "resultExpenseId": null,
+    "createdAtUtc": "2026-10-26T18:27:54.011702Z"
+   },
+   "meta": {}
+  },
+  "bytes": 1621
+ },
+ "POST /api/v1/captures/{captureId}/reject": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/captures/7705530e-72d7-4cb6-8eb6-9fe1afa15935/reject",
+  "request": {
+   "reason": "Duplicate upload"
+  },
+  "response": {
+   "data": {
+    "id": "7705530e-72d7-4cb6-8eb6-9fe1afa15935",
+    "mode": "Pdf",
+    "target": "MaterialBill",
+    "state": "Rejected",
+    "projectId": null,
+    "vendorId": null,
+    "transcript": null,
+    "provider": "None",
+    "confidence": null,
+    "processingError": "No OCR provider configured (None). The original is stored; enter the details manually.",
+    "original": {
+     "vendorId": null,
+     "vendorName": null,
+     "projectId": null,
+     "billNumber": null,
+     "date": null,
+     "category": null,
+     "freight": 0,
+     "loading": 0,
+     "otherCharges": 0,
+     "otherAdjustment": 0,
+     "rounding": 0,
+     "lines": [],
+     "expenseKind": null,
+     "expenseName": null,
+     "amount": null,
+     "notes": null
+    },
+    "reviewed": {
+     "vendorId": null,
+     "vendorName": null,
+     "projectId": null,
+     "billNumber": null,
+     "date": null,
+     "category": null,
+     "freight": 0,
+     "loading": 0,
+     "otherCharges": 0,
+     "otherAdjustment": 0,
+     "rounding": 0,
+     "lines": [],
+     "expenseKind": null,
+     "expenseName": null,
+     "amount": null,
+     "notes": null
+    },
+    "reviewedNetAmount": null,
+    "attachments": [
+     {
+      "id": "b41b4a6b-299c-434e-a04c-08a56a8b1986",
+      "originalFileName": "plan.pdf",
+      "contentType": "application/pdf",
+      "sizeBytes": 202,
+      "pageCount": 1,
+      "ownerType": "CaptureRecord",
+      "ownerId": "7705530e-72d7-4cb6-8eb6-9fe1afa15935",
+      "url": "/api/v1/files/b41b4a6b-299c-434e-a04c-08a56a8b1986?token=…",
+      "createdAtUtc": "2026-10-26T18:27:54.011702Z"
+     }
+    ],
+    "reviewerUserId": null,
+    "reviewedAtUtc": null,
+    "confirmedAtUtc": null,
+    "rejectedAtUtc": "2026-10-26T18:27:54.2166514Z",
+    "rejectReason": "Duplicate upload",
+    "resultMaterialBillId": null,
+    "resultExpenseId": null,
+    "createdAtUtc": "2026-10-26T18:27:54.011702Z"
+   },
+   "meta": {}
+  },
+  "bytes": 1658
+ },
+ "POST /api/v1/employees": {
+  "status": 201,
+  "statusText": "Created",
+  "contentType": "application/json",
+  "url": "/api/v1/employees",
+  "request": {
+   "fullName": "Imran Khan 1793039274",
+   "role": "Mason",
+   "phone": "9845000003",
+   "email": null,
+   "joiningDate": "2018-01-01",
+   "wageType": "Daily",
+   "dailyRate": 900,
+   "monthlySalary": 0,
+   "hourlyOtRate": 120,
+   "shiftOtRate": 400,
+   "payeeDetails": "UPI imran@upi",
+   "isActive": true,
+   "notes": null
+  },
+  "response": {
+   "data": {
+    "id": "ab913b79-4a03-46b4-adb9-29f54ca66588",
+    "fullName": "Imran Khan 1793039274",
+    "role": "Mason",
+    "phone": "9845000003",
+    "email": null,
+    "joiningDate": "2018-01-01",
+    "wageType": "Daily",
+    "dailyRate": 900,
+    "monthlySalary": 0,
+    "effectiveDailyRate": 900,
+    "hourlyOtRate": 120,
+    "shiftOtRate": 400,
+    "payeeDetails": "UPI imran@upi",
+    "isActive": true,
+    "notes": null,
+    "openAdvances": 0,
+    "createdAtUtc": "2026-10-26T18:27:54.3095298Z",
+    "updatedAtUtc": "2026-10-26T18:27:54.3095298Z"
+   },
+   "meta": {}
+  },
+  "bytes": 459
+ },
+ "GET /api/v1/employees": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/employees?isActive=true",
+  "request": null,
+  "response": {
+   "data": [
+    {
+     "id": "f1000000-0000-4000-8000-000000000001",
+     "fullName": "Arjun Mehta",
+     "role": "Site Engineer",
+     "phone": "9845000001",
+     "email": "arjun@heavenarchitecture.local",
+     "joiningDate": "2025-04-01",
+     "wageType": "Monthly",
+     "dailyRate": 0.0,
+     "monthlySalary": 39000.0,
+     "effectiveDailyRate": 1500,
+     "hourlyOtRate": 180.0,
+     "shiftOtRate": 600.0,
+     "payeeDetails": "HDFC ****1201",
+     "isActive": true,
+     "notes": null,
+     "openAdvances": 0,
+     "createdAtUtc": "2026-10-26T18:04:48.480057Z",
+     "updatedAtUtc": "2026-10-26T18:04:48.480057Z"
+    },
+    {
+     "id": "f1000000-0000-4000-8000-000000000002",
+     "fullName": "Imran Khan",
+     "role": "Mason / Driver",
+     "phone": "9845000003",
+     "email": null,
+     "joiningDate": "2026-01-10",
+     "wageType": "Daily",
+     "dailyRate": 900.0,
+     "monthlySalary": 0.0,
+     "effectiveDailyRate": 900.0,
+     "hourlyOtRate": 120.0,
+     "shiftOtRate": 400.0,
+     "payeeDetails": "UPI imran@upi",
+     "isActive": true,
+     "notes": null,
+     "openAdvances": 0,
+     "createdAtUtc": "2026-10-26T18:04:48.480057Z",
+     "updatedAtUtc": "2026-10-26T18:04:48.480057Z"
+    },
+    "… 2 more"
+   ],
+   "meta": {
+    "page": 1,
+    "pageSize": 25,
+    "totalCount": 4,
+    "totalPages": 1
+   }
+  },
+  "bytes": 1944
+ },
+ "GET /api/v1/employees/{employeeId}": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/employees/ab913b79-4a03-46b4-adb9-29f54ca66588",
+  "request": null,
+  "response": {
+   "data": {
+    "id": "ab913b79-4a03-46b4-adb9-29f54ca66588",
+    "fullName": "Imran Khan 1793039274",
+    "role": "Mason",
+    "phone": "9845000003",
+    "email": null,
+    "joiningDate": "2018-01-01",
+    "wageType": "Daily",
+    "dailyRate": 900.0,
+    "monthlySalary": 0.0,
+    "effectiveDailyRate": 900.0,
+    "hourlyOtRate": 120.0,
+    "shiftOtRate": 400.0,
+    "payeeDetails": "UPI imran@upi",
+    "isActive": true,
+    "notes": null,
+    "openAdvances": 0.0,
+    "createdAtUtc": "2026-10-26T18:27:54.309529Z",
+    "updatedAtUtc": "2026-10-26T18:27:54.309529Z"
+   },
+   "meta": {}
+  },
+  "bytes": 475
+ },
+ "PUT /api/v1/employees/{employeeId}": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/employees/ab913b79-4a03-46b4-adb9-29f54ca66588",
+  "request": {
+   "fullName": "Imran Khan 1793039275",
+   "role": "Mason / Driver",
+   "phone": "9845000003",
+   "email": null,
+   "joiningDate": "2018-01-01",
+   "wageType": "Daily",
+   "dailyRate": 900,
+   "monthlySalary": 0,
+   "hourlyOtRate": 120,
+   "shiftOtRate": 400,
+   "payeeDetails": "UPI imran@upi",
+   "isActive": true,
+   "notes": null
+  },
+  "response": {
+   "data": {
+    "id": "ab913b79-4a03-46b4-adb9-29f54ca66588",
+    "fullName": "Imran Khan 1793039275",
+    "role": "Mason / Driver",
+    "phone": "9845000003",
+    "email": null,
+    "joiningDate": "2018-01-01",
+    "wageType": "Daily",
+    "dailyRate": 900,
+    "monthlySalary": 0,
+    "effectiveDailyRate": 900,
+    "hourlyOtRate": 120,
+    "shiftOtRate": 400,
+    "payeeDetails": "UPI imran@upi",
+    "isActive": true,
+    "notes": null,
+    "openAdvances": 0.0,
+    "createdAtUtc": "2026-10-26T18:27:54.309529Z",
+    "updatedAtUtc": "2026-10-26T18:27:54.6035825Z"
+   },
+   "meta": {}
+  },
+  "bytes": 470
+ },
+ "POST /api/v1/employees/{employeeId}/advances": {
+  "status": 201,
+  "statusText": "Created",
+  "contentType": "application/json",
+  "url": "/api/v1/employees/ab913b79-4a03-46b4-adb9-29f54ca66588/advances",
+  "request": {
+   "advanceDate": "2023-02-05",
+   "amount": 1000,
+   "reason": "Festival advance",
+   "cashAccountId": "44444444-4444-4444-8444-444444444441"
+  },
+  "response": {
+   "data": {
+    "id": "b17dfb2a-f1ec-401b-a8fc-034ff34c1da3",
+    "employeeId": "ab913b79-4a03-46b4-adb9-29f54ca66588",
+    "advanceDate": "2023-02-05",
+    "amount": 1000,
+    "reason": "Festival advance",
+    "status": "Open",
+    "cashAccountId": "44444444-4444-4444-8444-444444444441",
+    "recoveredInPaymentId": null,
+    "createdAtUtc": "2026-10-26T18:27:54.7153731Z"
+   },
+   "meta": {}
+  },
+  "bytes": 330
+ },
+ "POST /api/v1/employees/{employeeId}/advances/{advanceId}/cancel": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/employees/ab913b79-4a03-46b4-adb9-29f54ca66588/advances/8b317f9d-6b0f-46db-a700-914da8e370d9/cancel",
+  "request": {
+   "reason": "Duplicate"
+  },
+  "response": {
+   "data": {
+    "id": "8b317f9d-6b0f-46db-a700-914da8e370d9",
+    "employeeId": "ab913b79-4a03-46b4-adb9-29f54ca66588",
+    "advanceDate": "2023-02-05",
+    "amount": 300.0,
+    "reason": "Entered by mistake",
+    "status": "Cancelled",
+    "cashAccountId": "44444444-4444-4444-8444-444444444441",
+    "recoveredInPaymentId": null,
+    "createdAtUtc": "2026-10-26T18:27:54.850966Z"
+   },
+   "meta": {}
+  },
+  "bytes": 338
+ },
+ "GET /api/v1/employees/{employeeId}/advances": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/employees/ab913b79-4a03-46b4-adb9-29f54ca66588/advances",
+  "request": null,
+  "response": {
+   "data": [
+    {
+     "id": "8b317f9d-6b0f-46db-a700-914da8e370d9",
+     "employeeId": "ab913b79-4a03-46b4-adb9-29f54ca66588",
+     "advanceDate": "2023-02-05",
+     "amount": 300.0,
+     "reason": "Entered by mistake",
+     "status": "Cancelled",
+     "cashAccountId": "44444444-4444-4444-8444-444444444441",
+     "recoveredInPaymentId": null,
+     "createdAtUtc": "2026-10-26T18:27:54.850966Z"
+    },
+    {
+     "id": "b17dfb2a-f1ec-401b-a8fc-034ff34c1da3",
+     "employeeId": "ab913b79-4a03-46b4-adb9-29f54ca66588",
+     "advanceDate": "2023-02-05",
+     "amount": 1000.0,
+     "reason": "Festival advance",
+     "status": "Open",
+     "cashAccountId": "44444444-4444-4444-8444-444444444441",
+     "recoveredInPaymentId": null,
+     "createdAtUtc": "2026-10-26T18:27:54.715373Z"
+    }
+   ],
+   "meta": {}
+  },
+  "bytes": 654
+ },
+ "POST /api/v1/attendance": {
+  "status": 201,
+  "statusText": "Created",
+  "contentType": "application/json",
+  "url": "/api/v1/attendance",
+  "request": {
+   "employeeId": "ab913b79-4a03-46b4-adb9-29f54ca66588",
+   "workDate": "2023-02-06",
+   "status": "FullDay",
+   "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+   "overtimeHours": 2,
+   "overtimeShifts": 0,
+   "note": null
+  },
+  "response": {
+   "data": {
+    "id": "9ee6a484-1563-417c-b700-1a733ab05065",
+    "employeeId": "ab913b79-4a03-46b4-adb9-29f54ca66588",
+    "employeeName": "Imran Khan 1793039275",
+    "workDate": "2023-02-06",
+    "status": "FullDay",
+    "units": 1,
+    "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+    "projectName": "Villa - Whitefield (Postman)",
+    "overtimeHours": 2,
+    "overtimeShifts": 0,
+    "note": null,
+    "createdByUserId": "11111111-1111-4111-8111-111111111111",
+    "createdAtUtc": "2026-10-26T18:27:55.1213778Z",
+    "updatedAtUtc": "2026-10-26T18:27:55.1213778Z"
+   },
+   "meta": {}
+  },
+  "bytes": 502
+ },
+ "GET /api/v1/attendance/{attendanceId}": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/attendance/9ee6a484-1563-417c-b700-1a733ab05065",
+  "request": null,
+  "response": {
+   "data": {
+    "id": "9ee6a484-1563-417c-b700-1a733ab05065",
+    "employeeId": "ab913b79-4a03-46b4-adb9-29f54ca66588",
+    "employeeName": "Imran Khan 1793039275",
+    "workDate": "2023-02-06",
+    "status": "FullDay",
+    "units": 1.0,
+    "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+    "projectName": "Villa - Whitefield (Postman)",
+    "overtimeHours": 2.0,
+    "overtimeShifts": 0.0,
+    "note": null,
+    "createdByUserId": "11111111-1111-4111-8111-111111111111",
+    "createdAtUtc": "2026-10-26T18:27:55.121377Z",
+    "updatedAtUtc": "2026-10-26T18:27:55.121377Z"
+   },
+   "meta": {}
+  },
+  "bytes": 509
+ },
+ "PUT /api/v1/attendance/{attendanceId}": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/attendance/9ee6a484-1563-417c-b700-1a733ab05065",
+  "request": {
+   "status": "FullDay",
+   "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+   "overtimeHours": 2,
+   "overtimeShifts": 0,
+   "note": "Slab casting"
+  },
+  "response": {
+   "data": {
+    "id": "9ee6a484-1563-417c-b700-1a733ab05065",
+    "employeeId": "ab913b79-4a03-46b4-adb9-29f54ca66588",
+    "employeeName": "Imran Khan 1793039275",
+    "workDate": "2023-02-06",
+    "status": "FullDay",
+    "units": 1,
+    "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+    "projectName": "Villa - Whitefield (Postman)",
+    "overtimeHours": 2,
+    "overtimeShifts": 0,
+    "note": "Slab casting",
+    "createdByUserId": "11111111-1111-4111-8111-111111111111",
+    "createdAtUtc": "2026-10-26T18:27:55.121377Z",
+    "updatedAtUtc": "2026-10-26T18:27:55.3221579Z"
+   },
+   "meta": {}
+  },
+  "bytes": 511
+ },
+ "POST /api/v1/attendance/bulk": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/attendance/bulk",
+  "request": {
+   "overwriteExisting": false,
+   "records": [
+    {
+     "employeeId": "ab913b79-4a03-46b4-adb9-29f54ca66588",
+     "workDate": "2023-02-07",
+     "status": "FullDay",
+     "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+     "overtimeHours": 0,
+     "overtimeShifts": 1,
+     "note": null
+    },
+    {
+     "employeeId": "ab913b79-4a03-46b4-adb9-29f54ca66588",
+     "workDate": "2023-02-08",
+     "status": "HalfDay",
+     "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+     "overtimeHours": 0,
+     "overtimeShifts": 0,
+     "note": null
+    },
+    {
+     "employeeId": "ab913b79-4a03-46b4-adb9-29f54ca66588",
+     "workDate": "2023-02-09",
+     "status": "Absent",
+     "projectId": null,
+     "overtimeHours": 0,
+     "overtimeShifts": 0,
+     "note": null
+    }
+   ]
+  },
+  "response": {
+   "data": {
+    "created": 3,
+    "updated": 0,
+    "skipped": 0,
+    "records": [
+     {
+      "id": "cc77aeeb-865c-4fca-a9d9-3590a6c88953",
+      "employeeId": "ab913b79-4a03-46b4-adb9-29f54ca66588",
+      "employeeName": "Imran Khan 1793039275",
+      "workDate": "2023-02-07",
+      "status": "FullDay",
+      "units": 1,
+      "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+      "projectName": "Villa - Whitefield (Postman)",
+      "overtimeHours": 0,
+      "overtimeShifts": 1,
+      "note": null,
+      "createdByUserId": "11111111-1111-4111-8111-111111111111",
+      "createdAtUtc": "2026-10-26T18:27:55.4646704Z",
+      "updatedAtUtc": "2026-10-26T18:27:55.4646704Z"
+     },
+     {
+      "id": "43651d92-489a-47e3-9e97-1943dd28e7b5",
+      "employeeId": "ab913b79-4a03-46b4-adb9-29f54ca66588",
+      "employeeName": "Imran Khan 1793039275",
+      "workDate": "2023-02-08",
+      "status": "HalfDay",
+      "units": 0.5,
+      "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+      "projectName": "Villa - Whitefield (Postman)",
+      "overtimeHours": 0,
+      "overtimeShifts": 0,
+      "note": null,
+      "createdByUserId": "11111111-1111-4111-8111-111111111111",
+      "createdAtUtc": "2026-10-26T18:27:55.4646704Z",
+      "updatedAtUtc": "2026-10-26T18:27:55.4646704Z"
+     },
+     "… 1 more"
+    ]
+   },
+   "meta": {}
+  },
+  "bytes": 1462
+ },
+ "GET /api/v1/attendance": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/attendance?employeeId=ab913b79-4a03-46b4-adb9-29f54ca66588&from=2023-02-06&to=2023-02-09",
+  "request": null,
+  "response": {
+   "data": [
+    {
+     "id": "9a5a6f4e-88e8-4d53-a0a7-a81a92aa90c3",
+     "employeeId": "ab913b79-4a03-46b4-adb9-29f54ca66588",
+     "employeeName": "Imran Khan 1793039275",
+     "workDate": "2023-02-09",
+     "status": "Absent",
+     "units": 0.0,
+     "projectId": null,
+     "projectName": null,
+     "overtimeHours": 0.0,
+     "overtimeShifts": 0.0,
+     "note": null,
+     "createdByUserId": "11111111-1111-4111-8111-111111111111",
+     "createdAtUtc": "2026-10-26T18:27:55.46467Z",
+     "updatedAtUtc": "2026-10-26T18:27:55.46467Z"
+    },
+    {
+     "id": "43651d92-489a-47e3-9e97-1943dd28e7b5",
+     "employeeId": "ab913b79-4a03-46b4-adb9-29f54ca66588",
+     "employeeName": "Imran Khan 1793039275",
+     "workDate": "2023-02-08",
+     "status": "HalfDay",
+     "units": 0.5,
+     "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+     "projectName": "Villa - Whitefield (Postman)",
+     "overtimeHours": 0.0,
+     "overtimeShifts": 0.0,
+     "note": null,
+     "createdByUserId": "11111111-1111-4111-8111-111111111111",
+     "createdAtUtc": "2026-10-26T18:27:55.46467Z",
+     "updatedAtUtc": "2026-10-26T18:27:55.46467Z"
+    },
+    "… 2 more"
+   ],
+   "meta": {
+    "page": 1,
+    "pageSize": 25,
+    "totalCount": 4,
+    "totalPages": 1
+   }
+  },
+  "bytes": 1979
+ },
+ "POST /api/v1/payroll/deductions": {
+  "status": 201,
+  "statusText": "Created",
+  "contentType": "application/json",
+  "url": "/api/v1/payroll/deductions",
+  "request": {
+   "employeeId": "ab913b79-4a03-46b4-adb9-29f54ca66588",
+   "deductionDate": "2023-02-07",
+   "amount": 100,
+   "reason": "Damaged tool",
+   "isApproved": true
+  },
+  "response": {
+   "data": {
+    "id": "e2f5fa02-ceec-487b-88ad-717014609a93",
+    "employeeId": "ab913b79-4a03-46b4-adb9-29f54ca66588",
+    "employeeName": "Imran Khan 1793039275",
+    "deductionDate": "2023-02-07",
+    "amount": 100,
+    "reason": "Damaged tool",
+    "isApproved": true,
+    "appliedToPaymentId": null,
+    "createdAtUtc": "2026-10-26T18:27:55.6663884Z"
+   },
+   "meta": {}
+  },
+  "bytes": 311
+ },
+ "PUT /api/v1/payroll/deductions/{deductionId}": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/payroll/deductions/e2f5fa02-ceec-487b-88ad-717014609a93",
+  "request": {
+   "employeeId": "ab913b79-4a03-46b4-adb9-29f54ca66588",
+   "deductionDate": "2023-02-07",
+   "amount": 150,
+   "reason": "Damaged tool",
+   "isApproved": true
+  },
+  "response": {
+   "data": {
+    "id": "e2f5fa02-ceec-487b-88ad-717014609a93",
+    "employeeId": "ab913b79-4a03-46b4-adb9-29f54ca66588",
+    "employeeName": "Imran Khan 1793039275",
+    "deductionDate": "2023-02-07",
+    "amount": 150,
+    "reason": "Damaged tool",
+    "isApproved": true,
+    "appliedToPaymentId": null,
+    "createdAtUtc": "2026-10-26T18:27:55.666388Z"
+   },
+   "meta": {}
+  },
+  "bytes": 310
+ },
+ "DELETE /api/v1/payroll/deductions/{deductionId}": {
+  "status": 204,
+  "statusText": "No Content",
+  "contentType": "",
+  "url": "/api/v1/payroll/deductions/79e9f2ae-f3cf-422f-99c2-6e4f9b6f51e7",
+  "request": null,
+  "response": null,
+  "bytes": 0
+ },
+ "GET /api/v1/payroll/deductions": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/payroll/deductions?employeeId=ab913b79-4a03-46b4-adb9-29f54ca66588",
+  "request": null,
+  "response": {
+   "data": [
+    {
+     "id": "e2f5fa02-ceec-487b-88ad-717014609a93",
+     "employeeId": "ab913b79-4a03-46b4-adb9-29f54ca66588",
+     "employeeName": "Imran Khan 1793039275",
+     "deductionDate": "2023-02-07",
+     "amount": 150.0,
+     "reason": "Damaged tool",
+     "isApproved": true,
+     "appliedToPaymentId": null,
+     "createdAtUtc": "2026-10-26T18:27:55.666388Z"
+    }
+   ],
+   "meta": {
+    "page": 1,
+    "pageSize": 25,
+    "totalCount": 1,
+    "totalPages": 1
+   }
+  },
+  "bytes": 367
+ },
+ "POST /api/v1/payroll/weeks/generate": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/payroll/weeks/generate",
+  "request": {
+   "weekStart": "2023-02-06",
+   "employeeIds": [
+    "ab913b79-4a03-46b4-adb9-29f54ca66588"
+   ],
+   "notes": "Postman run"
+  },
+  "response": {
+   "data": {
+    "run": {
+     "id": "7f2559c3-3f4a-4d00-a924-f0e60029e0fb",
+     "weekStart": "2023-02-06",
+     "weekEnd": "2023-02-12",
+     "status": "Draft",
+     "totalRegularPay": 2250.0,
+     "totalOtPay": 640.0,
+     "totalAdvances": 1000.0,
+     "totalDeductions": 150.0,
+     "totalNetPay": 1740.0,
+     "paymentCount": 1,
+     "paidCount": 0,
+     "generatedAtUtc": "2026-10-26T18:27:56.080383Z",
+     "approvedByUserId": null,
+     "approvedAtUtc": null,
+     "notes": "Postman run"
+    },
+    "payments": [
+     {
+      "id": "8d530aca-99fc-4c0a-9e66-f25c839bc18b",
+      "payrollRunId": "7f2559c3-3f4a-4d00-a924-f0e60029e0fb",
+      "employeeId": "ab913b79-4a03-46b4-adb9-29f54ca66588",
+      "employeeName": "Imran Khan 1793039275",
+      "wageType": "Daily",
+      "dailyRate": 900.0,
+      "hourlyOtRate": 120.0,
+      "shiftOtRate": 400.0,
+      "payee": "UPI imran@upi",
+      "payableUnits": 2.5,
+      "regularPay": 2250.0,
+      "overtimeHours": 2.0,
+      "overtimeShifts": 1.0,
+      "otPay": 640.0,
+      "grossPay": 2890.0,
+      "advances": 1000.0,
+      "deductions": 150.0,
+      "netPay": 1740.0,
+      "calculationNotes": "units 2.50 × 900.00; OT 2.00h × 120.00 + 1.00 shift(s) × 400.00.",
+      "attendanceIds": [
+       "9ee6a484-1563-417c-b700-1a733ab05065",
+       "cc77aeeb-865c-4fca-a9d9-3590a6c88953",
+       "… 2 more"
+      ],
+      "allocations": [
+       {
+        "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+        "units": 2.5,
+        "overtimeHours": 2.0,
+        "overtimeShifts": 1.0,
+        "amount": 2890.0
+       }
+      ],
+      "status": "Pending",
+      "paidDate": null,
+      "paidAtUtc": null,
+      "paymentMode": null,
+      "cashAccountId": null,
+      "paymentReference": null,
+      "cancelledAtUtc": null,
+      "cancelReason": null
+     }
+    ]
+   },
+   "meta": {}
+  },
+  "bytes": 1445
+ },
+ "GET /api/v1/payroll/weeks": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/payroll/weeks?from=2023-02-06&to=2023-02-12",
+  "request": null,
+  "response": {
+   "data": [
+    {
+     "id": "7f2559c3-3f4a-4d00-a924-f0e60029e0fb",
+     "weekStart": "2023-02-06",
+     "weekEnd": "2023-02-12",
+     "status": "Draft",
+     "totalRegularPay": 2250.0,
+     "totalOtPay": 640.0,
+     "totalAdvances": 1000.0,
+     "totalDeductions": 150.0,
+     "totalNetPay": 1740.0,
+     "paymentCount": 1,
+     "paidCount": 0,
+     "generatedAtUtc": "2026-10-26T18:27:56.080383Z",
+     "approvedByUserId": null,
+     "approvedAtUtc": null,
+     "notes": "Postman run"
+    }
+   ],
+   "meta": {
+    "page": 1,
+    "pageSize": 25,
+    "totalCount": 1,
+    "totalPages": 1
+   }
+  },
+  "bytes": 445
+ },
+ "GET /api/v1/payroll/runs/{runId}": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/payroll/runs/7f2559c3-3f4a-4d00-a924-f0e60029e0fb",
+  "request": null,
+  "response": {
+   "data": {
+    "run": {
+     "id": "7f2559c3-3f4a-4d00-a924-f0e60029e0fb",
+     "weekStart": "2023-02-06",
+     "weekEnd": "2023-02-12",
+     "status": "Draft",
+     "totalRegularPay": 2250.0,
+     "totalOtPay": 640.0,
+     "totalAdvances": 1000.0,
+     "totalDeductions": 150.0,
+     "totalNetPay": 1740.0,
+     "paymentCount": 1,
+     "paidCount": 0,
+     "generatedAtUtc": "2026-10-26T18:27:56.080383Z",
+     "approvedByUserId": null,
+     "approvedAtUtc": null,
+     "notes": "Postman run"
+    },
+    "payments": [
+     {
+      "id": "8d530aca-99fc-4c0a-9e66-f25c839bc18b",
+      "payrollRunId": "7f2559c3-3f4a-4d00-a924-f0e60029e0fb",
+      "employeeId": "ab913b79-4a03-46b4-adb9-29f54ca66588",
+      "employeeName": "Imran Khan 1793039275",
+      "wageType": "Daily",
+      "dailyRate": 900.0,
+      "hourlyOtRate": 120.0,
+      "shiftOtRate": 400.0,
+      "payee": "UPI imran@upi",
+      "payableUnits": 2.5,
+      "regularPay": 2250.0,
+      "overtimeHours": 2.0,
+      "overtimeShifts": 1.0,
+      "otPay": 640.0,
+      "grossPay": 2890.0,
+      "advances": 1000.0,
+      "deductions": 150.0,
+      "netPay": 1740.0,
+      "calculationNotes": "units 2.50 × 900.00; OT 2.00h × 120.00 + 1.00 shift(s) × 400.00.",
+      "attendanceIds": [
+       "9ee6a484-1563-417c-b700-1a733ab05065",
+       "cc77aeeb-865c-4fca-a9d9-3590a6c88953",
+       "… 2 more"
+      ],
+      "allocations": [
+       {
+        "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+        "units": 2.5,
+        "overtimeHours": 2.0,
+        "overtimeShifts": 1.0,
+        "amount": 2890.0
+       }
+      ],
+      "status": "Pending",
+      "paidDate": null,
+      "paidAtUtc": null,
+      "paymentMode": null,
+      "cashAccountId": null,
+      "paymentReference": null,
+      "cancelledAtUtc": null,
+      "cancelReason": null
+     }
+    ]
+   },
+   "meta": {}
+  },
+  "bytes": 1445
+ },
+ "POST /api/v1/payroll/runs/{runId}/approve": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/payroll/runs/7f2559c3-3f4a-4d00-a924-f0e60029e0fb/approve",
+  "request": null,
+  "response": {
+   "data": {
+    "run": {
+     "id": "7f2559c3-3f4a-4d00-a924-f0e60029e0fb",
+     "weekStart": "2023-02-06",
+     "weekEnd": "2023-02-12",
+     "status": "Approved",
+     "totalRegularPay": 2250.0,
+     "totalOtPay": 640.0,
+     "totalAdvances": 1000.0,
+     "totalDeductions": 150.0,
+     "totalNetPay": 1740.0,
+     "paymentCount": 1,
+     "paidCount": 0,
+     "generatedAtUtc": "2026-10-26T18:27:56.080383Z",
+     "approvedByUserId": "11111111-1111-4111-8111-111111111111",
+     "approvedAtUtc": "2026-10-26T18:27:56.391449Z",
+     "notes": "Postman run"
+    },
+    "payments": [
+     {
+      "id": "8d530aca-99fc-4c0a-9e66-f25c839bc18b",
+      "payrollRunId": "7f2559c3-3f4a-4d00-a924-f0e60029e0fb",
+      "employeeId": "ab913b79-4a03-46b4-adb9-29f54ca66588",
+      "employeeName": "Imran Khan 1793039275",
+      "wageType": "Daily",
+      "dailyRate": 900.0,
+      "hourlyOtRate": 120.0,
+      "shiftOtRate": 400.0,
+      "payee": "UPI imran@upi",
+      "payableUnits": 2.5,
+      "regularPay": 2250.0,
+      "overtimeHours": 2.0,
+      "overtimeShifts": 1.0,
+      "otPay": 640.0,
+      "grossPay": 2890.0,
+      "advances": 1000.0,
+      "deductions": 150.0,
+      "netPay": 1740.0,
+      "calculationNotes": "units 2.50 × 900.00; OT 2.00h × 120.00 + 1.00 shift(s) × 400.00.",
+      "attendanceIds": [
+       "9ee6a484-1563-417c-b700-1a733ab05065",
+       "cc77aeeb-865c-4fca-a9d9-3590a6c88953",
+       "… 2 more"
+      ],
+      "allocations": [
+       {
+        "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+        "units": 2.5,
+        "overtimeHours": 2.0,
+        "overtimeShifts": 1.0,
+        "amount": 2890.0
+       }
+      ],
+      "status": "Pending",
+      "paidDate": null,
+      "paidAtUtc": null,
+      "paymentMode": null,
+      "cashAccountId": null,
+      "paymentReference": null,
+      "cancelledAtUtc": null,
+      "cancelReason": null
+     }
+    ]
+   },
+   "meta": {}
+  },
+  "bytes": 1507
+ },
+ "POST /api/v1/payroll/payments/{paymentId}/mark-paid": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/payroll/payments/8d530aca-99fc-4c0a-9e66-f25c839bc18b/mark-paid",
+  "request": {
+   "paidDate": "2023-02-09",
+   "mode": "Upi",
+   "cashAccountId": "44444444-4444-4444-8444-444444444441",
+   "paymentReference": "UPI-1793039277"
+  },
+  "response": {
+   "data": {
+    "id": "8d530aca-99fc-4c0a-9e66-f25c839bc18b",
+    "payrollRunId": "7f2559c3-3f4a-4d00-a924-f0e60029e0fb",
+    "employeeId": "ab913b79-4a03-46b4-adb9-29f54ca66588",
+    "employeeName": "Imran Khan 1793039275",
+    "wageType": "Daily",
+    "dailyRate": 900.0,
+    "hourlyOtRate": 120.0,
+    "shiftOtRate": 400.0,
+    "payee": "UPI imran@upi",
+    "payableUnits": 2.5,
+    "regularPay": 2250.0,
+    "overtimeHours": 2.0,
+    "overtimeShifts": 1.0,
+    "otPay": 640.0,
+    "grossPay": 2890.0,
+    "advances": 1000.0,
+    "deductions": 150.0,
+    "netPay": 1740.0,
+    "calculationNotes": "units 2.50 × 900.00; OT 2.00h × 120.00 + 1.00 shift(s) × 400.00.",
+    "attendanceIds": [
+     "9ee6a484-1563-417c-b700-1a733ab05065",
+     "cc77aeeb-865c-4fca-a9d9-3590a6c88953",
+     "… 2 more"
+    ],
+    "allocations": [
+     {
+      "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+      "units": 2.5,
+      "overtimeHours": 2.0,
+      "overtimeShifts": 1.0,
+      "amount": 2890.0
+     }
+    ],
+    "status": "Paid",
+    "paidDate": "2023-02-09",
+    "paidAtUtc": "2026-10-26T18:27:56.535868Z",
+    "paymentMode": "Upi",
+    "cashAccountId": "44444444-4444-4444-8444-444444444441",
+    "paymentReference": "UPI-1793039277",
+    "cancelledAtUtc": null,
+    "cancelReason": null
+   },
+   "meta": {}
+  },
+  "bytes": 1128
+ },
+ "GET /api/v1/payroll/runs/{runId}/pdf": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/pdf",
+  "url": "/api/v1/payroll/runs/7f2559c3-3f4a-4d00-a924-f0e60029e0fb/pdf",
+  "request": null,
+  "response": null,
+  "bytes": 51015
+ },
+ "POST /api/v1/vehicles": {
+  "status": 201,
+  "statusText": "Created",
+  "contentType": "application/json",
+  "url": "/api/v1/vehicles",
+  "request": {
+   "name": "Tata 407",
+   "vehicleType": "Truck",
+   "registrationNumber": "KA1793039277",
+   "model": "Tata 407 Gold SFC",
+   "ownership": "Owned",
+   "operatorEmployeeId": "ab913b79-4a03-46b4-adb9-29f54ca66588",
+   "operatorName": null,
+   "status": "Active",
+   "notes": null
+  },
+  "response": {
+   "data": {
+    "id": "d6a30766-35b9-4b14-813d-8963c9693c8b",
+    "name": "Tata 407",
+    "vehicleType": "Truck",
+    "registrationNumber": "KA1793039277",
+    "model": "Tata 407 Gold SFC",
+    "ownership": "Owned",
+    "operatorEmployeeId": "ab913b79-4a03-46b4-adb9-29f54ca66588",
+    "operatorName": null,
+    "status": "Active",
+    "notes": null,
+    "createdAtUtc": "2026-10-26T18:27:56.8114007Z",
+    "updatedAtUtc": "2026-10-26T18:27:56.8114007Z"
+   },
+   "meta": {}
+  },
+  "bytes": 391
+ },
+ "GET /api/v1/vehicles": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/vehicles",
+  "request": null,
+  "response": {
+   "data": [
+    {
+     "id": "a2000000-0000-4000-8000-000000000002",
+     "name": "JCB 3DX",
+     "vehicleType": "Excavator",
+     "registrationNumber": "KA05MN7788",
+     "model": "JCB 3DX Super",
+     "ownership": "Hired",
+     "operatorEmployeeId": null,
+     "operatorName": "Hired operator",
+     "status": "Active",
+     "notes": "Hired monthly from Sai Earthmovers",
+     "createdAtUtc": "2026-10-26T18:04:48.480057Z",
+     "updatedAtUtc": "2026-10-26T18:04:48.480057Z"
+    },
+    {
+     "id": "a2000000-0000-4000-8000-000000000001",
+     "name": "Tata 407",
+     "vehicleType": "Truck",
+     "registrationNumber": "KA01AB1234",
+     "model": "Tata 407 Gold SFC",
+     "ownership": "Owned",
+     "operatorEmployeeId": "f1000000-0000-4000-8000-000000000002",
+     "operatorName": "Imran Khan",
+     "status": "Active",
+     "notes": "Site material transport",
+     "createdAtUtc": "2026-10-26T18:04:48.480057Z",
+     "updatedAtUtc": "2026-10-26T18:04:48.480057Z"
+    },
+    "… 3 more"
+   ],
+   "meta": {
+    "page": 1,
+    "pageSize": 25,
+    "totalCount": 5,
+    "totalPages": 1
+   }
+  },
+  "bytes": 1997
+ },
+ "GET /api/v1/vehicles/{vehicleId}": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/vehicles/d6a30766-35b9-4b14-813d-8963c9693c8b",
+  "request": null,
+  "response": {
+   "data": {
+    "id": "d6a30766-35b9-4b14-813d-8963c9693c8b",
+    "name": "Tata 407",
+    "vehicleType": "Truck",
+    "registrationNumber": "KA1793039277",
+    "model": "Tata 407 Gold SFC",
+    "ownership": "Owned",
+    "operatorEmployeeId": "ab913b79-4a03-46b4-adb9-29f54ca66588",
+    "operatorName": null,
+    "status": "Active",
+    "notes": null,
+    "createdAtUtc": "2026-10-26T18:27:56.8114Z",
+    "updatedAtUtc": "2026-10-26T18:27:56.8114Z"
+   },
+   "meta": {}
+  },
+  "bytes": 385
+ },
+ "PUT /api/v1/vehicles/{vehicleId}": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/vehicles/d6a30766-35b9-4b14-813d-8963c9693c8b",
+  "request": {
+   "name": "Tata 407",
+   "vehicleType": "Truck",
+   "registrationNumber": "KA1793039277",
+   "model": "Tata 407 Gold SFC",
+   "ownership": "Owned",
+   "operatorEmployeeId": "ab913b79-4a03-46b4-adb9-29f54ca66588",
+   "operatorName": null,
+   "status": "Active",
+   "notes": "Site material transport"
+  },
+  "response": {
+   "data": {
+    "id": "d6a30766-35b9-4b14-813d-8963c9693c8b",
+    "name": "Tata 407",
+    "vehicleType": "Truck",
+    "registrationNumber": "KA1793039277",
+    "model": "Tata 407 Gold SFC",
+    "ownership": "Owned",
+    "operatorEmployeeId": "ab913b79-4a03-46b4-adb9-29f54ca66588",
+    "operatorName": null,
+    "status": "Active",
+    "notes": "Site material transport",
+    "createdAtUtc": "2026-10-26T18:27:56.8114Z",
+    "updatedAtUtc": "2026-10-26T18:27:57.0761903Z"
+   },
+   "meta": {}
+  },
+  "bytes": 409
+ },
+ "POST /api/v1/vehicles/{vehicleId}/transactions": {
+  "status": 201,
+  "statusText": "Created",
+  "contentType": "application/json",
+  "url": "/api/v1/vehicles/d6a30766-35b9-4b14-813d-8963c9693c8b/transactions",
+  "request": {
+   "transactionDate": "2026-10-20",
+   "direction": "Income",
+   "category": "Income",
+   "amount": 12000,
+   "projectId": null,
+   "attachmentId": null,
+   "cashAccountId": "44444444-4444-4444-8444-444444444442",
+   "mode": "Bank",
+   "description": "Hire to a neighbouring site"
+  },
+  "response": {
+   "data": {
+    "id": "dddb0e40-49d7-4d1f-b351-90673b6bab05",
+    "vehicleId": "d6a30766-35b9-4b14-813d-8963c9693c8b",
+    "transactionDate": "2026-10-20",
+    "direction": "Income",
+    "category": "Income",
+    "amount": 12000,
+    "projectId": null,
+    "attachmentId": null,
+    "cashAccountId": "44444444-4444-4444-8444-444444444442",
+    "mode": "Bank",
+    "description": "Hire to a neighbouring site",
+    "status": "Active",
+    "createdAtUtc": "2026-10-26T18:27:57.1901896Z"
+   },
+   "meta": {}
+  },
+  "bytes": 416
+ },
+ "PUT /api/v1/vehicles/{vehicleId}/transactions/{transactionId}": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/vehicles/d6a30766-35b9-4b14-813d-8963c9693c8b/transactions/6229ad79-b724-41d4-8c04-e1e98b556008",
+  "request": {
+   "transactionDate": "2026-10-20",
+   "direction": "Expense",
+   "category": "Fuel",
+   "amount": 2600,
+   "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+   "attachmentId": null,
+   "cashAccountId": "44444444-4444-4444-8444-444444444441",
+   "mode": "Cash",
+   "description": "Diesel (corrected)"
+  },
+  "response": {
+   "data": {
+    "id": "6229ad79-b724-41d4-8c04-e1e98b556008",
+    "vehicleId": "d6a30766-35b9-4b14-813d-8963c9693c8b",
+    "transactionDate": "2026-10-20",
+    "direction": "Expense",
+    "category": "Fuel",
+    "amount": 2600,
+    "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+    "attachmentId": null,
+    "cashAccountId": "44444444-4444-4444-8444-444444444441",
+    "mode": "Cash",
+    "description": "Diesel (corrected)",
+    "status": "Active",
+    "createdAtUtc": "2026-10-26T18:27:57.354277Z"
+   },
+   "meta": {}
+  },
+  "bytes": 438
+ },
+ "DELETE /api/v1/vehicles/{vehicleId}/transactions/{transactionId}": {
+  "status": 204,
+  "statusText": "No Content",
+  "contentType": "",
+  "url": "/api/v1/vehicles/d6a30766-35b9-4b14-813d-8963c9693c8b/transactions/29b6deab-fd9f-4e5b-97cb-575f37d44c35?reason=Duplicate",
+  "request": null,
+  "response": null,
+  "bytes": 0
+ },
+ "GET /api/v1/vehicles/{vehicleId}/transactions": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/vehicles/d6a30766-35b9-4b14-813d-8963c9693c8b/transactions?from=2026-10-01&to=2026-10-31",
+  "request": null,
+  "response": {
+   "data": {
+    "vehicleId": "d6a30766-35b9-4b14-813d-8963c9693c8b",
+    "vehicleName": "Tata 407",
+    "from": "2026-10-01",
+    "to": "2026-10-31",
+    "income": 12000.0,
+    "expenses": 2600.0,
+    "margin": 9400.0,
+    "expenseByCategory": [
+     {
+      "category": "Fuel",
+      "amount": 2600.0,
+      "count": 1
+     }
+    ],
+    "transactions": [
+     {
+      "id": "29b6deab-fd9f-4e5b-97cb-575f37d44c35",
+      "vehicleId": "d6a30766-35b9-4b14-813d-8963c9693c8b",
+      "transactionDate": "2026-10-21",
+      "direction": "Expense",
+      "category": "Toll",
+      "amount": 350.0,
+      "projectId": null,
+      "attachmentId": null,
+      "cashAccountId": "44444444-4444-4444-8444-444444444441",
+      "mode": "Cash",
+      "description": "NH toll",
+      "status": "Voided",
+      "createdAtUtc": "2026-10-26T18:27:57.585587Z"
+     },
+     {
+      "id": "6229ad79-b724-41d4-8c04-e1e98b556008",
+      "vehicleId": "d6a30766-35b9-4b14-813d-8963c9693c8b",
+      "transactionDate": "2026-10-20",
+      "direction": "Expense",
+      "category": "Fuel",
+      "amount": 2600.0,
+      "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+      "attachmentId": null,
+      "cashAccountId": "44444444-4444-4444-8444-444444444441",
+      "mode": "Cash",
+      "description": "Diesel (corrected)",
+      "status": "Active",
+      "createdAtUtc": "2026-10-26T18:27:57.354277Z"
+     },
+     "… 1 more"
+    ]
+   },
+   "meta": {}
+  },
+  "bytes": 1474
+ },
+ "POST /api/v1/assets-and-expenses": {
+  "status": 201,
+  "statusText": "Created",
+  "contentType": "application/json",
+  "url": "/api/v1/assets-and-expenses",
+  "request": {
+   "kind": "Overhead",
+   "name": "Office rent - October",
+   "category": "Rent",
+   "entryDate": "2026-10-05",
+   "quantity": 1,
+   "amount": 12000,
+   "vendorId": null,
+   "vendorName": null,
+   "condition": null,
+   "attachmentId": null,
+   "projectId": null,
+   "vehicleId": null,
+   "cashAccountId": "44444444-4444-4444-8444-444444444442",
+   "mode": "Bank",
+   "notes": null,
+   "paidFromCashAccount": true
+  },
+  "response": {
+   "data": {
+    "id": "93556d5b-a5e8-4a53-a85d-9bbd1107380c",
+    "kind": "Overhead",
+    "name": "Office rent - October",
+    "category": "Rent",
+    "entryDate": "2026-10-05",
+    "quantity": 1,
+    "amount": 12000,
+    "vendorId": null,
+    "vendorName": null,
+    "condition": null,
+    "status": "Active",
+    "attachmentId": null,
+    "projectId": null,
+    "vehicleId": null,
+    "cashAccountId": "44444444-4444-4444-8444-444444444442",
+    "mode": "Bank",
+    "notes": null,
+    "sourceMode": "Manual",
+    "voidedAtUtc": null,
+    "voidReason": null,
+    "createdAtUtc": "2026-10-26T18:27:57.8986718Z",
+    "updatedAtUtc": "2026-10-26T18:27:57.8986718Z"
+   },
+   "meta": {}
+  },
+  "bytes": 540
+ },
+ "GET /api/v1/assets-and-expenses": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/assets-and-expenses?from=2026-10-01&to=2026-10-31",
+  "request": null,
+  "response": {
+   "data": [
+    {
+     "id": "bc8d6fa8-b570-45dc-9076-c1f2c302eedc",
+     "kind": "SiteExpense",
+     "name": "Diesel for site generator",
+     "category": "Fuel",
+     "entryDate": "2026-10-22",
+     "quantity": 1.0,
+     "amount": 1450.0,
+     "vendorId": null,
+     "vendorName": null,
+     "condition": null,
+     "status": "Active",
+     "attachmentId": null,
+     "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+     "vehicleId": null,
+     "cashAccountId": "44444444-4444-4444-8444-444444444441",
+     "mode": null,
+     "notes": null,
+     "sourceMode": "Voice",
+     "voidedAtUtc": null,
+     "voidReason": null,
+     "createdAtUtc": "2026-10-26T18:27:53.892891Z",
+     "updatedAtUtc": "2026-10-26T18:27:53.892891Z"
+    },
+    {
+     "id": "04ce2846-9e2c-40f2-a0ca-8e5153b78ce9",
+     "kind": "SiteExpense",
+     "name": "Diesel for site generator",
+     "category": "Fuel",
+     "entryDate": "2026-10-22",
+     "quantity": 1.0,
+     "amount": 1450.0,
+     "vendorId": null,
+     "vendorName": null,
+     "condition": null,
+     "status": "Active",
+     "attachmentId": null,
+     "projectId": "06947489-9306-4deb-b88b-bbab24bba9ce",
+     "vehicleId": null,
+     "cashAccountId": "44444444-4444-4444-8444-444444444441",
+     "mode": null,
+     "notes": null,
+     "sourceMode": "Voice",
+     "voidedAtUtc": null,
+     "voidReason": null,
+     "createdAtUtc": "2026-10-26T18:15:21.160315Z",
+     "updatedAtUtc": "2026-10-26T18:15:21.160315Z"
+    },
+    "… 14 more"
+   ],
+   "meta": {
+    "page": 1,
+    "pageSize": 25,
+    "totalCount": 16,
+    "totalPages": 1
+   }
+  },
+  "bytes": 8994
+ },
+ "GET /api/v1/assets-and-expenses/{expenseId}": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/assets-and-expenses/93556d5b-a5e8-4a53-a85d-9bbd1107380c",
+  "request": null,
+  "response": {
+   "data": {
+    "id": "93556d5b-a5e8-4a53-a85d-9bbd1107380c",
+    "kind": "Overhead",
+    "name": "Office rent - October",
+    "category": "Rent",
+    "entryDate": "2026-10-05",
+    "quantity": 1.0,
+    "amount": 12000.0,
+    "vendorId": null,
+    "vendorName": null,
+    "condition": null,
+    "status": "Active",
+    "attachmentId": null,
+    "projectId": null,
+    "vehicleId": null,
+    "cashAccountId": "44444444-4444-4444-8444-444444444442",
+    "mode": "Bank",
+    "notes": null,
+    "sourceMode": "Manual",
+    "voidedAtUtc": null,
+    "voidReason": null,
+    "createdAtUtc": "2026-10-26T18:27:57.898671Z",
+    "updatedAtUtc": "2026-10-26T18:27:57.898671Z"
+   },
+   "meta": {}
+  },
+  "bytes": 545
+ },
+ "PUT /api/v1/assets-and-expenses/{expenseId}": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/assets-and-expenses/93556d5b-a5e8-4a53-a85d-9bbd1107380c",
+  "request": {
+   "kind": "Overhead",
+   "name": "Office rent - October",
+   "category": "Rent",
+   "entryDate": "2026-10-05",
+   "quantity": 1,
+   "amount": 12500,
+   "vendorId": null,
+   "vendorName": null,
+   "condition": null,
+   "attachmentId": null,
+   "projectId": null,
+   "vehicleId": null,
+   "cashAccountId": "44444444-4444-4444-8444-444444444442",
+   "mode": "Bank",
+   "notes": "Revised rent",
+   "paidFromCashAccount": true
+  },
+  "response": {
+   "data": {
+    "id": "93556d5b-a5e8-4a53-a85d-9bbd1107380c",
+    "kind": "Overhead",
+    "name": "Office rent - October",
+    "category": "Rent",
+    "entryDate": "2026-10-05",
+    "quantity": 1,
+    "amount": 12500,
+    "vendorId": null,
+    "vendorName": null,
+    "condition": null,
+    "status": "Active",
+    "attachmentId": null,
+    "projectId": null,
+    "vehicleId": null,
+    "cashAccountId": "44444444-4444-4444-8444-444444444442",
+    "mode": "Bank",
+    "notes": "Revised rent",
+    "sourceMode": "Manual",
+    "voidedAtUtc": null,
+    "voidReason": null,
+    "createdAtUtc": "2026-10-26T18:27:57.898671Z",
+    "updatedAtUtc": "2026-10-26T18:27:58.4125058Z"
+   },
+   "meta": {}
+  },
+  "bytes": 549
+ },
+ "DELETE /api/v1/assets-and-expenses/{expenseId}": {
+  "status": 204,
+  "statusText": "No Content",
+  "contentType": "",
+  "url": "/api/v1/assets-and-expenses/ea73a73c-049d-41de-a484-809c66a53349?reason=Returned%20scaffolding",
+  "request": null,
+  "response": null,
+  "bytes": 0
+ },
+ "GET /api/v1/reports/dashboard": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/reports/dashboard?from=2026-10-01&to=2026-10-31",
+  "request": null,
+  "response": {
+   "data": {
+    "meta": {
+     "from": "2026-10-01",
+     "to": "2026-10-31",
+     "timeZoneId": "Asia/Kolkata",
+     "currency": "INR",
+     "filters": {},
+     "includes": [
+      "posted/active records only",
+      "drafts, voided and cancelled records excluded"
+     ],
+     "generatedAtUtc": "2026-10-26T18:27:58.6146182Z"
+    },
+    "activeProjects": 4,
+    "closedProjects": 1,
+    "approvedQuotationValue": 2774800.0,
+    "clientAdvancesReceived": 800000.0,
+    "materialCostNet": 219152.96,
+    "laborPaid": 14200.0,
+    "siteExpenses": 8800.0,
+    "overheadExpenses": 49500.0,
+    "assetPurchases": 180000.0,
+    "vehicleIncome": 66000.0,
+    "vehicleExpenses": 14350.0,
+    "cashInflows": 1011450.0,
+    "cashOutflows": 541559.0,
+    "cashClosingBalance": 568271.0,
+    "vendorPayablesOutstanding": 109347.96,
+    "payrollPending": 4500.0,
+    "capturesAwaitingReview": 1,
+    "billsAwaitingPosting": 1,
+    "profitLoss": 2534797.04,
+    "recentActivity": [
+     {
+      "atUtc": "2026-10-26T18:27:58.524116Z",
+      "action": "asset_expense.voided",
+      "entityType": "AssetOrExpense",
+      "entityId": "ea73a73c-049d-41de-a484-809c66a53349",
+      "actorUserId": "11111111-1111-4111-8111-111111111111",
+      "reason": "Returned scaffolding"
+     },
+     {
+      "atUtc": "2026-10-26T18:27:58.412489Z",
+      "action": "asset_expense.corrected",
+      "entityType": "AssetOrExpense",
+      "entityId": "93556d5b-a5e8-4a53-a85d-9bbd1107380c",
+      "actorUserId": "11111111-1111-4111-8111-111111111111",
+      "reason": null
+     },
+     "… 8 more"
+    ]
+   },
+   "meta": {}
+  },
+  "bytes": 3069
+ },
+ "GET /api/v1/reports/projects/{projectId}/statement": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/reports/projects/70b27364-8028-4379-9020-30ca5a48c4ce/statement?from=2026-10-01&to=2026-12-31",
+  "request": null,
+  "response": {
+   "data": {
+    "meta": {
+     "from": "2026-10-01",
+     "to": "2026-12-31",
+     "timeZoneId": "Asia/Kolkata",
+     "currency": "INR",
+     "filters": {
+      "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce"
+     },
+     "includes": [
+      "all project ledger entries including reversals"
+     ],
+     "generatedAtUtc": "2026-10-26T18:27:58.7199904Z"
+    },
+    "project": {
+     "id": "70b27364-8028-4379-9020-30ca5a48c4ce",
+     "clientId": "0ce9ccac-ffbe-4184-867e-3062504162d9",
+     "clientName": "Mr. Rahul Sharma",
+     "name": "Villa - Whitefield (Postman)",
+     "category": "NewBuilding",
+     "siteAddress": "Plot 42, Palm Meadows",
+     "place": "Whitefield",
+     "groundFloorSqft": 1250.5,
+     "firstFloorSqft": 980.25,
+     "totalSqft": 2230.75,
+     "totalSqftOverridden": false,
+     "designerName": "Ar. Meera Iyer",
+     "contractorName": "Heaven Architecture",
+     "status": "Active",
+     "startDate": "2026-10-01",
+     "endDate": null,
+     "notes": "Updated",
+     "closedAtUtc": null,
+     "isArchived": false,
+     "createdAtUtc": "2026-10-26T18:27:46.134582Z",
+     "updatedAtUtc": "2026-10-26T18:27:47.333234Z"
+    },
+    "ledger": {
+     "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+     "projectName": "Villa - Whitefield (Postman)",
+     "from": "2026-10-01",
+     "to": "2026-12-31",
+     "opening": -2890.0,
+     "credits": 911799.7,
+     "debits": 39986.69,
+     "closing": 868923.01,
+     "signConvention": "Credit = approved quotations/variations, client advances, material returns. Debit = material cost, labour, site and vehicle expenses. Balance = credits − deb…",
+     "entries": [
+      {
+       "id": "6446d476-6a92-4d66-beb9-faec60c62a72",
+       "entryDate": "2026-10-05",
+       "direction": "Credit",
+       "kind": "ClientAdvance",
+       "amount": 200000.0,
+       "description": "Client advance (RTGS-1793039270)",
+       "sourceType": "ClientAdvance",
+       "sourceId": "026a4aa5-349a-4c37-b69b-bbed0f5e5a61",
+       "reversesEntryId": null,
+       "isReversed": false,
+       "runningBalance": 197110.0
+      },
+      {
+       "id": "207ccce4-80a5-40a1-adbe-538db041b7f2",
+       "entryDate": "2026-10-07",
+       "direction": "Debit",
+       "kind": "SiteExpense",
+       "amount": 3000.0,
+       "description": "SiteExpense Hire: Scaffolding hire",
+       "sourceType": "AssetOrExpense",
+       "sourceId": "ea73a73c-049d-41de-a484-809c66a53349",
+       "reversesEntryId": null,
+       "isReversed": true,
+       "runningBalance": 194110.0
+      },
+      "… 10 more"
+     ]
+    },
+    "byKind": [
+     {
+      "kind": "ClientAdvance",
+      "credits": 200000.0,
+      "debits": 0,
+      "count": 1
+     },
+     {
+      "kind": "MaterialCost",
+      "credits": 0,
+      "debits": 30436.69,
+      "count": 2
+     },
+     "… 5 more"
+    ]
+   },
+   "meta": {}
+  },
+  "bytes": 5941
+ },
+ "GET /api/v1/reports/vendors/{vendorId}/statement": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/reports/vendors/4f9f3f2c-7e96-43cc-87cb-76f264d2cabb/statement?from=2026-09-01&to=2026-12-31",
+  "request": null,
+  "response": {
+   "data": {
+    "meta": {
+     "from": "2026-09-01",
+     "to": "2026-12-31",
+     "timeZoneId": "Asia/Kolkata",
+     "currency": "INR",
+     "filters": {
+      "vendorId": "4f9f3f2c-7e96-43cc-87cb-76f264d2cabb"
+     },
+     "includes": [
+      "all vendor ledger entries including reversals",
+      "bills of any status listed for reference"
+     ],
+     "generatedAtUtc": "2026-10-26T18:27:58.8155185Z"
+    },
+    "vendor": {
+     "id": "4f9f3f2c-7e96-43cc-87cb-76f264d2cabb",
+     "name": "Bright Electricals 1793039272",
+     "contactPerson": "Anil Kumar",
+     "phone": "9886012345",
+     "email": null,
+     "category": "Electrical",
+     "address": "KR Puram, Bengaluru",
+     "gstin": null,
+     "openingBalance": 5000.0,
+     "openingBalanceDate": "2026-09-30",
+     "notes": null,
+     "isArchived": false,
+     "remainingPayable": 31336.99,
+     "createdAtUtc": "2026-10-26T18:27:51.296613Z",
+     "updatedAtUtc": "2026-10-26T18:27:51.575052Z"
+    },
+    "ledger": {
+     "vendorId": "4f9f3f2c-7e96-43cc-87cb-76f264d2cabb",
+     "vendorName": "Bright Electricals 1793039272",
+     "from": "2026-09-01",
+     "to": "2026-12-31",
+     "openingPayable": 0,
+     "credits": 38436.69,
+     "debits": 7099.7,
+     "closingPayable": 31336.99,
+     "signConvention": "Payable convention: Credit increases the amount owed (opening balance, posted bill); Debit decreases it (payment, return). Remaining payable = credits − debits.",
+     "entries": [
+      {
+       "id": "16699ca3-4290-48c4-bc03-f3dd1f1cda62",
+       "entryDate": "2026-09-30",
+       "direction": "Credit",
+       "kind": "OpeningBalance",
+       "amount": 5000.0,
+       "description": "Opening balance",
+       "sourceType": "VendorOpeningBalance",
+       "sourceId": "4f9f3f2c-7e96-43cc-87cb-76f264d2cabb",
+       "projectId": null,
+       "reversesEntryId": null,
+       "isReversed": false,
+       "runningPayable": 5000.0
+      },
+      {
+       "id": "b0c97b97-f320-4224-907c-bb3201561ff5",
+       "entryDate": "2026-10-07",
+       "direction": "Credit",
+       "kind": "Adjustment",
+       "amount": 3000.0,
+       "description": "SiteExpense Hire: Scaffolding hire",
+       "sourceType": "AssetOrExpense",
+       "sourceId": "ea73a73c-049d-41de-a484-809c66a53349",
+       "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+       "reversesEntryId": null,
+       "isReversed": true,
+       "runningPayable": 8000.0
+      },
+      "… 5 more"
+     ]
+    },
+    "bills": [
+     {
+      "billId": "feb5fff9-289d-443a-b2f0-7a0a14a0dddd",
+      "billNumber": "W-1793039272",
+      "billDate": "2026-10-12",
+      "projectName": "Villa - Whitefield (Postman)",
+      "status": "Posted",
+      "netAmount": 5398.0,
+      "returns": 99.7
+     },
+     {
+      "billId": "99e76ce9-5902-4fe4-afa5-3481f70b2208",
+      "billNumber": "C-1793039273",
+      "billDate": "2026-10-20",
+      "projectName": "Villa - Whitefield (Postman)",
+      "status": "Voided",
+      "netAmount": 25038.69,
+      "returns": 0.0
+     },
+     "… 1 more"
+    ]
+   },
+   "meta": {}
+  },
+  "bytes": 4541
+ },
+ "GET /api/v1/reports/payroll": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/reports/payroll?from=2023-02-06&to=2023-02-12&employeeId=ab913b79-4a03-46b4-adb9-29f54ca66588",
+  "request": null,
+  "response": {
+   "data": {
+    "meta": {
+     "from": "2023-02-06",
+     "to": "2023-02-12",
+     "timeZoneId": "Asia/Kolkata",
+     "currency": "INR",
+     "filters": {
+      "employeeId": "ab913b79-4a03-46b4-adb9-29f54ca66588"
+     },
+     "includes": [
+      "runs whose week ends in range",
+      "cancelled payments excluded"
+     ],
+     "generatedAtUtc": "2026-10-26T18:27:58.9087787Z"
+    },
+    "rows": [
+     {
+      "employeeId": "ab913b79-4a03-46b4-adb9-29f54ca66588",
+      "employeeName": "Imran Khan 1793039275",
+      "weeks": 1,
+      "units": 2.5,
+      "regularPay": 2250.0,
+      "overtimeHours": 2.0,
+      "overtimeShifts": 1.0,
+      "otPay": 640.0,
+      "advances": 1000.0,
+      "deductions": 150.0,
+      "netPay": 1740.0,
+      "paid": 1740.0,
+      "pending": 0
+     }
+    ],
+    "totalRegular": 2250.0,
+    "totalOt": 640.0,
+    "totalAdvances": 1000.0,
+    "totalDeductions": 150.0,
+    "totalNet": 1740.0,
+    "totalPaid": 1740.0,
+    "totalPending": 0
+   },
+   "meta": {}
+  },
+  "bytes": 731
+ },
+ "GET /api/v1/reports/vehicles": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/reports/vehicles?from=2026-10-01&to=2026-10-31",
+  "request": null,
+  "response": {
+   "data": {
+    "meta": {
+     "from": "2026-10-01",
+     "to": "2026-10-31",
+     "timeZoneId": "Asia/Kolkata",
+     "currency": "INR",
+     "filters": {},
+     "includes": [
+      "active transactions only",
+      "voided transactions excluded"
+     ],
+     "generatedAtUtc": "2026-10-26T18:27:59.0021136Z"
+    },
+    "rows": [
+     {
+      "vehicleId": "a2000000-0000-4000-8000-000000000002",
+      "vehicleName": "JCB 3DX",
+      "registrationNumber": "KA05MN7788",
+      "income": 18000.0,
+      "expenses": {
+       "DriverBata": 1500.0,
+       "Maintenance": 2200.0
+      },
+      "totalExpenses": 3700.0,
+      "margin": 14300.0
+     },
+     {
+      "vehicleId": "d6a30766-35b9-4b14-813d-8963c9693c8b",
+      "vehicleName": "Tata 407",
+      "registrationNumber": "KA1793039277",
+      "income": 12000.0,
+      "expenses": {
+       "Fuel": 2600.0
+      },
+      "totalExpenses": 2600.0,
+      "margin": 9400.0
+     },
+     "… 3 more"
+    ],
+    "totalIncome": 66000.0,
+    "totalExpenses": 14350.0,
+    "totalMargin": 51650.0
+   },
+   "meta": {}
+  },
+  "bytes": 1367
+ },
+ "GET /api/v1/reports/cashbook": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/reports/cashbook?from=2026-10-01&to=2026-10-31",
+  "request": null,
+  "response": {
+   "data": {
+    "meta": {
+     "from": "2026-10-01",
+     "to": "2026-10-31",
+     "timeZoneId": "Asia/Kolkata",
+     "currency": "INR",
+     "filters": {},
+     "includes": [
+      "all cash/bank movements including reversals",
+      "closing = opening + inflows − outflows"
+     ],
+     "generatedAtUtc": "2026-10-26T18:27:59.0942538Z"
+    },
+    "cashbook": {
+     "from": "2026-10-01",
+     "to": "2026-10-31",
+     "accountId": null,
+     "opening": 98380.0,
+     "inflows": 1011450.0,
+     "outflows": 541559.0,
+     "closing": 568271.0,
+     "rule": "Closing = opening + inflows − outflows. The cashbook shows actual cash/bank movements and is never the project balance.",
+     "accounts": [
+      {
+       "accountId": "44444444-4444-4444-8444-444444444442",
+       "name": "Bank",
+       "type": "Bank",
+       "opening": 100000.0,
+       "inflows": 302000.0,
+       "outflows": 505049.0,
+       "closing": -103049.0
+      },
+      {
+       "accountId": "44444444-4444-4444-8444-444444444441",
+       "name": "Cash in hand",
+       "type": "Cash",
+       "opening": -9120.0,
+       "inflows": 709450.0,
+       "outflows": 36510.0,
+       "closing": 663820.0
+      },
+      "… 3 more"
+     ],
+     "entries": [
+      {
+       "id": "b6000000-0000-4000-8000-000000000002",
+       "entryDate": "2026-10-01",
+       "accountId": "44444444-4444-4444-8444-444444444442",
+       "accountName": "Bank",
+       "direction": "Outflow",
+       "amount": 25000.0,
+       "description": "Transfer Bank → Cash in hand",
+       "sourceType": "CashTransfer",
+       "sourceId": "ad000000-0000-4000-8000-000000000001",
+       "projectId": null,
+       "reconciliationState": "Reconciled",
+       "reversesEntryId": null,
+       "isReversed": false
+      },
+      {
+       "id": "b6000000-0000-4000-8000-000000000003",
+       "entryDate": "2026-10-01",
+       "accountId": "44444444-4444-4444-8444-444444444441",
+       "accountName": "Cash in hand",
+       "direction": "Inflow",
+       "amount": 25000.0,
+       "description": "Transfer Bank → Cash in hand",
+       "sourceType": "CashTransfer",
+       "sourceId": "ad000000-0000-4000-8000-000000000001",
+       "projectId": null,
+       "reconciliationState": "Unreconciled",
+       "reversesEntryId": null,
+       "isReversed": false
+      },
+      "… 67 more"
+     ]
+    }
+   },
+   "meta": {}
+  },
+  "bytes": 31621
+ },
+ "GET /api/v1/reports/profit-loss": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/reports/profit-loss?from=2026-10-01&to=2026-10-31",
+  "request": null,
+  "response": {
+   "data": {
+    "meta": {
+     "from": "2026-10-01",
+     "to": "2026-10-31",
+     "timeZoneId": "Asia/Kolkata",
+     "currency": "INR",
+     "filters": {},
+     "includes": [
+      "posted/active records only",
+      "Revenue: approved quotations/variations (recognised on approval, net of superseded versions) plus vehicle hire income. Expenses: posted material bills net of…"
+     ],
+     "generatedAtUtc": "2026-10-26T18:27:59.1727564Z"
+    },
+    "basis": "Revenue: approved quotations/variations (recognised on approval, net of superseded versions) plus vehicle hire income. Expenses: posted material bills net of…",
+    "revenue": [
+     {
+      "label": "Approved quotations and variations",
+      "amount": 2774800.0
+     },
+     {
+      "label": "Vehicle hire income",
+      "amount": 66000.0
+     }
+    ],
+    "expenses": [
+     {
+      "label": "Materials (net of returns)",
+      "amount": 219152.96
+     },
+     {
+      "label": "Wages paid (gross)",
+      "amount": 14200.0
+     },
+     "… 3 more"
+    ],
+    "totalRevenue": 2840800.0,
+    "totalExpenses": 306002.96,
+    "profitLoss": 2534797.04,
+    "excludedFromProfitLoss": [
+     {
+      "label": "Asset purchases (capital)",
+      "amount": 180000.0
+     },
+     {
+      "label": "Client advances received",
+      "amount": 800000.0
+     }
+    ]
+   },
+   "meta": {}
+  },
+  "bytes": 1540
+ },
+ "POST /api/v1/exports": {
+  "status": 201,
+  "statusText": "Created",
+  "contentType": "application/json",
+  "url": "/api/v1/exports",
+  "request": {
+   "reportType": "ProjectStatement",
+   "format": "Xlsx",
+   "from": "2026-10-01",
+   "to": "2026-12-31",
+   "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+   "vendorId": null,
+   "employeeId": null,
+   "vehicleId": null,
+   "accountId": null,
+   "quotationId": null,
+   "settlementId": null,
+   "payrollRunId": null,
+   "includeAttachments": true
+  },
+  "response": {
+   "data": {
+    "id": "26d393de-16c8-42ab-bb10-18f0ba5ba4a9",
+    "reportType": "ProjectStatement",
+    "format": "Xlsx",
+    "status": "Completed",
+    "fileName": "projectstatement_202610261827.xlsx",
+    "sizeBytes": 10699,
+    "downloadUrl": "/api/v1/files/6302518b-83ef-41db-9e66-abfc9cbebf07?token=…",
+    "expiresAtUtc": "2026-10-27T18:27:59.6595035Z",
+    "error": null,
+    "createdAtUtc": "2026-10-26T18:27:59.7875098Z",
+    "completedAtUtc": "2026-10-26T18:27:59.7872831Z"
+   },
+   "meta": {}
+  },
+  "bytes": 641
+ },
+ "GET /api/v1/exports/{exportId}": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/exports/26d393de-16c8-42ab-bb10-18f0ba5ba4a9",
+  "request": null,
+  "response": {
+   "data": {
+    "id": "26d393de-16c8-42ab-bb10-18f0ba5ba4a9",
+    "reportType": "ProjectStatement",
+    "format": "Xlsx",
+    "status": "Completed",
+    "fileName": "projectstatement_202610261827.xlsx",
+    "sizeBytes": 10699,
+    "downloadUrl": "/api/v1/files/6302518b-83ef-41db-9e66-abfc9cbebf07?token=…",
+    "expiresAtUtc": "2026-10-27T18:27:59.659503Z",
+    "error": null,
+    "createdAtUtc": "2026-10-26T18:27:59.787509Z",
+    "completedAtUtc": "2026-10-26T18:27:59.787283Z"
+   },
+   "meta": {}
+  },
+  "bytes": 638
+ },
+ "GET /api/v1/exports": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/exports?page=1&pageSize=10",
+  "request": null,
+  "response": {
+   "data": [
+    {
+     "id": "d70b0e4d-f356-4ff4-857b-b5161cf4ef3d",
+     "reportType": "Quotation",
+     "format": "Pdf",
+     "status": "Completed",
+     "fileName": "QT-2026-0008-v1.pdf",
+     "sizeBytes": 77161,
+     "downloadUrl": "/api/v1/files/d5d2fc25-1590-42a2-9a38-a2c327475026?token=…",
+     "expiresAtUtc": "2026-10-27T18:28:00.024305Z",
+     "error": null,
+     "createdAtUtc": "2026-10-26T18:28:00.043467Z",
+     "completedAtUtc": "2026-10-26T18:28:00.043397Z"
+    },
+    {
+     "id": "84478ead-bfc5-4a89-a8da-4ae0679e23ee",
+     "reportType": "ProfitLoss",
+     "format": "Csv",
+     "status": "Completed",
+     "fileName": "profitloss_202610261827.csv",
+     "sizeBytes": 979,
+     "downloadUrl": "/api/v1/files/a4ea246e-4c5f-403e-8fb8-18ab00fb8c92?token=…",
+     "expiresAtUtc": "2026-10-27T18:27:59.899392Z",
+     "error": null,
+     "createdAtUtc": "2026-10-26T18:27:59.90914Z",
+     "completedAtUtc": "2026-10-26T18:27:59.909098Z"
+    },
+    "… 8 more"
+   ],
+   "meta": {
+    "page": 1,
+    "pageSize": 10,
+    "totalCount": 10,
+    "totalPages": 1
+   }
+  },
+  "bytes": 5854
+ },
+ "GET /api/v1/files/{fileId}": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  "url": "/api/v1/files/6302518b-83ef-41db-9e66-abfc9cbebf07?token=…",
+  "request": null,
+  "response": null,
+  "bytes": 10699
+ },
+ "POST /api/v1/shares": {
+  "status": 201,
+  "statusText": "Created",
+  "contentType": "application/json",
+  "url": "/api/v1/shares",
+  "request": {
+   "exportId": "d70b0e4d-f356-4ff4-857b-b5161cf4ef3d",
+   "attachmentId": null,
+   "expiresInHours": 24,
+   "label": "Quotation for client"
+  },
+  "response": {
+   "data": {
+    "id": "f12c6c94-456f-43fd-8cf9-904424c4cb00",
+    "url": "/api/v1/shared/{token}.4J6HvKcGFgdy1JfhYCR9G3UixuMfWsjJTQgSFdyVaA8",
+    "expiresAtUtc": "2026-10-27T18:28:01.1578522Z",
+    "label": "Quotation for client",
+    "exportId": "d70b0e4d-f356-4ff4-857b-b5161cf4ef3d",
+    "attachmentId": null,
+    "revokedAtUtc": null,
+    "downloadCount": 0
+   },
+   "meta": {}
+  },
+  "bytes": 488
+ },
+ "GET /api/v1/shares": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/shares",
+  "request": null,
+  "response": {
+   "data": [
+    {
+     "id": "f12c6c94-456f-43fd-8cf9-904424c4cb00",
+     "url": "/api/v1/shared/{token}.ejk9azvoiramPfJh1_8BwqFifa4VyIimZ2uTXLo2zcY",
+     "expiresAtUtc": "2026-10-27T18:28:01.157852Z",
+     "label": "Quotation for client",
+     "exportId": "d70b0e4d-f356-4ff4-857b-b5161cf4ef3d",
+     "attachmentId": null,
+     "revokedAtUtc": null,
+     "downloadCount": 0
+    },
+    {
+     "id": "33d4ce4d-8a20-4ac9-8631-9af00dd47cd6",
+     "url": "/api/v1/shared/{token}.mtTmr8OFJnkpQIn_w7i9AjMVMy78G3Lw_rBdUFbiJco",
+     "expiresAtUtc": "2026-10-27T18:15:27.601407Z",
+     "label": "Quotation for client",
+     "exportId": "348ff3d1-605a-4cc1-87b9-3376820bdc43",
+     "attachmentId": null,
+     "revokedAtUtc": "2026-10-26T18:15:27.911589Z",
+     "downloadCount": 1
+    },
+    "… 2 more"
+   ],
+   "meta": {}
+  },
+  "bytes": 1961
+ },
+ "GET /api/v1/shared/{token}": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/pdf",
+  "url": "/api/v1/shared/{token}.4J6HvKcGFgdy1JfhYCR9G3UixuMfWsjJTQgSFdyVaA8",
+  "request": null,
+  "response": null,
+  "bytes": 77161
+ },
+ "DELETE /api/v1/shares/{shareId}": {
+  "status": 204,
+  "statusText": "No Content",
+  "contentType": "",
+  "url": "/api/v1/shares/f12c6c94-456f-43fd-8cf9-904424c4cb00",
+  "request": null,
+  "response": null,
+  "bytes": 0
+ },
+ "GET /api/v1/files/{fileId}/info": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/files/9807076a-b67b-4b2c-907e-9c6e780f5c5f/info",
+  "request": null,
+  "response": {
+   "data": {
+    "id": "9807076a-b67b-4b2c-907e-9c6e780f5c5f",
+    "originalFileName": "plan.pdf",
+    "contentType": "application/pdf",
+    "sizeBytes": 202,
+    "pageCount": 1,
+    "ownerType": "ProjectAttachment",
+    "ownerId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+    "url": "/api/v1/files/9807076a-b67b-4b2c-907e-9c6e780f5c5f?token=…",
+    "createdAtUtc": "2026-10-26T18:27:47.48361Z"
+   },
+   "meta": {}
+  },
+  "bytes": 562
+ },
+ "GET /api/v1/projects/{projectId}/settlement-preview": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/projects/70b27364-8028-4379-9020-30ca5a48c4ce/settlement-preview",
+  "request": null,
+  "response": {
+   "data": {
+    "id": null,
+    "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+    "projectName": "Villa - Whitefield (Postman)",
+    "clientName": "Mr. Rahul Sharma",
+    "settlementNumber": null,
+    "version": 1,
+    "status": "Draft",
+    "settlementDate": "2026-10-26",
+    "approvedQuotations": 656200.0,
+    "approvedVariations": 50000.0,
+    "contractValue": 706200.0,
+    "clientAdvances": 200000.0,
+    "materialCostNet": 30336.99,
+    "laborAllocated": 2890.0,
+    "siteExpenses": 1450.0,
+    "vehicleCosts": 2600.0,
+    "totalProjectCost": 37276.99,
+    "priorSettlements": 0.0,
+    "netAmount": 506200.0,
+    "direction": "Receivable",
+    "projectMargin": 668923.01,
+    "rule": "Net = (approved quotations + approved variations) − client advances − prior settlements. Positive: receivable from client; negative: payable to client. Margi…",
+    "quotations": [
+     {
+      "id": "8efe3def-f1eb-47cf-b784-ae8602329a3d",
+      "quotationNumber": "QT-2026-0008",
+      "version": 1,
+      "kind": "Initial",
+      "title": "G+1 residence — construction and design",
+      "quotationDate": "2026-10-02",
+      "status": "Approved",
+      "grandTotal": 656200.0,
+      "approvedAtUtc": "2026-10-26T18:27:48.566892Z"
+     },
+     {
+      "id": "946e2840-4eae-4282-a23f-4bdc5cdaebfc",
+      "quotationNumber": "QT-2026-0009",
+      "version": 1,
+      "kind": "Additional",
+      "title": "Compound wall variation",
+      "quotationDate": "2026-10-20",
+      "status": "Approved",
+      "grandTotal": 50000.0,
+      "approvedAtUtc": "2026-10-26T18:27:50.142931Z"
+     }
+    ],
+    "notes": null,
+    "certificateAttachmentId": null,
+    "certificateUrl": null,
+    "finalizedByUserId": null,
+    "finalizedAtUtc": null,
+    "createdAtUtc": null
+   },
+   "meta": {}
+  },
+  "bytes": 1508
+ },
+ "POST /api/v1/projects/{projectId}/settlements": {
+  "status": 201,
+  "statusText": "Created",
+  "contentType": "application/json",
+  "url": "/api/v1/projects/70b27364-8028-4379-9020-30ca5a48c4ce/settlements",
+  "request": {
+   "settlementDate": "2026-10-31",
+   "notes": "Postman run"
+  },
+  "response": {
+   "data": {
+    "id": "963a512c-9054-4cba-8074-822d2e225c73",
+    "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+    "projectName": "Villa - Whitefield (Postman)",
+    "clientName": "Mr. Rahul Sharma",
+    "settlementNumber": "ST-2026-0004",
+    "version": 1,
+    "status": "Draft",
+    "settlementDate": "2026-10-31",
+    "approvedQuotations": 656200.0,
+    "approvedVariations": 50000.0,
+    "contractValue": 706200.0,
+    "clientAdvances": 200000.0,
+    "materialCostNet": 30336.99,
+    "laborAllocated": 2890.0,
+    "siteExpenses": 1450.0,
+    "vehicleCosts": 2600.0,
+    "totalProjectCost": 37276.99,
+    "priorSettlements": 0.0,
+    "netAmount": 506200.0,
+    "direction": "Receivable",
+    "projectMargin": 668923.01,
+    "rule": "Net = (approved quotations + approved variations) − client advances − prior settlements. Positive: receivable from client; negative: payable to client. Margi…",
+    "quotations": [
+     {
+      "id": "8efe3def-f1eb-47cf-b784-ae8602329a3d",
+      "quotationNumber": "QT-2026-0008",
+      "version": 1,
+      "kind": "Initial",
+      "title": "G+1 residence — construction and design",
+      "quotationDate": "2026-10-02",
+      "status": "Approved",
+      "grandTotal": 656200.0,
+      "approvedAtUtc": "2026-10-26T18:27:48.566892Z"
+     },
+     {
+      "id": "946e2840-4eae-4282-a23f-4bdc5cdaebfc",
+      "quotationNumber": "QT-2026-0009",
+      "version": 1,
+      "kind": "Additional",
+      "title": "Compound wall variation",
+      "quotationDate": "2026-10-20",
+      "status": "Approved",
+      "grandTotal": 50000.0,
+      "approvedAtUtc": "2026-10-26T18:27:50.142931Z"
+     }
+    ],
+    "notes": "Postman run",
+    "certificateAttachmentId": null,
+    "certificateUrl": null,
+    "finalizedByUserId": null,
+    "finalizedAtUtc": null,
+    "createdAtUtc": "2026-10-26T18:28:01.871225Z"
+   },
+   "meta": {}
+  },
+  "bytes": 1586
+ },
+ "GET /api/v1/settlements/{settlementId}": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/settlements/963a512c-9054-4cba-8074-822d2e225c73",
+  "request": null,
+  "response": {
+   "data": {
+    "id": "963a512c-9054-4cba-8074-822d2e225c73",
+    "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+    "projectName": "Villa - Whitefield (Postman)",
+    "clientName": "Mr. Rahul Sharma",
+    "settlementNumber": "ST-2026-0004",
+    "version": 1,
+    "status": "Draft",
+    "settlementDate": "2026-10-31",
+    "approvedQuotations": 656200.0,
+    "approvedVariations": 50000.0,
+    "contractValue": 706200.0,
+    "clientAdvances": 200000.0,
+    "materialCostNet": 30336.99,
+    "laborAllocated": 2890.0,
+    "siteExpenses": 1450.0,
+    "vehicleCosts": 2600.0,
+    "totalProjectCost": 37276.99,
+    "priorSettlements": 0.0,
+    "netAmount": 506200.0,
+    "direction": "Receivable",
+    "projectMargin": 668923.01,
+    "rule": "Net = (approved quotations + approved variations) − client advances − prior settlements. Positive: receivable from client; negative: payable to client. Margi…",
+    "quotations": [
+     {
+      "id": "8efe3def-f1eb-47cf-b784-ae8602329a3d",
+      "quotationNumber": "QT-2026-0008",
+      "version": 1,
+      "kind": "Initial",
+      "title": "G+1 residence — construction and design",
+      "quotationDate": "2026-10-02",
+      "status": "Approved",
+      "grandTotal": 656200.0,
+      "approvedAtUtc": "2026-10-26T18:27:48.566892Z"
+     },
+     {
+      "id": "946e2840-4eae-4282-a23f-4bdc5cdaebfc",
+      "quotationNumber": "QT-2026-0009",
+      "version": 1,
+      "kind": "Additional",
+      "title": "Compound wall variation",
+      "quotationDate": "2026-10-20",
+      "status": "Approved",
+      "grandTotal": 50000.0,
+      "approvedAtUtc": "2026-10-26T18:27:50.142931Z"
+     }
+    ],
+    "notes": "Postman run",
+    "certificateAttachmentId": null,
+    "certificateUrl": null,
+    "finalizedByUserId": null,
+    "finalizedAtUtc": null,
+    "createdAtUtc": "2026-10-26T18:28:01.871225Z"
+   },
+   "meta": {}
+  },
+  "bytes": 1586
+ },
+ "GET /api/v1/projects/{projectId}/settlements": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/projects/70b27364-8028-4379-9020-30ca5a48c4ce/settlements",
+  "request": null,
+  "response": {
+   "data": [
+    {
+     "id": "963a512c-9054-4cba-8074-822d2e225c73",
+     "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+     "projectName": "Villa - Whitefield (Postman)",
+     "clientName": "Mr. Rahul Sharma",
+     "settlementNumber": "ST-2026-0004",
+     "version": 1,
+     "status": "Draft",
+     "settlementDate": "2026-10-31",
+     "approvedQuotations": 656200.0,
+     "approvedVariations": 50000.0,
+     "contractValue": 706200.0,
+     "clientAdvances": 200000.0,
+     "materialCostNet": 30336.99,
+     "laborAllocated": 2890.0,
+     "siteExpenses": 1450.0,
+     "vehicleCosts": 2600.0,
+     "totalProjectCost": 37276.99,
+     "priorSettlements": 0.0,
+     "netAmount": 506200.0,
+     "direction": "Receivable",
+     "projectMargin": 668923.01,
+     "rule": "Net = (approved quotations + approved variations) − client advances − prior settlements. Positive: receivable from client; negative: payable to client. Margi…",
+     "quotations": [
+      {
+       "id": "8efe3def-f1eb-47cf-b784-ae8602329a3d",
+       "quotationNumber": "QT-2026-0008",
+       "version": 1,
+       "kind": "Initial",
+       "title": "G+1 residence — construction and design",
+       "quotationDate": "2026-10-02",
+       "status": "Approved",
+       "grandTotal": 656200.0,
+       "approvedAtUtc": "2026-10-26T18:27:48.566892Z"
+      },
+      {
+       "id": "946e2840-4eae-4282-a23f-4bdc5cdaebfc",
+       "quotationNumber": "QT-2026-0009",
+       "version": 1,
+       "kind": "Additional",
+       "title": "Compound wall variation",
+       "quotationDate": "2026-10-20",
+       "status": "Approved",
+       "grandTotal": 50000.0,
+       "approvedAtUtc": "2026-10-26T18:27:50.142931Z"
+      }
+     ],
+     "notes": "Postman run",
+     "certificateAttachmentId": null,
+     "certificateUrl": null,
+     "finalizedByUserId": null,
+     "finalizedAtUtc": null,
+     "createdAtUtc": "2026-10-26T18:28:01.871225Z"
+    }
+   ],
+   "meta": {}
+  },
+  "bytes": 1588
+ },
+ "POST /api/v1/settlements/{settlementId}/finalize": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/settlements/963a512c-9054-4cba-8074-822d2e225c73/finalize",
+  "request": null,
+  "response": {
+   "data": {
+    "id": "963a512c-9054-4cba-8074-822d2e225c73",
+    "projectId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+    "projectName": "Villa - Whitefield (Postman)",
+    "clientName": "Mr. Rahul Sharma",
+    "settlementNumber": "ST-2026-0004",
+    "version": 1,
+    "status": "Finalized",
+    "settlementDate": "2026-10-31",
+    "approvedQuotations": 656200.0,
+    "approvedVariations": 50000.0,
+    "contractValue": 706200.0,
+    "clientAdvances": 200000.0,
+    "materialCostNet": 30336.99,
+    "laborAllocated": 2890.0,
+    "siteExpenses": 1450.0,
+    "vehicleCosts": 2600.0,
+    "totalProjectCost": 37276.99,
+    "priorSettlements": 0.0,
+    "netAmount": 506200.0,
+    "direction": "Receivable",
+    "projectMargin": 668923.01,
+    "rule": "Net = (approved quotations + approved variations) − client advances − prior settlements. Positive: receivable from client; negative: payable to client. Margi…",
+    "quotations": [
+     {
+      "id": "8efe3def-f1eb-47cf-b784-ae8602329a3d",
+      "quotationNumber": "QT-2026-0008",
+      "version": 1,
+      "kind": "Initial",
+      "title": "G+1 residence — construction and design",
+      "quotationDate": "2026-10-02",
+      "status": "Approved",
+      "grandTotal": 656200.0,
+      "approvedAtUtc": "2026-10-26T18:27:48.566892Z"
+     },
+     {
+      "id": "946e2840-4eae-4282-a23f-4bdc5cdaebfc",
+      "quotationNumber": "QT-2026-0009",
+      "version": 1,
+      "kind": "Additional",
+      "title": "Compound wall variation",
+      "quotationDate": "2026-10-20",
+      "status": "Approved",
+      "grandTotal": 50000.0,
+      "approvedAtUtc": "2026-10-26T18:27:50.142931Z"
+     }
+    ],
+    "notes": "Postman run",
+    "certificateAttachmentId": "37c009f2-4755-4b7e-b872-6a526ebd7f69",
+    "certificateUrl": "/api/v1/files/37c009f2-4755-4b7e-b872-6a526ebd7f69?token=…",
+    "finalizedByUserId": "11111111-1111-4111-8111-111111111111",
+    "finalizedAtUtc": "2026-10-26T18:28:02.172998Z",
+    "createdAtUtc": "2026-10-26T18:28:01.871225Z"
+   },
+   "meta": {}
+  },
+  "bytes": 1953
+ },
+ "GET /api/v1/settlements/{settlementId}/pdf": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/pdf",
+  "url": "/api/v1/settlements/963a512c-9054-4cba-8074-822d2e225c73/pdf",
+  "request": null,
+  "response": null,
+  "bytes": 55514
+ },
+ "POST /api/v1/projects/{projectId}/reopen": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/projects/70b27364-8028-4379-9020-30ca5a48c4ce/reopen",
+  "request": {
+   "reason": "Client requested extra work"
+  },
+  "response": {
+   "data": {
+    "id": "70b27364-8028-4379-9020-30ca5a48c4ce",
+    "clientId": "0ce9ccac-ffbe-4184-867e-3062504162d9",
+    "clientName": "Mr. Rahul Sharma",
+    "name": "Villa - Whitefield (Postman)",
+    "category": "NewBuilding",
+    "siteAddress": "Plot 42, Palm Meadows",
+    "place": "Whitefield",
+    "groundFloorSqft": 1250.5,
+    "firstFloorSqft": 980.25,
+    "totalSqft": 2230.75,
+    "totalSqftOverridden": false,
+    "designerName": "Ar. Meera Iyer",
+    "contractorName": "Heaven Architecture",
+    "status": "Active",
+    "startDate": "2026-10-01",
+    "endDate": null,
+    "notes": "Updated",
+    "closedAtUtc": null,
+    "isArchived": false,
+    "createdAtUtc": "2026-10-26T18:27:46.134582Z",
+    "updatedAtUtc": "2026-10-26T18:28:02.600133Z"
+   },
+   "meta": {}
+  },
+  "bytes": 641
+ },
+ "GET /api/v1/audit": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/audit?action=project.&page=1&pageSize=20",
+  "request": null,
+  "response": {
+   "data": [
+    {
+     "id": "8a2eaa7d-2597-49ae-914f-e65dd91a86df",
+     "atUtc": "2026-10-26T18:28:02.600091Z",
+     "actorUserId": "11111111-1111-4111-8111-111111111111",
+     "actorName": "Heaven Architecture Owner",
+     "action": "project.reopened",
+     "entityType": "Project",
+     "entityId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+     "beforeJson": "{\"status\":4,\"closedBySettlementId\":\"963a512c-9054-4cba-8074-822d2e225c73\"}",
+     "afterJson": "{\"status\":2}",
+     "reason": "Client requested extra work",
+     "traceId": "00-1665f74419c3077ac101dbf7138e61e0-7888f5c455471904-00"
+    },
+    {
+     "id": "f32e4518-0304-45a1-99fe-26e2b226733d",
+     "atUtc": "2026-10-26T18:28:02.1997Z",
+     "actorUserId": "11111111-1111-4111-8111-111111111111",
+     "actorName": "Heaven Architecture Owner",
+     "action": "project.closed",
+     "entityType": "Project",
+     "entityId": "70b27364-8028-4379-9020-30ca5a48c4ce",
+     "beforeJson": "{\"status\":\"Open\"}",
+     "afterJson": "{\"status\":4,\"settlementId\":\"963a512c-9054-4cba-8074-822d2e225c73\"}",
+     "reason": null,
+     "traceId": "00-00230e300117063dbb6381e785c2bbbe-c047d40bdecb9f88-00"
+    },
+    "… 18 more"
+   ],
+   "meta": {
+    "page": 1,
+    "pageSize": 20,
+    "totalCount": 23,
+    "totalPages": 2
+   }
+  },
+  "bytes": 9795
+ },
+ "DELETE /api/v1/vendors/{vendorId}": {
+  "status": 204,
+  "statusText": "No Content",
+  "contentType": "",
+  "url": "/api/v1/vendors/4f9f3f2c-7e96-43cc-87cb-76f264d2cabb",
+  "request": null,
+  "response": null,
+  "bytes": 0
+ },
+ "DELETE /api/v1/employees/{employeeId}": {
+  "status": 204,
+  "statusText": "No Content",
+  "contentType": "",
+  "url": "/api/v1/employees/ab913b79-4a03-46b4-adb9-29f54ca66588",
+  "request": null,
+  "response": null,
+  "bytes": 0
+ },
+ "DELETE /api/v1/clients/{clientId}": {
+  "status": 200,
+  "statusText": "OK",
+  "contentType": "application/json",
+  "url": "/api/v1/clients/0ce9ccac-ffbe-4184-867e-3062504162d9",
+  "request": null,
+  "response": {
+   "data": {
+    "deleted": false,
+    "archived": true
+   },
+   "meta": {}
+  },
+  "bytes": 52
+ },
+ "POST /api/v1/payroll/payments/{paymentId}/cancel": {
+  "status": 409,
+  "statusText": "Conflict",
+  "contentType": "application/json",
+  "url": "/api/v1/payroll/payments/8d530aca-99fc-4c0a-9e66-f25c839bc18b/cancel",
+  "request": {
+   "reason": "Too late"
+  },
+  "response": {
+   "error": {
+    "code": "INVALID_STATE",
+    "message": "A paid payment cannot be cancelled. Record a correcting deduction in a later week.",
+    "fields": null,
+    "traceId": "00-a202e77ee539006d540f64a6c93e4495-f68d869c2a46e1a8-00"
+   }
+  },
+  "bytes": 211
+ },
+ "POST /api/v1/auth/logout": {
+  "status": 204,
+  "statusText": "No Content",
+  "contentType": "",
+  "url": "/api/v1/auth/logout",
+  "request": {
+   "refreshToken": "q8Zt…(opaque, 64 chars)"
+  },
+  "response": null,
+  "bytes": 0
+ }
+}

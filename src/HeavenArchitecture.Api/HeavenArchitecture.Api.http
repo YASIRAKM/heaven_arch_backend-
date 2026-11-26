@@ -1,0 +1,95 @@
+### Heaven Architecture WorkLedger Operations — smoke test (VS / Rider / VS Code REST Client)
+### Full coverage lives in docs/postman (164 requests, run with newman).
+@host = http://localhost:5020
+@token = PASTE_ACCESS_TOKEN_HERE
+@projectId = PROJECT_ID
+@vendorId = VENDOR_ID
+@billId = BILL_ID
+
+### Health (database)
+GET {{host}}/health/ready
+
+### Login as the seeded owner
+POST {{host}}/api/v1/auth/login
+Content-Type: application/json
+
+{ "email": "owner@heavenarchitecture.local", "password": "Owner@12345" }
+
+### Me
+GET {{host}}/api/v1/auth/me
+Authorization: Bearer {{token}}
+
+### Create client
+POST {{host}}/api/v1/clients
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "name": "Mr. Rahul Sharma", "place": "Whitefield", "phone": "9880011223", "email": null, "notes": null }
+
+### Create project for the client (total sqft = GF + FF)
+POST {{host}}/api/v1/clients/CLIENT_ID/projects
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Villa - Whitefield", "category": "NewBuilding", "siteAddress": "Plot 42", "place": "Whitefield",
+  "groundFloorSqft": 1250.5, "firstFloorSqft": 980.25, "totalSqftOverride": null,
+  "designerName": null, "contractorName": "Heaven Architecture", "status": "Active",
+  "startDate": "2026-10-01", "endDate": null, "notes": null
+}
+
+### Quotation from the sample template (grand total 6,56,200)
+POST {{host}}/api/v1/projects/{{projectId}}/quotations
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "kind": "Initial", "title": "G+1 residence", "quotationDate": "2026-10-02", "validUntil": null, "notes": null, "phases": null, "useDefaultTemplate": true }
+
+### Submit, then approve (one project credit)
+POST {{host}}/api/v1/quotations/QUOTATION_ID/submit
+Authorization: Bearer {{token}}
+
+###
+POST {{host}}/api/v1/quotations/QUOTATION_ID/approve
+Authorization: Bearer {{token}}
+Idempotency-Key: approve-QUOTATION_ID
+Content-Type: application/json
+
+{ "notes": null }
+
+### Material bill draft (5,398.50 rounded by -0.50)
+POST {{host}}/api/v1/material-bills
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "projectId": "{{projectId}}", "vendorId": "{{vendorId}}", "billNumber": "W-1001", "billDate": "2026-10-12", "category": "Electrical",
+  "siteReference": null, "freight": 0, "loading": 0, "otherCharges": 0, "otherAdjustment": 0, "rounding": -0.5, "notes": null,
+  "lines": [
+    { "itemName": "2.5 sq mm FR wire", "quantity": 2, "unit": "ROL", "rate": 2450, "isReturn": false, "sortOrder": 1 },
+    { "itemName": "PVC insulation tape", "quantity": 10, "unit": "NOS", "rate": 49.85, "isReturn": false, "sortOrder": 2 }
+  ]
+}
+
+### Post the bill (confirm the calculated net)
+POST {{host}}/api/v1/material-bills/{{billId}}/post
+Authorization: Bearer {{token}}
+Idempotency-Key: post-{{billId}}
+Content-Type: application/json
+
+{ "confirmedNetAmount": 5398.00 }
+
+### Project ledger
+GET {{host}}/api/v1/projects/{{projectId}}/ledger?from=2026-10-01&to=2026-12-31
+Authorization: Bearer {{token}}
+
+### Dashboard
+GET {{host}}/api/v1/reports/dashboard?from=2026-10-01&to=2026-10-31
+Authorization: Bearer {{token}}
+
+### Validation error → 400 VALIDATION_ERROR
+POST {{host}}/api/v1/clients
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "name": "" }

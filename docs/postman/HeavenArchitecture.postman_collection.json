@@ -1,0 +1,4873 @@
+{
+  "info": {
+    "_postman_id": "29244359-4037-5d0c-9618-7a4b7b0daeee",
+    "name": "Heaven Architecture WorkLedger Operations API",
+    "description": "164 requests covering every endpoint of the WorkLedger Operations API (.NET 10).\n\nRun top to bottom (Collection Runner or `newman run`). It logs in as the seeded owner, creates its own client, project, quotations, vendor, bills, captures, employee, payroll, vehicle, expenses, exports, shares and a settlement, and saves every id it needs.\n\nEnvelope: success `{ data, meta }`, error `{ error: { code, message, fields, traceId } }`.\nSend `Idempotency-Key` on posting endpoints (already set to `{{$guid}}` where supported).\nMultipart requests use files from `docs/postman/samples` (set the Postman working directory to `docs/postman`).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{accessToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "00 Health",
+      "description": "Unauthenticated liveness and readiness probes.",
+      "item": [
+        {
+          "name": "Liveness",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/health/live",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Readiness (database)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) {}",
+                  "pm.test('healthy', () => pm.expect(pm.response.json().status).to.eql('Healthy'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/health/ready",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "01 Auth",
+      "description": "Email/password, rotating refresh tokens, Google OAuth (disabled until configured), password reset.",
+      "item": [
+        {
+          "name": "Login (seeded owner)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) {}",
+                  "try { const v = json.data.accessToken; if (v !== undefined && v !== null) pm.collectionVariables.set('accessToken', v); } catch (e) {}",
+                  "try { const v = json.data.refreshToken; if (v !== undefined && v !== null) pm.collectionVariables.set('refreshToken', v); } catch (e) {}",
+                  "try { const v = json.data.user.id; if (v !== undefined && v !== null) pm.collectionVariables.set('userId', v); } catch (e) {}",
+                  "try { const v = json.data.user.businessId; if (v !== undefined && v !== null) pm.collectionVariables.set('businessId', v); } catch (e) {}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "description": "Stores accessToken/refreshToken. All other requests use the collection's Bearer auth.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{ownerEmail}}\",\n  \"password\": \"{{ownerPassword}}\",\n  \"businessId\": null,\n  \"deviceId\": \"postman\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Me",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/auth/me"
+          }
+        },
+        {
+          "name": "Refresh (rotate)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) {}",
+                  "try { const v = json.data.accessToken; if (v !== undefined && v !== null) pm.collectionVariables.set('accessToken', v); } catch (e) {}",
+                  "try { const v = json.data.refreshToken; if (v !== undefined && v !== null) pm.collectionVariables.set('refreshToken', v); } catch (e) {}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/auth/refresh",
+            "description": "Old refresh token is revoked; reusing it revokes the whole family.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Switch business",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) {}",
+                  "try { const v = json.data.accessToken; if (v !== undefined && v !== null) pm.collectionVariables.set('accessToken', v); } catch (e) {}",
+                  "try { const v = json.data.refreshToken; if (v !== undefined && v !== null) pm.collectionVariables.set('refreshToken', v); } catch (e) {}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/auth/switch-business",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"businessId\": \"{{businessId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Register new business (separate tenant)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.expect(pm.response.code).to.be.oneOf([201]));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) {}",
+                  "try { const v = json.data.accessToken; if (v !== undefined && v !== null) pm.collectionVariables.set('otherTenantToken', v); } catch (e) {}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/auth/register",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"businessName\": \"Postman Test Co {{$timestamp}}\",\n  \"fullName\": \"Postman Owner\",\n  \"email\": \"postman+{{$timestamp}}@test.local\",\n  \"password\": \"Passw0rd!123\",\n  \"phone\": null,\n  \"currency\": \"INR\",\n  \"timeZoneId\": \"Asia/Kolkata\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Forgot password",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 202', () => pm.expect(pm.response.code).to.be.oneOf([202]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/auth/forgot-password",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{ownerEmail}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Reset password (invalid code → 400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 400', () => pm.expect(pm.response.code).to.be.oneOf([400]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/auth/reset-password",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{ownerEmail}}\",\n  \"token\": \"not-a-real-code\",\n  \"newPassword\": \"NewPassw0rd!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Change password (wrong current → 400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 400', () => pm.expect(pm.response.code).to.be.oneOf([400]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/auth/change-password",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currentPassword\": \"wrong\",\n  \"newPassword\": \"Whatever123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Google sign-in start",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 302/400', () => pm.expect(pm.response.code).to.be.oneOf([302, 400]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/auth/google/start?returnUrl=",
+            "description": "Browser flow. Returns 400 GOOGLE_NOT_CONFIGURED until Authentication:Google:ClientId/ClientSecret are set; then 302 to Google. Google redirects to /api/v1/auth/google/callback (handled by middleware) and then /complete.",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Google sign-in complete",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 400/401', () => pm.expect(pm.response.code).to.be.oneOf([400, 401]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/auth/google/complete",
+            "description": "Called by the browser after Google's callback; exchanges the Google identity for WorkLedger tokens. Without a Google session it returns 400/401.",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 Business & members",
+      "description": "Settings (payroll policy, numbering), members and roles. Owner only, except member listing.",
+      "item": [
+        {
+          "name": "Get business settings",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/business"
+          }
+        },
+        {
+          "name": "Update business settings",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/business",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Heaven Architecture\",\n  \"currency\": \"INR\",\n  \"timeZoneId\": \"Asia/Kolkata\",\n  \"address\": \"Bengaluru\",\n  \"phone\": null,\n  \"email\": \"owner@heavenarchitecture.local\",\n  \"weekStartsOn\": \"Monday\",\n  \"halfDayUnits\": 0.5,\n  \"leaveUnits\": 0,\n  \"monthlyToDailyDivisor\": 26,\n  \"quotationNumberPrefix\": \"QT\",\n  \"settlementNumberPrefix\": \"ST\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "List members",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/business/members"
+          }
+        },
+        {
+          "name": "Add member (Site Supervisor)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.expect(pm.response.code).to.be.oneOf([201]));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) {}",
+                  "try { const v = json.data.userId; if (v !== undefined && v !== null) pm.collectionVariables.set('memberUserId', v); } catch (e) {}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/business/members",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"supervisor+{{$timestamp}}@test.local\",\n  \"fullName\": \"Postman Supervisor\",\n  \"phone\": null,\n  \"password\": \"Member@12345\",\n  \"role\": \"SiteSupervisor\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Update member role",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/business/members/{{memberUserId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role\": \"SiteSupervisor\",\n  \"isActive\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 Clients",
+      "description": "Clients own projects. Delete archives a client with history.",
+      "item": [
+        {
+          "name": "Create client",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.expect(pm.response.code).to.be.oneOf([201]));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) {}",
+                  "try { const v = json.data.id; if (v !== undefined && v !== null) pm.collectionVariables.set('clientId', v); } catch (e) {}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/clients",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Mr. Rahul Sharma\",\n  \"place\": \"Whitefield, Bengaluru\",\n  \"phone\": \"9880011223\",\n  \"email\": \"rahul.sharma@example.com\",\n  \"notes\": \"Postman run {{$timestamp}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "List clients",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/clients?search=Sharma&page=1&pageSize=25"
+          }
+        },
+        {
+          "name": "Get client",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/clients/{{clientId}}"
+          }
+        },
+        {
+          "name": "Update client",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/clients/{{clientId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Mr. Rahul Sharma\",\n  \"place\": \"Whitefield, Bengaluru\",\n  \"phone\": \"9880011223\",\n  \"email\": \"rahul.sharma@example.com\",\n  \"notes\": \"Updated by Postman\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Create project for client",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.expect(pm.response.code).to.be.oneOf([201]));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) {}",
+                  "try { const v = json.data.id; if (v !== undefined && v !== null) pm.collectionVariables.set('projectId', v); } catch (e) {}",
+                  "pm.test('area = GF + FF', () => pm.expect(json.data.totalSqft).to.eql(2230.75));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/clients/{{clientId}}/projects",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Villa - Whitefield {{$timestamp}}\",\n  \"category\": \"NewBuilding\",\n  \"siteAddress\": \"Plot 42, Palm Meadows\",\n  \"place\": \"Whitefield\",\n  \"groundFloorSqft\": 1250.5,\n  \"firstFloorSqft\": 980.25,\n  \"totalSqftOverride\": null,\n  \"designerName\": \"Ar. Meera Iyer\",\n  \"contractorName\": \"Heaven Architecture\",\n  \"status\": \"Active\",\n  \"startDate\": \"2026-10-01\",\n  \"endDate\": null,\n  \"notes\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "List client projects",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/clients/{{clientId}}/projects"
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 Projects",
+      "description": "Projects, plan attachments (multipart), assignments for Site Supervisors / Viewers.",
+      "item": [
+        {
+          "name": "List projects",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/projects?status=Active&page=1&pageSize=25"
+          }
+        },
+        {
+          "name": "Get project",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/projects/{{projectId}}"
+          }
+        },
+        {
+          "name": "Update project",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/projects/{{projectId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Villa - Whitefield (Postman)\",\n  \"category\": \"NewBuilding\",\n  \"siteAddress\": \"Plot 42, Palm Meadows\",\n  \"place\": \"Whitefield\",\n  \"groundFloorSqft\": 1250.5,\n  \"firstFloorSqft\": 980.25,\n  \"totalSqftOverride\": null,\n  \"designerName\": \"Ar. Meera Iyer\",\n  \"contractorName\": \"Heaven Architecture\",\n  \"status\": \"Active\",\n  \"startDate\": \"2026-10-01\",\n  \"endDate\": null,\n  \"notes\": \"Updated\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Upload plans (multipart)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.expect(pm.response.code).to.be.oneOf([201]));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) {}",
+                  "try { const v = json.data[0].file.id; if (v !== undefined && v !== null) pm.collectionVariables.set('fileId', v); } catch (e) {}",
+                  "try { const v = json.data[0].file.url; if (v !== undefined && v !== null) pm.collectionVariables.set('fileUrl', v); } catch (e) {}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/projects/{{projectId}}/attachments",
+            "description": "Field 'files' may repeat. Images and PDFs; signature, size, page count and active content are validated.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": "samples/plan.pdf"
+                },
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": "samples/receipt.png"
+                },
+                {
+                  "key": "type",
+                  "value": "GroundFloor",
+                  "type": "text"
+                },
+                {
+                  "key": "title",
+                  "value": "Ground floor plan",
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "List project attachments",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/projects/{{projectId}}/attachments"
+          }
+        },
+        {
+          "name": "Assign member to project",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.expect(pm.response.code).to.be.oneOf([201]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/projects/{{projectId}}/assignments",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{memberUserId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "List project assignments",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/projects/{{projectId}}/assignments"
+          }
+        },
+        {
+          "name": "Remove assignment",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 204', () => pm.expect(pm.response.code).to.be.oneOf([204]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/projects/{{projectId}}/assignments/{{memberUserId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 Quotations",
+      "description": "Versioned phase-based quotations. Approval adds one project credit; revisions supersede.",
+      "item": [
+        {
+          "name": "Quotation templates",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) {}",
+                  "pm.test('sample total 6,56,200', () => pm.expect(json.data[0].grandTotal).to.eql(656200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/quotation-templates"
+          }
+        },
+        {
+          "name": "Create quotation from template",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.expect(pm.response.code).to.be.oneOf([201]));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) {}",
+                  "try { const v = json.data.id; if (v !== undefined && v !== null) pm.collectionVariables.set('quotationId', v); } catch (e) {}",
+                  "pm.test('labour 2,12,700 + materials/design 4,43,500', () => { pm.expect(json.data.totalLabor).to.eql(212700); pm.expect(json.data.totalMaterialsAndDesign).to.eql(443500); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/projects/{{projectId}}/quotations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kind\": \"Initial\",\n  \"title\": \"G+1 residence \\u2014 construction and design\",\n  \"quotationDate\": \"2026-10-02\",\n  \"validUntil\": \"2026-11-01\",\n  \"notes\": null,\n  \"phases\": null,\n  \"useDefaultTemplate\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get quotation",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/quotations/{{quotationId}}"
+          }
+        },
+        {
+          "name": "Update draft quotation",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/quotations/{{quotationId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kind\": \"Initial\",\n  \"title\": \"G+1 residence \\u2014 construction and design\",\n  \"quotationDate\": \"2026-10-02\",\n  \"validUntil\": \"2026-11-15\",\n  \"notes\": \"Validity extended\",\n  \"phases\": null,\n  \"useDefaultTemplate\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Submit quotation",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/quotations/{{quotationId}}/submit"
+          }
+        },
+        {
+          "name": "Approve quotation",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/quotations/{{quotationId}}/approve",
+            "description": "Idempotent; also honours Idempotency-Key. Posts one QuotationApproved credit to the project ledger.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"notes\": \"Approved by client on call\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "List project quotations",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/projects/{{projectId}}/quotations"
+          }
+        },
+        {
+          "name": "Quotation PDF",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/quotations/{{quotationId}}/pdf"
+          }
+        },
+        {
+          "name": "Revise approved quotation (new draft version)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.expect(pm.response.code).to.be.oneOf([201]));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) {}",
+                  "try { const v = json.data.id; if (v !== undefined && v !== null) pm.collectionVariables.set('revisionId', v); } catch (e) {}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/quotations/{{quotationId}}/revise"
+          }
+        },
+        {
+          "name": "Submit revision",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/quotations/{{revisionId}}/submit"
+          }
+        },
+        {
+          "name": "Reject revision",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/quotations/{{revisionId}}/reject",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Client keeps the original scope\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Create additional quotation (variation)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.expect(pm.response.code).to.be.oneOf([201]));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) {}",
+                  "try { const v = json.data.id; if (v !== undefined && v !== null) pm.collectionVariables.set('variationId', v); } catch (e) {}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/projects/{{projectId}}/quotations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kind\": \"Additional\",\n  \"title\": \"Compound wall variation\",\n  \"quotationDate\": \"2026-10-20\",\n  \"validUntil\": null,\n  \"notes\": null,\n  \"phases\": [\n    {\n      \"name\": \"Compound wall\",\n      \"kind\": \"Construction\",\n      \"sortOrder\": 1,\n      \"lines\": [\n        {\n          \"itemNo\": \"1.1\",\n          \"description\": \"Compound wall with gate pillars\",\n          \"laborAmount\": 18000,\n          \"materialAmount\": 32000,\n          \"sortOrder\": 1\n        }\n      ]\n    }\n  ],\n  \"useDefaultTemplate\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Submit variation",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/quotations/{{variationId}}/submit"
+          }
+        },
+        {
+          "name": "Approve variation",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/quotations/{{variationId}}/approve",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"notes\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 Project ledger & advances",
+      "description": "Client advances credit the project and the cashbook separately.",
+      "item": [
+        {
+          "name": "Record client advance",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.expect(pm.response.code).to.be.oneOf([201]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/projects/{{projectId}}/advances",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"receivedDate\": \"2026-10-05\",\n  \"amount\": 200000,\n  \"mode\": \"Bank\",\n  \"cashAccountId\": null,\n  \"reference\": \"RTGS-{{$timestamp}}\",\n  \"notes\": \"First advance\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "List advances",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/projects/{{projectId}}/advances"
+          }
+        },
+        {
+          "name": "Project ledger",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) {}",
+                  "pm.test('credits include quotation + variation + advance', () => pm.expect(json.data.credits).to.eql(906200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/projects/{{projectId}}/ledger?from=2026-10-01&to=2026-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 Cash accounts & cashbook",
+      "description": "Actual cash/bank movements. Closing = opening + inflows − outflows.",
+      "item": [
+        {
+          "name": "List cash accounts",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) {}",
+                  "try { const v = json.data.find(a => a.type === 'Cash').id; if (v !== undefined && v !== null) pm.collectionVariables.set('cashAccountId', v); } catch (e) {}",
+                  "try { const v = json.data.find(a => a.type === 'Bank').id; if (v !== undefined && v !== null) pm.collectionVariables.set('bankAccountId', v); } catch (e) {}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/cash-accounts"
+          }
+        },
+        {
+          "name": "Create account",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.expect(pm.response.code).to.be.oneOf([201]));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) {}",
+                  "try { const v = json.data.id; if (v !== undefined && v !== null) pm.collectionVariables.set('pettyAccountId', v); } catch (e) {}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/cash-accounts",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Petty cash {{$timestamp}}\",\n  \"type\": \"Cash\",\n  \"openingBalance\": 2000,\n  \"openingDate\": \"2026-10-01\",\n  \"isDefault\": false,\n  \"isActive\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Update account",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/cash-accounts/{{pettyAccountId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Petty cash {{$timestamp}}\",\n  \"type\": \"Cash\",\n  \"openingBalance\": 2500,\n  \"openingDate\": \"2026-10-01\",\n  \"isDefault\": false,\n  \"isActive\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Manual cashbook entry",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.expect(pm.response.code).to.be.oneOf([201]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/cashbook/entries",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accountId\": \"{{bankAccountId}}\",\n  \"entryDate\": \"2026-10-31\",\n  \"direction\": \"Outflow\",\n  \"amount\": 118,\n  \"description\": \"Bank charges\",\n  \"projectId\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Transfer between accounts",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.expect(pm.response.code).to.be.oneOf([201]));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) {}",
+                  "try { const v = json.data[0].id; if (v !== undefined && v !== null) pm.collectionVariables.set('cashEntryId', v); } catch (e) {}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/cashbook/transfers",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fromAccountId\": \"{{bankAccountId}}\",\n  \"toAccountId\": \"{{cashAccountId}}\",\n  \"transferDate\": \"2026-10-06\",\n  \"amount\": 25000,\n  \"description\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Reconcile entries",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/cashbook/reconcile",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"entryIds\": [\n    \"{{cashEntryId}}\"\n  ],\n  \"reconciled\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Cashbook",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/cashbook?from=2026-10-01&to=2026-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 Vendors",
+      "description": "Vendor ledger: credit = owed (opening, bills), debit = paid/returned.",
+      "item": [
+        {
+          "name": "Create vendor",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.expect(pm.response.code).to.be.oneOf([201]));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) {}",
+                  "try { const v = json.data.id; if (v !== undefined && v !== null) pm.collectionVariables.set('vendorId', v); } catch (e) {}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/vendors",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Bright Electricals {{$timestamp}}\",\n  \"contactPerson\": \"Anil\",\n  \"phone\": \"9886012345\",\n  \"email\": null,\n  \"category\": \"Electrical\",\n  \"address\": \"KR Puram\",\n  \"gstin\": null,\n  \"openingBalance\": 5000,\n  \"openingBalanceDate\": \"2026-09-30\",\n  \"notes\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "List vendors",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/vendors?search=Bright&page=1&pageSize=25"
+          }
+        },
+        {
+          "name": "Get vendor",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/vendors/{{vendorId}}"
+          }
+        },
+        {
+          "name": "Update vendor",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/vendors/{{vendorId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Bright Electricals {{$timestamp}}\",\n  \"contactPerson\": \"Anil Kumar\",\n  \"phone\": \"9886012345\",\n  \"email\": null,\n  \"category\": \"Electrical\",\n  \"address\": \"KR Puram, Bengaluru\",\n  \"gstin\": null,\n  \"openingBalance\": 5000,\n  \"openingBalanceDate\": \"2026-09-30\",\n  \"notes\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 Material bills",
+      "description": "Draft → review → post (confirm total) → returns / void. net = gross + charges − returns + adjustment + rounding.",
+      "item": [
+        {
+          "name": "Create bill (wiring, rounding −0.50)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.expect(pm.response.code).to.be.oneOf([201]));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) {}",
+                  "try { const v = json.data.id; if (v !== undefined && v !== null) pm.collectionVariables.set('billId', v); } catch (e) {}",
+                  "pm.test('5,398.50 rounds to 5,398.00', () => { pm.expect(json.data.grossAmount).to.eql(5398.5); pm.expect(json.data.netAmount).to.eql(5398); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/material-bills",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"projectId\": \"{{projectId}}\",\n  \"vendorId\": \"{{vendorId}}\",\n  \"billNumber\": \"W-{{$timestamp}}\",\n  \"billDate\": \"2026-10-12\",\n  \"category\": \"Electrical\",\n  \"siteReference\": null,\n  \"freight\": 0,\n  \"loading\": 0,\n  \"otherCharges\": 0,\n  \"otherAdjustment\": 0,\n  \"rounding\": -0.5,\n  \"notes\": null,\n  \"lines\": [\n    {\n      \"itemName\": \"2.5 sq mm FR wire\",\n      \"quantity\": 2,\n      \"unit\": \"ROL\",\n      \"rate\": 2450,\n      \"isReturn\": false,\n      \"sortOrder\": 1\n    },\n    {\n      \"itemName\": \"PVC insulation tape\",\n      \"quantity\": 10,\n      \"unit\": \"NOS\",\n      \"rate\": 49.85,\n      \"isReturn\": false,\n      \"sortOrder\": 2\n    },\n    {\n      \"itemName\": \"Sample switch (free)\",\n      \"quantity\": 1,\n      \"unit\": \"NOS\",\n      \"rate\": 0,\n      \"isReturn\": false,\n      \"sortOrder\": 3\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "List bills",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/material-bills?projectId={{projectId}}&status=Draft"
+          }
+        },
+        {
+          "name": "Get bill",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/material-bills/{{billId}}"
+          }
+        },
+        {
+          "name": "Update draft bill",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/material-bills/{{billId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"projectId\": \"{{projectId}}\",\n  \"vendorId\": \"{{vendorId}}\",\n  \"billNumber\": \"W-{{$timestamp}}\",\n  \"billDate\": \"2026-10-12\",\n  \"category\": \"Electrical\",\n  \"siteReference\": null,\n  \"freight\": 0,\n  \"loading\": 0,\n  \"otherCharges\": 0,\n  \"otherAdjustment\": 0,\n  \"rounding\": -0.5,\n  \"notes\": \"Checked against delivery challan\",\n  \"lines\": [\n    {\n      \"itemName\": \"2.5 sq mm FR wire\",\n      \"quantity\": 2,\n      \"unit\": \"ROL\",\n      \"rate\": 2450,\n      \"isReturn\": false,\n      \"sortOrder\": 1\n    },\n    {\n      \"itemName\": \"PVC insulation tape\",\n      \"quantity\": 10,\n      \"unit\": \"NOS\",\n      \"rate\": 49.85,\n      \"isReturn\": false,\n      \"sortOrder\": 2\n    },\n    {\n      \"itemName\": \"Sample switch (free)\",\n      \"quantity\": 1,\n      \"unit\": \"NOS\",\n      \"rate\": 0,\n      \"isReturn\": false,\n      \"sortOrder\": 3\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Review bill",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/material-bills/{{billId}}/review"
+          }
+        },
+        {
+          "name": "Post bill (confirm total)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/material-bills/{{billId}}/post",
+            "description": "confirmedNetAmount must equal the calculated net. Creates a vendor liability and a project material cost.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"confirmedNetAmount\": 5398.0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Record return",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.expect(pm.response.code).to.be.oneOf([201]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/material-bills/{{billId}}/returns",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"returnDate\": \"2026-10-14\",\n  \"reason\": \"Excess tape\",\n  \"lines\": [\n    {\n      \"itemName\": \"PVC insulation tape\",\n      \"quantity\": 2,\n      \"unit\": \"NOS\",\n      \"rate\": 49.85\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Attach bill photo (multipart)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/material-bills/{{billId}}/attachments",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": "samples/receipt.png"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create second bill (cement 24,923.68 + loading 115.01)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.expect(pm.response.code).to.be.oneOf([201]));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) {}",
+                  "try { const v = json.data.id; if (v !== undefined && v !== null) pm.collectionVariables.set('bill2Id', v); } catch (e) {}",
+                  "pm.test('net 25,038.69', () => pm.expect(json.data.netAmount).to.eql(25038.69));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/material-bills",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"projectId\": \"{{projectId}}\",\n  \"vendorId\": \"{{vendorId}}\",\n  \"billNumber\": \"C-{{$timestamp}}\",\n  \"billDate\": \"2026-10-20\",\n  \"category\": \"Cement\",\n  \"siteReference\": null,\n  \"freight\": 0,\n  \"loading\": 115.01,\n  \"otherCharges\": 0,\n  \"otherAdjustment\": 0,\n  \"rounding\": 0,\n  \"notes\": null,\n  \"lines\": [\n    {\n      \"itemName\": \"OPC 53 grade cement\",\n      \"quantity\": 50,\n      \"unit\": \"BAG\",\n      \"rate\": 498.4736,\n      \"isReturn\": false,\n      \"sortOrder\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Void draft bill",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/material-bills/{{bill2Id}}/void",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Entered twice\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Pay vendor",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.expect(pm.response.code).to.be.oneOf([201]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/vendors/{{vendorId}}/payments",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"paymentDate\": \"2026-10-15\",\n  \"amount\": 4000,\n  \"mode\": \"Upi\",\n  \"cashAccountId\": \"{{bankAccountId}}\",\n  \"projectId\": \"{{projectId}}\",\n  \"reference\": \"UPI-{{$timestamp}}\",\n  \"notes\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Vendor payments",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/vendors/{{vendorId}}/payments"
+          }
+        },
+        {
+          "name": "Vendor ledger",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) {}",
+                  "pm.test('payable = 5,000 + 5,398 − 99.70 − 4,000', () => pm.expect(json.data.closingPayable).to.eql(6298.3));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/vendors/{{vendorId}}/ledger?from=2026-09-01&to=2026-12-31"
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 Captures (image / PDF / voice)",
+      "description": "Uploads create review drafts. Nothing is posted until confirm.",
+      "item": [
+        {
+          "name": "Capture bill image",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.expect(pm.response.code).to.be.oneOf([201]));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) {}",
+                  "try { const v = json.data.id; if (v !== undefined && v !== null) pm.collectionVariables.set('captureId', v); } catch (e) {}",
+                  "pm.test('needs review', () => pm.expect(json.data.state).to.eql('NeedsReview'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/captures/images",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": "samples/receipt.png"
+                },
+                {
+                  "key": "target",
+                  "value": "MaterialBill",
+                  "type": "text"
+                },
+                {
+                  "key": "projectId",
+                  "value": "{{projectId}}",
+                  "type": "text"
+                },
+                {
+                  "key": "vendorId",
+                  "value": "{{vendorId}}",
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get capture",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/captures/{{captureId}}"
+          }
+        },
+        {
+          "name": "List captures",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/captures?state=NeedsReview"
+          }
+        },
+        {
+          "name": "Review capture (edit draft)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/captures/{{captureId}}/review",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"target\": null,\n  \"fields\": {\n    \"vendorId\": \"{{vendorId}}\",\n    \"vendorName\": null,\n    \"projectId\": \"{{projectId}}\",\n    \"billNumber\": \"IMG-{{$timestamp}}\",\n    \"date\": \"2026-10-21\",\n    \"category\": \"Cement\",\n    \"freight\": 0,\n    \"loading\": 115.01,\n    \"otherCharges\": 0,\n    \"otherAdjustment\": 0,\n    \"rounding\": 0,\n    \"lines\": [\n      {\n        \"itemName\": \"OPC 53 grade cement\",\n        \"quantity\": 50,\n        \"unit\": \"BAG\",\n        \"rate\": 498.4736,\n        \"isReturn\": false\n      }\n    ],\n    \"expenseKind\": null,\n    \"expenseName\": null,\n    \"amount\": null,\n    \"notes\": null\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Confirm capture → posted bill",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) {}",
+                  "pm.test('confirmed', () => pm.expect(json.data.state).to.eql('Confirmed'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/captures/{{captureId}}/confirm",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"confirmedNetAmount\": 25038.69,\n  \"cashAccountId\": null,\n  \"paidFromCashAccount\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Capture voice (transcript)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.expect(pm.response.code).to.be.oneOf([201]));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) {}",
+                  "try { const v = json.data.id; if (v !== undefined && v !== null) pm.collectionVariables.set('voiceCaptureId', v); } catch (e) {}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/captures/voice",
+            "description": "Send 'audio' (file) and/or 'transcript' (text).",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "transcript",
+                  "value": "Paid one thousand four hundred fifty for diesel for the site generator today",
+                  "type": "text"
+                },
+                {
+                  "key": "target",
+                  "value": "Expense",
+                  "type": "text"
+                },
+                {
+                  "key": "projectId",
+                  "value": "{{projectId}}",
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Review voice capture",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/captures/{{voiceCaptureId}}/review",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"target\": \"Expense\",\n  \"fields\": {\n    \"vendorId\": null,\n    \"vendorName\": null,\n    \"projectId\": \"{{projectId}}\",\n    \"billNumber\": null,\n    \"date\": \"2026-10-22\",\n    \"category\": \"Fuel\",\n    \"freight\": 0,\n    \"loading\": 0,\n    \"otherCharges\": 0,\n    \"otherAdjustment\": 0,\n    \"rounding\": 0,\n    \"lines\": [],\n    \"expenseKind\": \"SiteExpense\",\n    \"expenseName\": \"Diesel for site generator\",\n    \"amount\": 1450,\n    \"notes\": null\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Confirm voice capture → site expense",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/captures/{{voiceCaptureId}}/confirm",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"confirmedNetAmount\": null,\n  \"cashAccountId\": \"{{cashAccountId}}\",\n  \"paidFromCashAccount\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Capture PDF",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.expect(pm.response.code).to.be.oneOf([201]));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) {}",
+                  "try { const v = json.data.id; if (v !== undefined && v !== null) pm.collectionVariables.set('pdfCaptureId', v); } catch (e) {}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/captures/pdfs",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": "samples/plan.pdf"
+                },
+                {
+                  "key": "target",
+                  "value": "MaterialBill",
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Reprocess capture",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/captures/{{pdfCaptureId}}/reprocess"
+          }
+        },
+        {
+          "name": "Reject capture",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/captures/{{pdfCaptureId}}/reject",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Duplicate upload\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 Employees & advances",
+      "description": "Daily or monthly wage, hourly and shift overtime rates. Advances are recovered by payroll.",
+      "item": [
+        {
+          "name": "Create employee",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.unset('weekSet');",
+                  "if (!pm.collectionVariables.get('weekSet')) {",
+                  "  const base = new Date(Date.UTC(2019, 0, 7));",
+                  "  base.setUTCDate(base.getUTCDate() + 7 * Math.floor(Math.random() * 300));",
+                  "  const iso = d => d.toISOString().substring(0, 10);",
+                  "  const day = n => { const d = new Date(base); d.setUTCDate(d.getUTCDate() + n); return iso(d); };",
+                  "  pm.collectionVariables.set('weekStart', day(0)); pm.collectionVariables.set('wd1', day(0)); pm.collectionVariables.set('wd2', day(1));",
+                  "  pm.collectionVariables.set('wd3', day(2)); pm.collectionVariables.set('wd4', day(3)); pm.collectionVariables.set('advanceDate', day(-1)); pm.collectionVariables.set('weekEnd', day(6));",
+                  "  pm.collectionVariables.set('weekSet', 'yes');",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.expect(pm.response.code).to.be.oneOf([201]));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) {}",
+                  "try { const v = json.data.id; if (v !== undefined && v !== null) pm.collectionVariables.set('employeeId', v); } catch (e) {}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/employees",
+            "description": "Pre-request script picks a random past week so repeated runs never collide with an earlier payroll run.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Imran Khan {{$timestamp}}\",\n  \"role\": \"Mason\",\n  \"phone\": \"9845000003\",\n  \"email\": null,\n  \"joiningDate\": \"2018-01-01\",\n  \"wageType\": \"Daily\",\n  \"dailyRate\": 900,\n  \"monthlySalary\": 0,\n  \"hourlyOtRate\": 120,\n  \"shiftOtRate\": 400,\n  \"payeeDetails\": \"UPI imran@upi\",\n  \"isActive\": true,\n  \"notes\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "List employees",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/employees?isActive=true"
+          }
+        },
+        {
+          "name": "Get employee",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/employees/{{employeeId}}"
+          }
+        },
+        {
+          "name": "Update employee",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/employees/{{employeeId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Imran Khan {{$timestamp}}\",\n  \"role\": \"Mason / Driver\",\n  \"phone\": \"9845000003\",\n  \"email\": null,\n  \"joiningDate\": \"2018-01-01\",\n  \"wageType\": \"Daily\",\n  \"dailyRate\": 900,\n  \"monthlySalary\": 0,\n  \"hourlyOtRate\": 120,\n  \"shiftOtRate\": 400,\n  \"payeeDetails\": \"UPI imran@upi\",\n  \"isActive\": true,\n  \"notes\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Pay advance",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.expect(pm.response.code).to.be.oneOf([201]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/employees/{{employeeId}}/advances",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"advanceDate\": \"{{advanceDate}}\",\n  \"amount\": 1000,\n  \"reason\": \"Festival advance\",\n  \"cashAccountId\": \"{{cashAccountId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Pay second advance",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.expect(pm.response.code).to.be.oneOf([201]));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) {}",
+                  "try { const v = json.data.id; if (v !== undefined && v !== null) pm.collectionVariables.set('advance2Id', v); } catch (e) {}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/employees/{{employeeId}}/advances",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"advanceDate\": \"{{advanceDate}}\",\n  \"amount\": 300,\n  \"reason\": \"Entered by mistake\",\n  \"cashAccountId\": \"{{cashAccountId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Cancel advance",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/employees/{{employeeId}}/advances/{{advance2Id}}/cancel",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Duplicate\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "List advances",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/employees/{{employeeId}}/advances"
+          }
+        }
+      ]
+    },
+    {
+      "name": "12 Attendance",
+      "description": "One record per employee per date. Status FullDay | HalfDay | Absent | Leave; optional project allocation.",
+      "item": [
+        {
+          "name": "Create attendance",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.expect(pm.response.code).to.be.oneOf([201]));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) {}",
+                  "try { const v = json.data.id; if (v !== undefined && v !== null) pm.collectionVariables.set('attendanceId', v); } catch (e) {}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/attendance",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"employeeId\": \"{{employeeId}}\",\n  \"workDate\": \"{{wd1}}\",\n  \"status\": \"FullDay\",\n  \"projectId\": \"{{projectId}}\",\n  \"overtimeHours\": 2,\n  \"overtimeShifts\": 0,\n  \"note\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get attendance",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/attendance/{{attendanceId}}"
+          }
+        },
+        {
+          "name": "Update attendance",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/attendance/{{attendanceId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"FullDay\",\n  \"projectId\": \"{{projectId}}\",\n  \"overtimeHours\": 2,\n  \"overtimeShifts\": 0,\n  \"note\": \"Slab casting\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Bulk attendance",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/attendance/bulk",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"overwriteExisting\": false,\n  \"records\": [\n    {\n      \"employeeId\": \"{{employeeId}}\",\n      \"workDate\": \"{{wd2}}\",\n      \"status\": \"FullDay\",\n      \"projectId\": \"{{projectId}}\",\n      \"overtimeHours\": 0,\n      \"overtimeShifts\": 1,\n      \"note\": null\n    },\n    {\n      \"employeeId\": \"{{employeeId}}\",\n      \"workDate\": \"{{wd3}}\",\n      \"status\": \"HalfDay\",\n      \"projectId\": \"{{projectId}}\",\n      \"overtimeHours\": 0,\n      \"overtimeShifts\": 0,\n      \"note\": null\n    },\n    {\n      \"employeeId\": \"{{employeeId}}\",\n      \"workDate\": \"{{wd4}}\",\n      \"status\": \"Absent\",\n      \"projectId\": null,\n      \"overtimeHours\": 0,\n      \"overtimeShifts\": 0,\n      \"note\": null\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "List attendance",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/attendance?employeeId={{employeeId}}&from={{wd1}}&to={{wd4}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "13 Payroll",
+      "description": "Generate (immutable snapshot) → approve → mark paid. Paying writes the cashbook and project labour.",
+      "item": [
+        {
+          "name": "Create deduction",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.expect(pm.response.code).to.be.oneOf([201]));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) {}",
+                  "try { const v = json.data.id; if (v !== undefined && v !== null) pm.collectionVariables.set('deductionId', v); } catch (e) {}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/payroll/deductions",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"employeeId\": \"{{employeeId}}\",\n  \"deductionDate\": \"{{wd2}}\",\n  \"amount\": 100,\n  \"reason\": \"Damaged tool\",\n  \"isApproved\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Update deduction",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/payroll/deductions/{{deductionId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"employeeId\": \"{{employeeId}}\",\n  \"deductionDate\": \"{{wd2}}\",\n  \"amount\": 150,\n  \"reason\": \"Damaged tool\",\n  \"isApproved\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Create spare deduction",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.expect(pm.response.code).to.be.oneOf([201]));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) {}",
+                  "try { const v = json.data.id; if (v !== undefined && v !== null) pm.collectionVariables.set('spareDeductionId', v); } catch (e) {}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/payroll/deductions",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"employeeId\": \"{{employeeId}}\",\n  \"deductionDate\": \"2030-01-01\",\n  \"amount\": 50,\n  \"reason\": \"Spare\",\n  \"isApproved\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Delete spare deduction",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 204', () => pm.expect(pm.response.code).to.be.oneOf([204]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/payroll/deductions/{{spareDeductionId}}"
+          }
+        },
+        {
+          "name": "List deductions",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/payroll/deductions?employeeId={{employeeId}}"
+          }
+        },
+        {
+          "name": "Generate weekly payroll",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) {}",
+                  "try { const v = json.data.run.id; if (v !== undefined && v !== null) pm.collectionVariables.set('runId', v); } catch (e) {}",
+                  "try { const v = json.data.payments.find(p => p.employeeId === pm.collectionVariables.get('employeeId')).id; if (v !== undefined && v !== null) pm.collectionVariables.set('paymentId', v); } catch (e) {}",
+                  "const pay = json.data.payments.find(p => p.employeeId === pm.collectionVariables.get('employeeId'));",
+                  "pm.test('2.5 units × 900 + OT (2 h × 120 + 1 shift × 400) − 1,000 advance − 150 deduction', () => pm.expect(pay.netPay).to.eql(2250 + 640 - 1000 - 150));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/payroll/weeks/generate",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"weekStart\": \"{{weekStart}}\",\n  \"employeeIds\": [\n    \"{{employeeId}}\"\n  ],\n  \"notes\": \"Postman run\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Payroll weeks",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/payroll/weeks?from={{weekStart}}&to={{weekEnd}}"
+          }
+        },
+        {
+          "name": "Get payroll run",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/payroll/runs/{{runId}}"
+          }
+        },
+        {
+          "name": "Approve payroll run",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/payroll/runs/{{runId}}/approve"
+          }
+        },
+        {
+          "name": "Mark payment paid",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/payroll/payments/{{paymentId}}/mark-paid",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"paidDate\": \"{{wd4}}\",\n  \"mode\": \"Upi\",\n  \"cashAccountId\": \"{{cashAccountId}}\",\n  \"paymentReference\": \"UPI-{{$timestamp}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Payroll run PDF",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/payroll/runs/{{runId}}/pdf"
+          }
+        }
+      ]
+    },
+    {
+      "name": "14 Vehicles",
+      "description": "Income and categorised expenses; margin = income − expenses. Expenses can be allocated to a project.",
+      "item": [
+        {
+          "name": "Create vehicle",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.expect(pm.response.code).to.be.oneOf([201]));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) {}",
+                  "try { const v = json.data.id; if (v !== undefined && v !== null) pm.collectionVariables.set('vehicleId', v); } catch (e) {}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/vehicles",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Tata 407\",\n  \"vehicleType\": \"Truck\",\n  \"registrationNumber\": \"KA{{$timestamp}}\",\n  \"model\": \"Tata 407 Gold SFC\",\n  \"ownership\": \"Owned\",\n  \"operatorEmployeeId\": \"{{employeeId}}\",\n  \"operatorName\": null,\n  \"status\": \"Active\",\n  \"notes\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "List vehicles",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/vehicles"
+          }
+        },
+        {
+          "name": "Get vehicle",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/vehicles/{{vehicleId}}"
+          }
+        },
+        {
+          "name": "Update vehicle",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/vehicles/{{vehicleId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Tata 407\",\n  \"vehicleType\": \"Truck\",\n  \"registrationNumber\": \"KA{{$timestamp}}\",\n  \"model\": \"Tata 407 Gold SFC\",\n  \"ownership\": \"Owned\",\n  \"operatorEmployeeId\": \"{{employeeId}}\",\n  \"operatorName\": null,\n  \"status\": \"Active\",\n  \"notes\": \"Site material transport\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Record income",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.expect(pm.response.code).to.be.oneOf([201]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/vehicles/{{vehicleId}}/transactions",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"transactionDate\": \"2026-10-20\",\n  \"direction\": \"Income\",\n  \"category\": \"Income\",\n  \"amount\": 12000,\n  \"projectId\": null,\n  \"attachmentId\": null,\n  \"cashAccountId\": \"{{bankAccountId}}\",\n  \"mode\": \"Bank\",\n  \"description\": \"Hire to a neighbouring site\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Record fuel (allocated to project)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.expect(pm.response.code).to.be.oneOf([201]));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) {}",
+                  "try { const v = json.data.id; if (v !== undefined && v !== null) pm.collectionVariables.set('vehicleTxnId', v); } catch (e) {}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/vehicles/{{vehicleId}}/transactions",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"transactionDate\": \"2026-10-20\",\n  \"direction\": \"Expense\",\n  \"category\": \"Fuel\",\n  \"amount\": 2500,\n  \"projectId\": \"{{projectId}}\",\n  \"attachmentId\": null,\n  \"cashAccountId\": \"{{cashAccountId}}\",\n  \"mode\": \"Cash\",\n  \"description\": \"Diesel\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Correct transaction",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/vehicles/{{vehicleId}}/transactions/{{vehicleTxnId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"transactionDate\": \"2026-10-20\",\n  \"direction\": \"Expense\",\n  \"category\": \"Fuel\",\n  \"amount\": 2600,\n  \"projectId\": \"{{projectId}}\",\n  \"attachmentId\": null,\n  \"cashAccountId\": \"{{cashAccountId}}\",\n  \"mode\": \"Cash\",\n  \"description\": \"Diesel (corrected)\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Record toll",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.expect(pm.response.code).to.be.oneOf([201]));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) {}",
+                  "try { const v = json.data.id; if (v !== undefined && v !== null) pm.collectionVariables.set('tollTxnId', v); } catch (e) {}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/vehicles/{{vehicleId}}/transactions",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"transactionDate\": \"2026-10-21\",\n  \"direction\": \"Expense\",\n  \"category\": \"Toll\",\n  \"amount\": 350,\n  \"projectId\": null,\n  \"attachmentId\": null,\n  \"cashAccountId\": \"{{cashAccountId}}\",\n  \"mode\": \"Cash\",\n  \"description\": \"NH toll\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Void transaction",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 204', () => pm.expect(pm.response.code).to.be.oneOf([204]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/vehicles/{{vehicleId}}/transactions/{{tollTxnId}}?reason=Duplicate"
+          }
+        },
+        {
+          "name": "Vehicle transactions & margin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) {}",
+                  "pm.test('margin 12,000 − 2,600', () => pm.expect(json.data.margin).to.eql(9400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/vehicles/{{vehicleId}}/transactions?from=2026-10-01&to=2026-10-31"
+          }
+        }
+      ]
+    },
+    {
+      "name": "15 Assets & expenses",
+      "description": "Asset, Overhead (never forced into a project) and SiteExpense (requires a project).",
+      "item": [
+        {
+          "name": "Create overhead",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.expect(pm.response.code).to.be.oneOf([201]));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) {}",
+                  "try { const v = json.data.id; if (v !== undefined && v !== null) pm.collectionVariables.set('expenseId', v); } catch (e) {}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/assets-and-expenses",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kind\": \"Overhead\",\n  \"name\": \"Office rent - October\",\n  \"category\": \"Rent\",\n  \"entryDate\": \"2026-10-05\",\n  \"quantity\": 1,\n  \"amount\": 12000,\n  \"vendorId\": null,\n  \"vendorName\": null,\n  \"condition\": null,\n  \"attachmentId\": null,\n  \"projectId\": null,\n  \"vehicleId\": null,\n  \"cashAccountId\": \"{{bankAccountId}}\",\n  \"mode\": \"Bank\",\n  \"notes\": null,\n  \"paidFromCashAccount\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Create asset",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.expect(pm.response.code).to.be.oneOf([201]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/assets-and-expenses",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kind\": \"Asset\",\n  \"name\": \"Concrete mixer\",\n  \"category\": \"Equipment\",\n  \"entryDate\": \"2026-10-06\",\n  \"quantity\": 1,\n  \"amount\": 45000,\n  \"vendorId\": null,\n  \"vendorName\": \"Sai Machinery\",\n  \"condition\": \"New\",\n  \"attachmentId\": null,\n  \"projectId\": null,\n  \"vehicleId\": null,\n  \"cashAccountId\": \"{{bankAccountId}}\",\n  \"mode\": \"Bank\",\n  \"notes\": null,\n  \"paidFromCashAccount\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Create site expense (on credit from vendor)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.expect(pm.response.code).to.be.oneOf([201]));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) {}",
+                  "try { const v = json.data.id; if (v !== undefined && v !== null) pm.collectionVariables.set('siteExpenseId', v); } catch (e) {}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/assets-and-expenses",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kind\": \"SiteExpense\",\n  \"name\": \"Scaffolding hire\",\n  \"category\": \"Hire\",\n  \"entryDate\": \"2026-10-07\",\n  \"quantity\": 1,\n  \"amount\": 3000,\n  \"vendorId\": \"{{vendorId}}\",\n  \"vendorName\": null,\n  \"condition\": null,\n  \"attachmentId\": null,\n  \"projectId\": \"{{projectId}}\",\n  \"vehicleId\": null,\n  \"cashAccountId\": null,\n  \"mode\": null,\n  \"notes\": null,\n  \"paidFromCashAccount\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "List assets & expenses",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/assets-and-expenses?from=2026-10-01&to=2026-10-31"
+          }
+        },
+        {
+          "name": "Get asset or expense",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/assets-and-expenses/{{expenseId}}"
+          }
+        },
+        {
+          "name": "Correct expense",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/assets-and-expenses/{{expenseId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kind\": \"Overhead\",\n  \"name\": \"Office rent - October\",\n  \"category\": \"Rent\",\n  \"entryDate\": \"2026-10-05\",\n  \"quantity\": 1,\n  \"amount\": 12500,\n  \"vendorId\": null,\n  \"vendorName\": null,\n  \"condition\": null,\n  \"attachmentId\": null,\n  \"projectId\": null,\n  \"vehicleId\": null,\n  \"cashAccountId\": \"{{bankAccountId}}\",\n  \"mode\": \"Bank\",\n  \"notes\": \"Revised rent\",\n  \"paidFromCashAccount\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Void site expense",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 204', () => pm.expect(pm.response.code).to.be.oneOf([204]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/assets-and-expenses/{{siteExpenseId}}?reason=Returned%20scaffolding"
+          }
+        }
+      ]
+    },
+    {
+      "name": "16 Reports",
+      "description": "Shared figures for dashboard, PDF, XLSX and CSV. Every report states range, timezone, filters and inclusions.",
+      "item": [
+        {
+          "name": "Dashboard",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/reports/dashboard?from=2026-10-01&to=2026-10-31"
+          }
+        },
+        {
+          "name": "Project statement",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/reports/projects/{{projectId}}/statement?from=2026-10-01&to=2026-12-31"
+          }
+        },
+        {
+          "name": "Vendor statement",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/reports/vendors/{{vendorId}}/statement?from=2026-09-01&to=2026-12-31"
+          }
+        },
+        {
+          "name": "Payroll report",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/reports/payroll?from={{weekStart}}&to={{weekEnd}}&employeeId={{employeeId}}"
+          }
+        },
+        {
+          "name": "Vehicle report",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/reports/vehicles?from=2026-10-01&to=2026-10-31"
+          }
+        },
+        {
+          "name": "Cashbook report",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/reports/cashbook?from=2026-10-01&to=2026-10-31"
+          }
+        },
+        {
+          "name": "Profit and loss (business)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/reports/profit-loss?from=2026-10-01&to=2026-10-31"
+          }
+        },
+        {
+          "name": "Profit and loss (project)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/reports/profit-loss?from=2026-10-01&to=2026-12-31&projectId={{projectId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "17 Exports, shares & files",
+      "description": "Export jobs (pdf/xlsx/csv) with short-lived signed downloads; revocable expiring shares.",
+      "item": [
+        {
+          "name": "Export project statement (xlsx)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.expect(pm.response.code).to.be.oneOf([201]));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) {}",
+                  "try { const v = json.data.id; if (v !== undefined && v !== null) pm.collectionVariables.set('exportId', v); } catch (e) {}",
+                  "try { const v = json.data.downloadUrl; if (v !== undefined && v !== null) pm.collectionVariables.set('exportUrl', v); } catch (e) {}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/exports",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reportType\": \"ProjectStatement\",\n  \"format\": \"Xlsx\",\n  \"from\": \"2026-10-01\",\n  \"to\": \"2026-12-31\",\n  \"projectId\": \"{{projectId}}\",\n  \"vendorId\": null,\n  \"employeeId\": null,\n  \"vehicleId\": null,\n  \"accountId\": null,\n  \"quotationId\": null,\n  \"settlementId\": null,\n  \"payrollRunId\": null,\n  \"includeAttachments\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Export profit & loss (csv)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.expect(pm.response.code).to.be.oneOf([201]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/exports",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reportType\": \"ProfitLoss\",\n  \"format\": \"Csv\",\n  \"from\": \"2026-10-01\",\n  \"to\": \"2026-10-31\",\n  \"projectId\": null,\n  \"vendorId\": null,\n  \"employeeId\": null,\n  \"vehicleId\": null,\n  \"accountId\": null,\n  \"quotationId\": null,\n  \"settlementId\": null,\n  \"payrollRunId\": null,\n  \"includeAttachments\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Export quotation (pdf)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.expect(pm.response.code).to.be.oneOf([201]));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) {}",
+                  "try { const v = json.data.id; if (v !== undefined && v !== null) pm.collectionVariables.set('pdfExportId', v); } catch (e) {}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/exports",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reportType\": \"Quotation\",\n  \"format\": \"Pdf\",\n  \"from\": null,\n  \"to\": null,\n  \"projectId\": null,\n  \"vendorId\": null,\n  \"employeeId\": null,\n  \"vehicleId\": null,\n  \"accountId\": null,\n  \"quotationId\": \"{{quotationId}}\",\n  \"settlementId\": null,\n  \"payrollRunId\": null,\n  \"includeAttachments\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get export",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/exports/{{exportId}}"
+          }
+        },
+        {
+          "name": "List exports",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/exports?page=1&pageSize=10"
+          }
+        },
+        {
+          "name": "Download export (signed URL, no auth)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}{{exportUrl}}",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Create share link",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.expect(pm.response.code).to.be.oneOf([201]));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) {}",
+                  "try { const v = json.data.id; if (v !== undefined && v !== null) pm.collectionVariables.set('shareId', v); } catch (e) {}",
+                  "try { const v = json.data.url; if (v !== undefined && v !== null) pm.collectionVariables.set('shareUrl', v); } catch (e) {}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/shares",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"exportId\": \"{{pdfExportId}}\",\n  \"attachmentId\": null,\n  \"expiresInHours\": 24,\n  \"label\": \"Quotation for client\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "List shares",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/shares"
+          }
+        },
+        {
+          "name": "Open share (anonymous)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}{{shareUrl}}",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Revoke share",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 204', () => pm.expect(pm.response.code).to.be.oneOf([204]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/shares/{{shareId}}"
+          }
+        },
+        {
+          "name": "Open revoked share → 404",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 404', () => pm.expect(pm.response.code).to.be.oneOf([404]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}{{shareUrl}}",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "File info",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/files/{{fileId}}/info"
+          }
+        },
+        {
+          "name": "Download file (bearer)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/files/{{fileId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "18 Settlement & reopen",
+      "description": "Preview → draft → finalize (PDF certificate, project closed) → reopen (Owner, with reason).",
+      "item": [
+        {
+          "name": "Settlement preview",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/projects/{{projectId}}/settlement-preview"
+          }
+        },
+        {
+          "name": "Create settlement draft",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.expect(pm.response.code).to.be.oneOf([201]));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) {}",
+                  "try { const v = json.data.id; if (v !== undefined && v !== null) pm.collectionVariables.set('settlementId', v); } catch (e) {}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/projects/{{projectId}}/settlements",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"settlementDate\": \"2026-10-31\",\n  \"notes\": \"Postman run\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get settlement",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/settlements/{{settlementId}}"
+          }
+        },
+        {
+          "name": "List project settlements",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/projects/{{projectId}}/settlements"
+          }
+        },
+        {
+          "name": "Finalize settlement (closes project)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) {}",
+                  "pm.test('finalized', () => pm.expect(json.data.status).to.eql('Finalized'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/settlements/{{settlementId}}/finalize"
+          }
+        },
+        {
+          "name": "Settlement certificate PDF",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/settlements/{{settlementId}}/pdf"
+          }
+        },
+        {
+          "name": "Posting to closed project → 409 PROJECT_CLOSED",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 409', () => pm.expect(pm.response.code).to.be.oneOf([409]));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) {}",
+                  "pm.test('PROJECT_CLOSED', () => pm.expect(json.error.code).to.eql('PROJECT_CLOSED'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/projects/{{projectId}}/advances",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"receivedDate\": \"2026-11-01\",\n  \"amount\": 1,\n  \"mode\": \"Cash\",\n  \"cashAccountId\": null,\n  \"reference\": null,\n  \"notes\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Reopen project (Owner)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/projects/{{projectId}}/reopen",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Client requested extra work\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "19 Audit & cleanup",
+      "description": "Audit trail with actor, reason and before/after JSON. Archive/delete endpoints.",
+      "item": [
+        {
+          "name": "Audit trail",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/audit?action=project.&page=1&pageSize=20"
+          }
+        },
+        {
+          "name": "Archive vendor",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 204', () => pm.expect(pm.response.code).to.be.oneOf([204]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/vendors/{{vendorId}}"
+          }
+        },
+        {
+          "name": "Archive employee",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 204', () => pm.expect(pm.response.code).to.be.oneOf([204]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/employees/{{employeeId}}"
+          }
+        },
+        {
+          "name": "Delete/archive client",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) {}",
+                  "pm.test('archived because it has projects', () => pm.expect(json.data.archived).to.eql(true));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/clients/{{clientId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "20 Error examples",
+      "description": "The standard error envelope: { error: { code, message, fields, traceId } }.",
+      "item": [
+        {
+          "name": "Validation error → 400",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 400', () => pm.expect(pm.response.code).to.be.oneOf([400]));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) {}",
+                  "pm.test('VALIDATION_ERROR with fields', () => { pm.expect(json.error.code).to.eql('VALIDATION_ERROR'); pm.expect(json.error.fields).to.have.property('name'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/clients",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"email\": \"not-an-email\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Unauthenticated → 401",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 401', () => pm.expect(pm.response.code).to.be.oneOf([401]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/projects",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Not found → 404",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 404', () => pm.expect(pm.response.code).to.be.oneOf([404]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/projects/00000000-0000-0000-0000-000000000000"
+          }
+        },
+        {
+          "name": "Duplicate attendance → 409",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 409/404', () => pm.expect(pm.response.code).to.be.oneOf([409, 404]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/attendance",
+            "description": "409 DUPLICATE_RECORD for an active employee (404 here because the previous folder archived the employee).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"employeeId\": \"{{employeeId}}\",\n  \"workDate\": \"{{wd1}}\",\n  \"status\": \"FullDay\",\n  \"projectId\": null,\n  \"overtimeHours\": 0,\n  \"overtimeShifts\": 0,\n  \"note\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Invalid state → 409",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 409', () => pm.expect(pm.response.code).to.be.oneOf([409]));",
+                  "let json = {}; try { json = pm.response.json(); } catch (e) {}",
+                  "pm.test('INVALID_STATE', () => pm.expect(json.error.code).to.eql('INVALID_STATE'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/payroll/payments/{{paymentId}}/cancel",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Too late\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Other tenant cannot see this project → 404",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 404', () => pm.expect(pm.response.code).to.be.oneOf([404]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{otherTenantToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/projects/{{projectId}}",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "21 Logout",
+      "description": "Revokes the refresh token.",
+      "item": [
+        {
+          "name": "Logout",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 204', () => pm.expect(pm.response.code).to.be.oneOf([204]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/auth/logout",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5020"
+    },
+    {
+      "key": "ownerEmail",
+      "value": "owner@heavenarchitecture.local"
+    },
+    {
+      "key": "ownerPassword",
+      "value": "Owner@12345"
+    },
+    {
+      "key": "accessToken",
+      "value": ""
+    },
+    {
+      "key": "refreshToken",
+      "value": ""
+    },
+    {
+      "key": "userId",
+      "value": ""
+    },
+    {
+      "key": "businessId",
+      "value": ""
+    },
+    {
+      "key": "otherTenantToken",
+      "value": ""
+    },
+    {
+      "key": "memberUserId",
+      "value": ""
+    },
+    {
+      "key": "clientId",
+      "value": ""
+    },
+    {
+      "key": "projectId",
+      "value": ""
+    },
+    {
+      "key": "fileId",
+      "value": ""
+    },
+    {
+      "key": "fileUrl",
+      "value": ""
+    },
+    {
+      "key": "quotationId",
+      "value": ""
+    },
+    {
+      "key": "revisionId",
+      "value": ""
+    },
+    {
+      "key": "variationId",
+      "value": ""
+    },
+    {
+      "key": "cashAccountId",
+      "value": ""
+    },
+    {
+      "key": "bankAccountId",
+      "value": ""
+    },
+    {
+      "key": "pettyAccountId",
+      "value": ""
+    },
+    {
+      "key": "cashEntryId",
+      "value": ""
+    },
+    {
+      "key": "vendorId",
+      "value": ""
+    },
+    {
+      "key": "billId",
+      "value": ""
+    },
+    {
+      "key": "bill2Id",
+      "value": ""
+    },
+    {
+      "key": "captureId",
+      "value": ""
+    },
+    {
+      "key": "voiceCaptureId",
+      "value": ""
+    },
+    {
+      "key": "pdfCaptureId",
+      "value": ""
+    },
+    {
+      "key": "employeeId",
+      "value": ""
+    },
+    {
+      "key": "advance2Id",
+      "value": ""
+    },
+    {
+      "key": "weekStart",
+      "value": ""
+    },
+    {
+      "key": "wd1",
+      "value": ""
+    },
+    {
+      "key": "wd2",
+      "value": ""
+    },
+    {
+      "key": "wd3",
+      "value": ""
+    },
+    {
+      "key": "wd4",
+      "value": ""
+    },
+    {
+      "key": "weekEnd",
+      "value": ""
+    },
+    {
+      "key": "advanceDate",
+      "value": ""
+    },
+    {
+      "key": "weekSet",
+      "value": ""
+    },
+    {
+      "key": "attendanceId",
+      "value": ""
+    },
+    {
+      "key": "deductionId",
+      "value": ""
+    },
+    {
+      "key": "spareDeductionId",
+      "value": ""
+    },
+    {
+      "key": "runId",
+      "value": ""
+    },
+    {
+      "key": "paymentId",
+      "value": ""
+    },
+    {
+      "key": "vehicleId",
+      "value": ""
+    },
+    {
+      "key": "vehicleTxnId",
+      "value": ""
+    },
+    {
+      "key": "tollTxnId",
+      "value": ""
+    },
+    {
+      "key": "expenseId",
+      "value": ""
+    },
+    {
+      "key": "siteExpenseId",
+      "value": ""
+    },
+    {
+      "key": "exportId",
+      "value": ""
+    },
+    {
+      "key": "exportUrl",
+      "value": ""
+    },
+    {
+      "key": "pdfExportId",
+      "value": ""
+    },
+    {
+      "key": "shareId",
+      "value": ""
+    },
+    {
+      "key": "shareUrl",
+      "value": ""
+    },
+    {
+      "key": "settlementId",
+      "value": ""
+    }
+  ]
+}

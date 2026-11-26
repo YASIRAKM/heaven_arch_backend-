@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/HeavenArchitecture.Api/HeavenArchitecture.Api.csproj" />
+    <Project Path="src/HeavenArchitecture.Application/HeavenArchitecture.Application.csproj" />
+    <Project Path="src/HeavenArchitecture.Domain/HeavenArchitecture.Domain.csproj" />
+    <Project Path="src/HeavenArchitecture.Infrastructure/HeavenArchitecture.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/HeavenArchitecture.ApiTests/HeavenArchitecture.ApiTests.csproj" />
+    <Project Path="tests/HeavenArchitecture.UnitTests/HeavenArchitecture.UnitTests.csproj" />
+  </Folder>
+</Solution>
