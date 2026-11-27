@@ -16,13 +16,12 @@ RUN dotnet publish src/HeavenArchitecture.Api/HeavenArchitecture.Api.csproj -c R
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
 WORKDIR /app
 
-# QuestPDF (SkiaSharp) needs fontconfig on Linux.
-RUN apt-get update && apt-get install -y --no-install-recommends libfontconfig1 && rm -rf /var/lib/apt/lists/*
+# QuestPDF (SkiaSharp) needs fontconfig on Linux; curl supports Docker HEALTHCHECK.
+RUN apt-get update && apt-get install -y --no-install-recommends libfontconfig1 curl && rm -rf /var/lib/apt/lists/*
 
 COPY --from=build /app/publish .
 
-ENV ASPNETCORE_URLS=http://+:8080 \
-    ASPNETCORE_ENVIRONMENT=Production \
+ENV ASPNETCORE_ENVIRONMENT=Production \
     Storage__LocalPath=/data/storage
 
 RUN mkdir -p /data/storage && chown -R app:app /data
@@ -31,6 +30,6 @@ EXPOSE 8080
 VOLUME ["/data"]
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
-  CMD curl -fsS http://localhost:8080/health || exit 1
+  CMD sh -c "curl -fsS http://localhost:${PORT:-8080}/health/live || exit 1"
 
-ENTRYPOINT ["dotnet", "HeavenArchitecture.Api.dll"]
+ENTRYPOINT ["sh", "-c", "exec dotnet HeavenArchitecture.Api.dll --urls \"http://+:${PORT:-8080}\""]
