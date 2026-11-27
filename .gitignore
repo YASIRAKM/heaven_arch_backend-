@@ -19,7 +19,7 @@ appsettings.Local.json
 appsettings.*.Local.json
 
 ## Local file storage (uploads)
-storage/
+/storage/
 
 ## OS
 .DS_Store
